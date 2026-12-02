@@ -249,4 +249,4 @@ Limited Stage 1 final remediation only. No architecture redesign, Stage 2, finan
 
 Once the five P0 items have passed independent validation, stop and await owner approval.
 
-**v1.4 status:** regression corrections complete and independently recalculated. Stopped. Awaiting owner approval before Stage 2.
+**v1.4 status:** Owner conditionally approved (2026-12-02). Architecture frozen as Stage 1 reference. Stage 2 authorized and delivered separately as `Atelier_Mochi_Reference_Model_V2_Stage2_v1.0.xlsx`.
