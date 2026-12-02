@@ -1,6 +1,6 @@
 # Stage 0 — Phased Implementation Plan and Release Gates
 
-**Status:** Stage 1 Final v1.4 frozen (owner conditional approval); Stage 2_v1.0 delivered — await owner Stage 2 approval before Stage 3  
+**Status:** Stage 2 Final v1.4 conditionally approved; Stage 3 v1.0 delivered (integrated FS). Stage 4/5 deferred.  
 **Authority:** Spec §14–15
 
 ---

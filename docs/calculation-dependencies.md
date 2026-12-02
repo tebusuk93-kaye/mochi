@@ -207,6 +207,20 @@ v1.3 left purchase receipt valuation averaging, month-wide session payroll mix, 
 
 Register: `docs/stage-2-final-v1.4-table-grain-register.md`. Gate: `docs/stage-2-final-v1.4-completion-gate.md`.
 
+### Stage 3 v1.0 financial statements
+
+| Domain | Stage 3 rule |
+|---|---|
+| Payroll init | Table G0 = PP/session×OpKey; product-specific denom = product-session gross; Table G SUMIFS all sessions |
+| Overflow | Unconsumed DATA beyond CALC capacity checked via `SUMPRODUCT(LEN)`; sparse active → FAIL |
+| CAPEX → OH | 25 monthly mfg dep feeds 21 (fixture non-mfg asset → 0) |
+| OPEX / Debt / Tax | 24 / 26 / 28 before statements |
+| WC AR/AP | Channel settlement lag → collection month; purchase payment lag (fixture 0) |
+| Statements | 29←18/23/24/25/26; 30 indirect CF; 31 BS from CF/WC/CAPEX/Debt/equity roll — no plugs |
+| Naming | Financing sheet `15F_Financing Plan` (15_Operational Keys retained) |
+
+Gate: `docs/stage-3-v1.0-completion-gate.md`.
+
 ---
 
 ## 6. Compliance with original hierarchy

@@ -206,11 +206,23 @@ Authoritative completion text: `docs/stage-2-v1.3-completion-gate.md`. Target wo
 
 Authoritative completion text: `docs/stage-2-final-v1.4-completion-gate.md`. Target workbook: `Atelier_Mochi_Reference_Model_V2_Stage2_Final_v1.4.xlsx`.
 
-### Deferred beyond Stage 2 Final v1.4 (do not implement yet)
+### Stage 2 Final v1.4 conditional approval → Stage 3 v1.0 (owner 2026-12-02)
+
+| ID | Topic | Clarification |
+|---|---|---|
+| S2-COND | Stage 2 architecture | Conditionally approved; freeze M1 rev 374 / COGS 288 / GP 86; do not redesign Stage 1/2 |
+| S3-INIT-A | Session payroll | Product-specific → product-session denominator; multi-session OpKey via Session×OpKey grain + SUMIFS |
+| S3-INIT-B | Sparse overflow | COUNT/LEN active IDs in unconsumed DATA beyond CALC capacity → CRITICAL FAIL |
+| S3-FS | Integrated statements | OPEX/CAPEX/Debt/AR-AP/Tax/PnL/CF/BS; use Stage 2 rev/COGS; no plugs; Fixture A M1/M2 |
+| S3-15F | Sheet naming | Financing as `15F_Financing Plan` — Stage 2 keeps `15_Operational Keys` / `16_Opening Balances` |
+
+Authoritative gate: `docs/stage-3-v1.0-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage3_v1.0.xlsx`.
+
+### Deferred beyond Stage 3 v1.0 (do not implement yet)
 
 | Stage | Deferred items |
 |---|---|
-| Stage 3 | Full sales tax / payment terms; integrated manufacturing depreciation; FG carry-forward before products needing inventory CF |
+| Stage 3 residual | Full live sales-tax rates; FG carry-forward for storable products; financing fee recognition beyond unused field |
 | Stage 4 | Multi-scenario — enforce Base-only until then; unsupported scenarios must not contaminate Base |
 | Stage 5 | Expanded calendar/capacity; native Excel Tables; header/colour polish; formula simplification |
 
@@ -228,7 +240,9 @@ Authoritative completion text: `docs/stage-2-final-v1.4-completion-gate.md`. Tar
 - [x] Stage 2 v1.1 generic paths improved; **grain/integration incomplete — not approved**
 - [x] Stage 2 v1.2 workbook delivered (grain + WA + monthly integration); **P0 grain gaps — not approved**
 - [x] Stage 2 v1.3 workbook delivered (cross-pool / monthly inventory / generic months / shared-session / readiness); **final-integration P0s — not approved**
-- [x] Stage 2 Final v1.4 workbook delivered (purchase txn valuation / session-true payroll / readiness / source recon); awaiting owner independent review
-- [ ] Owner independently approves Stage 2 Final v1.4
-- [ ] Stage 3 authorized only after that approval
+- [x] Stage 2 Final v1.4 workbook delivered (purchase txn valuation / session-true payroll / readiness / source recon)
+- [x] Owner conditionally approved Stage 2 Final v1.4 and authorized Stage 3 (2026-12-02)
+- [x] Stage 3 v1.0 delivered (init A/B + integrated FS); Fixture A M1/M2 FS smoke PASS (formulas 1.3.4)
+- [ ] Owner independently approves Stage 3 v1.0
+- [ ] Stage 4 authorized only after that approval
 
