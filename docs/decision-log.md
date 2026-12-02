@@ -169,6 +169,20 @@ Stage 2 regression checklist must include CF-A, CF-B, CF-C plus Fixture A M1 gat
 
 Authoritative completion text: `docs/stage-2-v1.1-completion-gate.md`. Target workbook: `Atelier_Mochi_Reference_Model_V2_Stage2_v1.1.xlsx`.
 
+### Stage 2 v1.1 review → v1.2 grain + integration (owner 2026-12-02)
+
+| ID | Topic | Clarification |
+|---|---|---|
+| S2-K | Calculation grain | Transaction / Operational (Scenario×Month×Pool×Product) / Monthly financial keys; see `docs/calculation-dependencies.md` § Stage 2 grain |
+| S2-X | Split invariance | Splitting/merging identical production (or sales/purchases/shifts) must not change financial results |
+| S2-D | Demand without supply | Feasibility from union of demand+supply keys; missing production cannot omit demand |
+| S2-W | WA inventory | Opening qty **and** value; receipts; WA issue; monthly roll-forward; Scenario×Month×Material |
+| S2-Z | Zero-output COGS | Unallocated + unabsorbed mfg costs in period COGS exactly once (M1 $170 with $110 payroll + $60 FOH) |
+| S2-O | OH pools | Scenario×Month×Cost Pool; monthly fixed OH once (not per supply pool) |
+| S2-L | Shared sessions | Shift payroll once; allocate via Production Session; unallocated payroll separate |
+
+Authoritative completion text: `docs/stage-2-v1.2-completion-gate.md`. Target workbook: `Atelier_Mochi_Reference_Model_V2_Stage2_v1.2.xlsx`.
+
 ---
 
 ## 8. Approval gate
@@ -180,5 +194,6 @@ Authoritative completion text: `docs/stage-2-v1.1-completion-gate.md`. Target wo
 - [x] Stage 1 Final v1.4 regression corrections completed (21/21 independent tests PASS)
 - [x] Owner conditionally approved Stage 1 Final v1.4 (architecture freeze) and authorized Stage 2 (2026-12-02)
 - [x] Stage 2 v1.0 Fixture A arithmetic accepted; **generic forecast incomplete — not approved**
-- [ ] Owner independently approves Stage 2 v1.1 (generic forecast complete)
+- [x] Stage 2 v1.1 generic paths improved; **grain/integration incomplete — not approved**
+- [ ] Owner independently approves Stage 2 v1.2 (grain + WA + monthly integration)
 - [ ] Stage 3 authorized only after that approval
