@@ -195,6 +195,25 @@ Authoritative completion text: `docs/stage-2-v1.2-completion-gate.md`. Target wo
 
 Authoritative completion text: `docs/stage-2-v1.3-completion-gate.md`. Target workbook: `Atelier_Mochi_Reference_Model_V2_Stage2_v1.3.xlsx`.
 
+### Stage 2 v1.3 review → Final v1.4 integration (owner 2026-12-02)
+
+| ID | Topic | Clarification |
+|---|---|---|
+| S2-v14-P0-1 | Purchase txn valuation | Value each purchase independently; aggregate Receipt Qty+Value into Scenario×Month×Material WA; no unweighted override average; no silent MUC when required price missing |
+| S2-v14-P0-2 | Session-true payroll | Allocate session-only shifts only to OpKeys participating in that Production Session (PP Session ID ↔ Shift Session ID); not month-wide gross |
+| S2-v14-P0-3 | Baseline readiness | Register Hit empty must not COUNTIF-as-0 false FAIL; use COUNTIFS on OK rows; baseline Overall OK + validated 374 + GP 86 |
+| S2-v14-P0-4 | Critical readiness + source recon | Wire all CRITICAL Model Checks into Overall Readiness; independent source-side incurred (ingredients, prod pack, payroll, OH) vs sold+disposal+unalloc/unabsorbed+FG close; detect omit/duplicate |
+
+Authoritative completion text: `docs/stage-2-final-v1.4-completion-gate.md`. Target workbook: `Atelier_Mochi_Reference_Model_V2_Stage2_Final_v1.4.xlsx`.
+
+### Deferred beyond Stage 2 Final v1.4 (do not implement yet)
+
+| Stage | Deferred items |
+|---|---|
+| Stage 3 | Full sales tax / payment terms; integrated manufacturing depreciation; FG carry-forward before products needing inventory CF |
+| Stage 4 | Multi-scenario — enforce Base-only until then; unsupported scenarios must not contaminate Base |
+| Stage 5 | Expanded calendar/capacity; native Excel Tables; header/colour polish; formula simplification |
+
 ---
 
 ## 8. Approval gate
@@ -208,7 +227,8 @@ Authoritative completion text: `docs/stage-2-v1.3-completion-gate.md`. Target wo
 - [x] Stage 2 v1.0 Fixture A arithmetic accepted; **generic forecast incomplete — not approved**
 - [x] Stage 2 v1.1 generic paths improved; **grain/integration incomplete — not approved**
 - [x] Stage 2 v1.2 workbook delivered (grain + WA + monthly integration); **P0 grain gaps — not approved**
-- [x] Stage 2 v1.3 workbook delivered (cross-pool / monthly inventory / generic months / shared-session / readiness); awaiting owner independent review
-- [ ] Owner independently approves Stage 2 v1.3
+- [x] Stage 2 v1.3 workbook delivered (cross-pool / monthly inventory / generic months / shared-session / readiness); **final-integration P0s — not approved**
+- [x] Stage 2 Final v1.4 workbook delivered (purchase txn valuation / session-true payroll / readiness / source recon); awaiting owner independent review
+- [ ] Owner independently approves Stage 2 Final v1.4
 - [ ] Stage 3 authorized only after that approval
 

@@ -193,6 +193,20 @@ v1.2 left cross-pool DL/pack duplication, non-month-aware explosion, hardcoded M
 
 Per-table register: `docs/stage-2-v1.3-table-grain-register.md`. Gate: `docs/stage-2-v1.3-completion-gate.md`.
 
+### Stage 2 Final integration (v1.4)
+
+v1.3 left purchase receipt valuation averaging, month-wide session payroll mix, Register Hit false FAIL, and incomplete critical readiness/recon. Final v1.4:
+
+| Domain | v1.4 rule |
+|---|---|
+| Purchase → inventory | **Purchase Transaction Calc** values each purchase; SUMIFS Receipt Qty+Value into Scenario×Month×Material; WA = (OpenVal+ReceiptVal)/(OpenQty+ReceiptQty); no silent MUC |
+| Session payroll | PP **Production Session ID** ↔ Shift Session ID; session-only → share among session participants only |
+| Demand coverage | `COUNTIFS(Validation,"OK",RegisterHit,0)` — empty rows ignored |
+| Readiness | ANY CRITICAL Model Check FAIL → Overall INVALID; validated revenue blank |
+| Mfg recon | Independent source (ingredient consume + prod pack + payroll + OH) ↔ sold+disposal+unalloc/unabsorbed+FG close |
+
+Register: `docs/stage-2-final-v1.4-table-grain-register.md`. Gate: `docs/stage-2-final-v1.4-completion-gate.md`.
+
 ---
 
 ## 6. Compliance with original hierarchy
