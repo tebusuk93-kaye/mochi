@@ -221,6 +221,35 @@ Register: `docs/stage-2-final-v1.4-table-grain-register.md`. Gate: `docs/stage-2
 
 Gate: `docs/stage-3-v1.0-completion-gate.md`.
 
+### Stage 3 v1.1 schedule integration
+
+| Domain | v1.1 rule |
+|---|---|
+| OPEX | 13 plan grain → 24 monthly; Confirm Recurring no double-count; overrides; Selling/Admin payroll from 20 |
+| CAPEX | Residual floor; purchase month ≠ in-service; Active; Cost Pool ID |
+| Mfg dep | 25→21 by Cost Pool×Month SUMIFS; unalloc+COGS once; CF add-back = mfg+non-mfg once |
+| AR/AP | Generic lag via forecast calendar; Close=Open+Invoices−Collections / Open+Purch−Payments |
+| Openings | 16 accounts feed CF/WC/Debt/CAPEX/Equity; opening BS identity |
+| Debt | Active; fee on draw; over-repay INVALID |
+| Tax | 28 structure from assumptions; Fixture A zero |
+| Readiness | Forecast Overall Readiness gates validated revenue; Overall Financial Readiness includes BS (no circular gate) |
+| Overflow | `COUNTA` on unconsumed ID ranges (formulas 1.3.4 `COUNTIFS "?*"` false-positive) |
+
+Gate: `docs/stage-3-v1.1-completion-gate.md`.
+
+### Stage 3 Final v1.2 financial integration
+
+| Domain | v1.2 rule |
+|---|---|
+| Month Index | `07_Trading Terms` helper Month→Index→StartDate; settlement = XLOOKUP(sale_idx+lag) |
+| AR/AP | Gross invoices; WITHIN/BEYOND/INVALID_TERMS; Close=Open+GrossInv−Collections; opening outstanding-balance policy |
+| CF inventory | M1 ΔInv = authoritative opening materials value − closing (not assume 0 open) |
+| Debt/FA openings | Loan-specific Opening Principal; asset-specific Opening Gross/AD — OA-* are control totals |
+| Tax | Output from net×rate; AR gross; ΔTax Payable in CFO; income tax from P&L EBT row 14 |
+| Readiness | OPERATIONAL contiguous block gates validated revenue; SCHEDULE integrity; Final FS after statements; Month+Scope fields |
+
+Gate: `docs/stage-3-final-v1.2-completion-gate.md`.
+
 ---
 
 ## 6. Compliance with original hierarchy

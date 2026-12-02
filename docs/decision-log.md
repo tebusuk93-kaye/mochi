@@ -218,11 +218,23 @@ Authoritative completion text: `docs/stage-2-final-v1.4-completion-gate.md`. Tar
 
 Authoritative gate: `docs/stage-3-v1.0-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage3_v1.0.xlsx`.
 
-### Deferred beyond Stage 3 v1.0 (do not implement yet)
+### Stage 3 v1.1 review → Final v1.2 financial integration (owner 2026-12-02)
+
+| ID | Topic | Clarification |
+|---|---|---|
+| S3-v12-P0-1 | AR/AP settlement | Month Index helper + XLOOKUP (no inline INDEX/MATCH); WITHIN/BEYOND/INVALID_TERMS; gross invoices; lags 0/1/2; unpaid beyond horizon |
+| S3-v12-P0-2 | Opening inv/debt/FA | CF uses authoritative opening inventory; loan-specific opening principal; asset-specific opening gross/AD |
+| S3-v12-P0-3 | Tax | Gross AR/tax liability aligned; income tax from EBT not fee row; Fixture A zero-tax unchanged |
+| S3-v12-P0-4 | Input validation | Explicit 0 OPEX override; unknown OPEX ID INVALID; no residual NFA before acquisition; reject negative principal |
+| S3-v12-P0-5 | Readiness layers | Operational → Schedule → Final FS; explicit Month/Scope; no circular final-gate into validated calcs; independent recons |
+
+Authoritative gate: `docs/stage-3-final-v1.2-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage3_Final_v1.2.xlsx`.
+
+### Deferred beyond Stage 3 Final v1.2 (do not implement yet)
 
 | Stage | Deferred items |
 |---|---|
-| Stage 3 residual | Full live sales-tax rates; FG carry-forward for storable products; financing fee recognition beyond unused field |
+| Stage 3 residual | FG carry-forward for storable products; equal-payment amortization |
 | Stage 4 | Multi-scenario — enforce Base-only until then; unsupported scenarios must not contaminate Base |
 | Stage 5 | Expanded calendar/capacity; native Excel Tables; header/colour polish; formula simplification |
 
@@ -242,7 +254,8 @@ Authoritative gate: `docs/stage-3-v1.0-completion-gate.md`. Target: `Atelier_Moc
 - [x] Stage 2 v1.3 workbook delivered (cross-pool / monthly inventory / generic months / shared-session / readiness); **final-integration P0s — not approved**
 - [x] Stage 2 Final v1.4 workbook delivered; **owner conditionally approved Stage 2 architecture** and authorized Stage 3
 - [x] Stage 3 v1.0 baseline FS accepted; **schedule-integration incomplete — not approved**
-- [x] Stage 3 v1.1 workbook delivered (OPEX/CAPEX/mfg-dep/AR-AP/openings/debt/tax + financial readiness); awaiting owner independent review
-- [ ] Owner independently approves Stage 3 v1.1
+- [x] Stage 3 v1.1 workbook delivered (OPEX/CAPEX/mfg-dep/AR-AP/openings/debt/tax + financial readiness); **financial-integration P0s — not approved**
+- [x] Stage 3 Final v1.2 workbook delivered (AR/AP month-index settlement, opening inv/debt/FA, tax gross+EBT, input validation, layered readiness)
+- [ ] Owner independently approves Stage 3 Final v1.2
 - [ ] Stage 4 authorized only after that approval
 
