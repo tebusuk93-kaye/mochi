@@ -195,5 +195,7 @@ Authoritative completion text: `docs/stage-2-v1.2-completion-gate.md`. Target wo
 - [x] Owner conditionally approved Stage 1 Final v1.4 (architecture freeze) and authorized Stage 2 (2026-12-02)
 - [x] Stage 2 v1.0 Fixture A arithmetic accepted; **generic forecast incomplete — not approved**
 - [x] Stage 2 v1.1 generic paths improved; **grain/integration incomplete — not approved**
-- [ ] Owner independently approves Stage 2 v1.2 (grain + WA + monthly integration)
+- [x] Stage 2 v1.2 workbook delivered (grain + WA + monthly integration); awaiting owner independent review
+- [ ] Owner independently approves Stage 2 v1.2
 - [ ] Stage 3 authorized only after that approval
+
