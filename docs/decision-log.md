@@ -240,9 +240,9 @@ Authoritative gate: `docs/stage-3-v1.0-completion-gate.md`. Target: `Atelier_Moc
 - [x] Stage 2 v1.1 generic paths improved; **grain/integration incomplete — not approved**
 - [x] Stage 2 v1.2 workbook delivered (grain + WA + monthly integration); **P0 grain gaps — not approved**
 - [x] Stage 2 v1.3 workbook delivered (cross-pool / monthly inventory / generic months / shared-session / readiness); **final-integration P0s — not approved**
-- [x] Stage 2 Final v1.4 workbook delivered (purchase txn valuation / session-true payroll / readiness / source recon)
-- [x] Owner conditionally approved Stage 2 Final v1.4 and authorized Stage 3 (2026-12-02)
-- [x] Stage 3 v1.0 delivered (init A/B + integrated FS); Fixture A M1/M2 FS smoke PASS (formulas 1.3.4)
-- [ ] Owner independently approves Stage 3 v1.0
+- [x] Stage 2 Final v1.4 workbook delivered; **owner conditionally approved Stage 2 architecture** and authorized Stage 3
+- [x] Stage 3 v1.0 baseline FS accepted; **schedule-integration incomplete — not approved**
+- [x] Stage 3 v1.1 workbook delivered (OPEX/CAPEX/mfg-dep/AR-AP/openings/debt/tax + financial readiness); awaiting owner independent review
+- [ ] Owner independently approves Stage 3 v1.1
 - [ ] Stage 4 authorized only after that approval
 
