@@ -214,8 +214,39 @@ Do not overwrite or reuse the previous downloadable filename. Preserve the previ
 
 Provide SHA-256, file size, generation timestamp, workbook version in 00_Guide, P0 summary, regression results, and remaining limitations.
 
+### 5.1 Stage 1 Final v1.4 — regression corrections (current release)
+
+Independent v1.3 review confirmed remaining failures in numeric domain validation, Active/effective-date applicability, zero-vs-blank SKU/Tea paths, and `CHK-COV-RA` coverage bounds.
+
+**Do not redesign** accepted frozen calculation architecture (Material Unit Cost through packaging composition costing).
+
+Corrected workbook (unique name; v1.3 preserved):
+
+`Atelier_Mochi_Reference_Model_V2_Stage1_Final_v1.4.xlsx`
+
+| Field | Value |
+|---|---|
+| SHA-256 | `b6a7431d5add1f409270d00260f288976b9e870c5328efb3030ac8a48a67303e` |
+| Size | 109091 bytes |
+| Generated (UTC) | 2026-12-02 07:48:04 |
+| 00_Guide version | `Stage1_Final_v1.4` |
+| Regression report | `docs/stage-1-final-v14-acceptance-results.md` |
+| Independent engine | formulas 1.3.4 (Microsoft Excel not available) |
+| Result | **21 / 21 PASS** (prior P0 suite + v1.4 mutations) |
+
+v1.4 corrections only:
+
+1. Reject invalid production yields, negative recipe/labour quantities, and negative wages; keep valid zero distinct via `ISNUMBER`.
+2. Complete Active + effective-date + scenario applicability for recipe headers; Active gates for recipe lines, labour roles, standard activities, and activity mappings.
+3. Prefer `ISNUMBER` over `=""` on numeric calculated costs so Tea UPC `$1.20` and single SKUs remain OK with zero packaging / zero OH.
+4. Fix coverage to matching CALC capacities (`CHK-COV-RA` → `ra_first+std_labour` = `A113:A132`); prefer `COUNTIFS` with helper columns.
+
+Deferred DEF-001..003 remain in the decision log.
+
 ## 6. Scope restriction
 
 Limited Stage 1 final remediation only. No architecture redesign, Stage 2, financial statements, or web dashboard.
 
 Once the five P0 items have passed independent validation, stop and await owner approval.
+
+**v1.4 status:** regression corrections complete and independently recalculated. Stopped. Awaiting owner approval before Stage 2.
