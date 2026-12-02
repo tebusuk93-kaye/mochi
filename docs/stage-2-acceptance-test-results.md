@@ -1,73 +1,57 @@
-# Stage 2 Acceptance Test Results — v1.0
+# Stage 2 v1.1 — Independent Acceptance Results
 
-**Workbook:** `Atelier_Mochi_Reference_Model_V2_Stage2_v1.0.xlsx`  
-**SHA-256:** `32fdc3e8c8a5989674180ed93842c97f93ce9266f1285a520df133fec7e71f91`  
-**Size:** 126663 bytes  
-**Generated (UTC):** 2026-12-02 08:08:51  
-**00_Guide version:** `Stage2_v1.0`  
-**Engine:** formulas 1.3.4 (Microsoft Excel NOT AVAILABLE)  
-**Totals (this gate suite):** 5 / 5 PASS
+**Engine:** formulas 1.3.4  
+**Workbook:** `Atelier_Mochi_Reference_Model_V2_Stage2_v1.1.xlsx`  
+**SHA-256:** `06171675f5e2da075ee5445d0516494194e717987dc5b648514df341d7e50d2e`  
+**Size:** 174519 bytes  
+**Generated (UTC):** 2026-12-02T08:49:51Z  
 
----
-
-## 1. Fixture A Month 1 forecast gate
+## Baseline Fixture A M1
 
 | Metric | Expected | Actual | Result |
 |---|---:|---:|---|
-| Revenue | 374.00 | 374.00 | PASS |
-| Total manufacturing cost incurred | 281.00 | 281.00 | PASS |
+| Draft / Validated Revenue | 374 | 374 | PASS |
 | Sold-product manufacturing cost | 229.822222 | 229.822222 | PASS |
 | Unsold FG disposal | 41.177778 | 41.177778 | PASS |
-| Unallocated FOH | 10.00 | 10.00 | PASS |
-| Sale-stage packaging | 7.00 | 7.00 | PASS |
-| Total COGS | 288.00 | 288.00 | PASS |
-| Gross Profit | 86.00 | 86.00 | PASS |
-| Mfg identity (sold+disposal+unalloc = incurred) | PASS | PASS | PASS |
+| Unallocated fixed OH | 10 | 10 | PASS |
+| Sale-stage packaging | 7 | 7 | PASS |
+| Total manufacturing cost incurred | 281 | 281 | PASS |
+| Total COGS | 288 | 288 | PASS |
+| Gross Profit (validated) | 86 | 86 | PASS |
+| Planned payroll | 110 | 110 | PASS |
+| M2 Unallocated FOH | 60 | 60 | PASS |
+| Qty identity | PASS | PASS | PASS |
+| Mfg identity (sold+disposal+unalloc FOH+unabsorbed=incurred) | PASS | PASS | PASS |
+| Stage 1 STR standard UPC | 3.322222 | 3.322222 | PASS |
+| Stage 1 skin batch cost | 1.5 | 1.5 | PASS |
 
-Forecast cost/sellable: STR 3.10; MAT 2.544444; TEA 1.20 (from planned payroll / qty / OH — not Standard UPC).
+## Mandatory mutations (§11)
 
-## 2. Quantity reconciliation (POOL-M1)
+| Test | Expected | Actual | Result |
+|---|---|---|---|
+| T1 New SP-006 SKU-STR qty1 @ $5 | Draft revenue 379 | 379 | PASS |
+| T2 Inactive original STR sale (Active Status) | Draft revenue 274 | 274 | PASS |
+| T3 VOH rate 0.20→0.40 | COGS 308 | 308 | PASS |
+| T4 Employer burden 0%→10% | Payroll 121; COGS 299 | 121; 299 | PASS |
+| T5 PK-003 box qty 1→2 | Sale pack 12; COGS 293 | 12; 293 | PASS |
+| T6 MAT-FRUIT purchase → 0 | Inventory SHORTAGE | SHORTAGE | PASS |
+| T7 Extra MAT-FRUIT purchase +20 | Closing inventory ↑; COGS unchanged 288 | close 20; COGS 288 | PASS |
+| T8 Yield 90%→70% | STR shortage 2; feasibility FAIL; validated blank | 2; FAIL; blank | PASS |
+| T9 Zero production (shifts remain) | Payroll 110; incurred 170; validated blank | 110; 170; blank | PASS |
+| T10 M2 continuing FOH | Period expense 60 | 60 | PASS |
+| Inactive shift SH-001 | Payroll 50 | 50 | PASS |
 
-| Product | Sold | Disposal | Defects | Result |
-|---|---:|---:|---:|---|
-| PRD-STR | 44 | 10 | 6 | PASS |
-| PRD-MAT | 32 | 4 | 4 | PASS |
-| PRD-TEA | 10 | 0 | 0 | PASS |
+## Carry-forward CF-A/B/C
 
-Feasibility: all PASS.
+| ID | Mutation | Expected | Actual | Result |
+|---|---|---|---|---|
+| CF-A | Sales DATA beyond capacity 20 | S2-COV-SALES FAIL; SUMPRODUCT(LEN) coverage | FAIL | PASS |
+| CF-B | PRD-STR yield override = 0% | Standard UPC Validation INVALID | INVALID | PASS |
+| CF-C | PRC-BOX unit price = 0 | Sale-stage pack 2 (cups only); valid | 2 | PASS |
 
-## 3. Manufacturing cost reconciliation
+## Notes
 
-| Product | DM | DL | VOH | FOH | Prod pack | Allocated |
-|---|---:|---:|---:|---:|---:|---:|
-| STR | 60 | 60 | 12 | 30 | 5.40 | 167.40 |
-| MAT | 20 | 40 | 8 | 20 | 3.60 | 91.60 |
-| TEA | 2 | 10 | 0 | 0 | 0 | 12.00 |
-| Unallocated FOH | | | | 10 | | |
-| **Incurred** | | | | | | **281.00** |
-
-## 4. Frozen Stage 1 baseline (still PASS)
-
-| Metric | Expected | Actual |
-|---|---:|---:|
-| Skin batch / unit | 1.50 / 0.15 | match |
-| STR Standard DL | 1.20 | match |
-| STR / MAT / TEA Standard sellable UPC | 3.322222 / 2.544444 / 1.20 | match |
-| Box Standard SKU | 12.233333 | match |
-
-## 5. Carry-forward verification
-
-| ID | Result | Notes |
-|---|---|---|
-| CF-A | PASS | Coverage uses `SUMPRODUCT((LEN>0)*Active)`; overflow Active map → result > 0 |
-| CF-B | PASS | Yield override 0 → PRD-STR Validation INVALID |
-| CF-C | PASS | PRC-BOX price 0 → pack extended 0; COGS 283 (valid zero path) |
-
-## 6. Not evaluated / deferred
-
-| Item | Status |
-|---|---|
-| Microsoft Excel native recalc | NOT EVALUATED (engine unavailable) |
-| Fixture A Month 2 statements | NOT IN SCOPE (Stage 3) |
-| Full AR/AP / OPEX / CAPEX schedules | NOT IN SCOPE (Stage 3) |
-| Spec T09–T30 full mutation battery | Partial — core M1 gate + CF items run; remainder deferred with Stage 3+ |
+- Active Status for sales is column M on `09_Sales Plan` (Scenario is L).
+- Unabsorbed manufacturing cost (zero sellable) is recognized separately from COGS; zero-production incurred = payroll + unallocated FOH.
+- Manufacturing depreciation remains explicitly zero in this Stage 2 fixture.
+- Stage 2 **not** submitted for owner approval until the coordinator confirms this report; Stage 3 not started.

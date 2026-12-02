@@ -1,60 +1,32 @@
-# Stage 2 Implementation Report — Operations & Forecast COGS
+# Stage 2 Implementation Report — v1.1
 
-**Workbook:** `Atelier_Mochi_Reference_Model_V2_Stage2_v1.0.xlsx`  
-**Base:** Frozen Stage 1 Final v1.4 (standard costing architecture preserved)  
-**Owner authorization:** 2026-12-02 Stage 1 conditional approval + Stage 2 authorization  
-**Scope stop:** No Stage 3 financial statements; no web dashboard
+**Deliverable:** `reference-model/Atelier_Mochi_Reference_Model_V2_Stage2_v1.1.xlsx`  
+**Builder:** `reference-model/build_stage2_v11.py`  
+**Base:** Stage 1 Final v1.4 (frozen)  
+**Stop:** Before Stage 3 / dashboard
 
----
+## What changed vs v1.0
 
-## 1. What was built
+v1.0 Fixture A arithmetic was accepted but rejected for release because forecast CALC was fixture-hardcoded. v1.1 completes the approved Stage 2 architecture with generic calculation-row expansion:
 
-| Layer | Sheets | Role |
-|---|---|---|
-| DATA | 07_Trading Terms, 08_Activities, 09_Sales Plan, 10_Production Plan, 11_Shift Plan, 12_Purchase Plan | Fixture A M1 plans + minimal terms |
-| CALC | 17_Quantity Calc, 18_Revenue Calc | Demand expansion, production recon, revenue |
-| CALC (extended) | 20_DL (Tables F–G), 21_OH (Tables C–D), 22_UPC (Table E) | Planned payroll, forecast OH, **Forecast** mfg cost |
-| CALC | 23_COGS Calc, 25_CAPEX Calc (stub), 27_WC Calc (thin issue rates) | COGS recon; **mfg dep = 0** explicit |
+- SKU×composition demand expansion (`17_Quantity Calc`) via `ParentSKU|Seq` keys
+- Revenue from Active sales + effective-dated channel prices / overrides (`18_Revenue Calc`)
+- Recipe explosion + packaging drivers + WA inventory issue rates (`27_WC Calc`)
+- Shift-based planned payroll with effective wage + blank→default burden (`20_DL Calc`)
+- OH from Operating Cost Master / pools / drivers (`21_OH Calc`) — no hardcoded 0.2
+- Forecast manufacturing cost per production-plan DATA row (`22_UPC Calc` Table E)
+- Draft vs validated revenue; feasibility-gated validated forecast
+- Unabsorbed mfg cost when sellable = 0 (paid sessions still recognized)
+- Multi-period stub (M2 continuing FOH = 60)
+- Stage 2 Model Checks + CF-A SUMPRODUCT(LEN) overflow detection
 
-Stage 1 sheets 02–06 / 19A / 19B / 19 / 20-A / 21 standard / 22-A–D / 36 remain the Stage 1 reference paths.
+## Acceptance
 
-Fixture A extensions on masters: `MAT-CUP`, `SKU-SET`, channel price, compositions SC-006/007, pack PK-004.
+See `docs/stage-2-acceptance-test-results.md` (formulas 1.3.4). Baseline + mandatory mutations + CF-A/B/C PASS.
 
----
+## Limitations (remaining)
 
-## 2. Modeling standards preserved
-
-- DATA / CALC / OUTPUT separation; one input home per fact  
-- Green LINK columns before black CALC  
-- Font colours `#0000FF` / `#008000` / `#000000`  
-- Standard UPC ≠ Forecast UPC (22 Table E separate)  
-- Forecast payroll from Shift Plan (Employees × Hours × Repetitions), not Std DL × qty  
-- Same-day daifuku disposal; no double-count of pack / OH / component labour into forecast payroll  
-- Manufacturing depreciation limited to **zero** for this Stage 2 fixture (25 stub feeds 21)
-
----
-
-## 3. Carry-forward items (CF-A/B/C)
-
-| ID | Action | Result |
-|---|---|---|
-| CF-A | Replaced coverage `COUNTIFS(...,"?*")` with `SUMPRODUCT((LEN(id)>0)*(status="Active"))` | PASS — overflow Active map detected |
-| CF-B | Confirmed 0% yield override → INVALID (v1.4 `ISNUMBER`+`>0` gate) | PASS |
-| CF-C | Explicit $0 box material cost → sale pack 0; SKU/COGS remain valid numeric path | PASS |
-
----
-
-## 4. Deferred / limitations
-
-- Full 27 WC inventory roll / AR-AP schedules → Stage 3  
-- Full CAPEX asset schedule beyond zero-mfg-dep stub → Stage 3  
-- OPEX / statements / tax → Stage 3  
-- Native Excel Table expansion (DEF-003) still deferred  
-- Microsoft Excel not available; independent engine = formulas 1.3.4  
-- CF-A Excel confirmation of `?*` vs `LEN` still recommended when Excel is available  
-
----
-
-## 5. Release
-
-See acceptance results and SHA-256 in `docs/stage-2-acceptance-test-results.md`.
+- Manufacturing depreciation explicitly zero (Stage 3 dependency)
+- No Stage 3 financial statements / dashboard
+- CALC capacities are finite; overflow must FAIL coverage checks (demonstrated)
+- Daily pool feasibility beyond monthly pools: NOT EVALUATED when no daily pools exist

@@ -156,6 +156,19 @@ Authoritative Final Gate text: `docs/stage-1-final-gate.md`.
 
 Stage 2 regression checklist must include CF-A, CF-B, CF-C plus Fixture A M1 gate and Stage 1 frozen baseline re-run.
 
+### Stage 2 v1.0 review → v1.1 completion (owner 2026-12-02)
+
+| ID | Topic | Clarification |
+|---|---|---|
+| S2-G | Generic forecast | Forecast CALC must not hardcode DEMO product/recipe/pack/OH IDs or single-month fixture pairings. Reuse Stage 1 masters. |
+| S2-S | Sales/qty | SKU-driven demand expansion; Active sales; channel/effective prices; pool-safe feasibility |
+| S2-I | Inventory | Recipe explosion → consumption; receipts; WA issue; shortages; DM from issue×qty not Std DM×gross alone |
+| S2-P | Pack/payroll/OH | Packaging Composition drivers; effective-dated wages + burden; Operating Cost Master rates/pools |
+| S2-R | Recon / readiness | Qty & mfg identities; draft vs validated revenue; zero production still recognizes incurred payroll/OH |
+| S2-C | Coverage | Multi-period/pool; capacity FAIL not silent omit |
+
+Authoritative completion text: `docs/stage-2-v1.1-completion-gate.md`. Target workbook: `Atelier_Mochi_Reference_Model_V2_Stage2_v1.1.xlsx`.
+
 ---
 
 ## 8. Approval gate
@@ -166,5 +179,6 @@ Stage 2 regression checklist must include CF-A, CF-B, CF-C plus Fixture A M1 gat
 - [x] Stage 1 limited remediation completed (21/21 independent tests PASS)
 - [x] Stage 1 Final v1.4 regression corrections completed (21/21 independent tests PASS)
 - [x] Owner conditionally approved Stage 1 Final v1.4 (architecture freeze) and authorized Stage 2 (2026-12-02)
-- [ ] Owner independently approves Stage 2 workbook
+- [x] Stage 2 v1.0 Fixture A arithmetic accepted; **generic forecast incomplete — not approved**
+- [ ] Owner independently approves Stage 2 v1.1 (generic forecast complete)
 - [ ] Stage 3 authorized only after that approval
