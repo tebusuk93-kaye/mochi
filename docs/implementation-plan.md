@@ -1,6 +1,6 @@
 # Stage 0 — Phased Implementation Plan and Release Gates
 
-**Status:** Stage 3 Final v1.2 delivered (financial integration remediation). Stage 4/5 deferred.  
+**Status:** Stage 4 v1.0 delivered (scenario analysis + Stage 4 init). Stage 5 deferred.  
 **Authority:** Spec §14–15
 
 ---

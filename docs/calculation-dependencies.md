@@ -250,6 +250,19 @@ Gate: `docs/stage-3-v1.1-completion-gate.md`.
 
 Gate: `docs/stage-3-final-v1.2-completion-gate.md`.
 
+### Stage 4 v1.0 scenario analysis
+
+| Domain | Stage 4 rule |
+|---|---|
+| Tax settlement | Income/sales tax remittance via Month Index + lag (like AR); lag validated |
+| Purchase tax | Nonrecoverable → inventory receipt value; recoverable outside inventory; AP gross = net×(1+rate) |
+| Tax treatments | Treatment ID → rate; Price Basis Override; explicit 0 valid; inactive/neg/missing INVALID |
+| Scenarios | Active Scenario (`01!D5`) filters OPEX; Upside/Downside inherit Base sales/prod; one FS engine |
+| Analyses | 32←18/23/24/29; 33←29–31/26; 34←30/31 + min cash; 35←scenario SUMIFS + selected FS |
+| Funding | Shortfall displayed only — no automatic borrowing/equity |
+
+Gate: `docs/stage-4-v1.0-completion-gate.md`.
+
 ---
 
 ## 6. Compliance with original hierarchy
