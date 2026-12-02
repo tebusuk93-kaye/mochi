@@ -183,6 +183,18 @@ Authoritative completion text: `docs/stage-2-v1.1-completion-gate.md`. Target wo
 
 Authoritative completion text: `docs/stage-2-v1.2-completion-gate.md`. Target workbook: `Atelier_Mochi_Reference_Model_V2_Stage2_v1.2.xlsx`.
 
+### Stage 2 v1.2 review → v1.3 grain completion (owner 2026-12-02)
+
+| ID | Topic | Clarification |
+|---|---|---|
+| S2-v13-P0-1 | Cross-pool once | Allocate each shift’s loaded payroll once across OpKeys by operational gross; UPC DL/pack never product×month alone |
+| S2-v13-P0-2 | Monthly inventory | Recipe/pack explosion carries Scenario+Month; M2 production must not inflate M1 consume; WA issue per month |
+| S2-v13-P0-3 | Generic months | Identical monthly COGS formulas for all MONTHS (incl. 2026-03); M2 baseline COGS 60 |
+| S2-v13-P0-4 | Shared-session | Blank product + session must not omit cost; incurred payroll = allocated + unallocated; incomplete → INVALID |
+| S2-v13-P0-5 | Readiness | Invalid/incomplete sales, missing/dup OpKeys, shortages, payroll/OH/qty failures → NOT READY; validated blank |
+
+Authoritative completion text: `docs/stage-2-v1.3-completion-gate.md`. Target workbook: `Atelier_Mochi_Reference_Model_V2_Stage2_v1.3.xlsx`.
+
 ---
 
 ## 8. Approval gate
@@ -195,7 +207,8 @@ Authoritative completion text: `docs/stage-2-v1.2-completion-gate.md`. Target wo
 - [x] Owner conditionally approved Stage 1 Final v1.4 (architecture freeze) and authorized Stage 2 (2026-12-02)
 - [x] Stage 2 v1.0 Fixture A arithmetic accepted; **generic forecast incomplete — not approved**
 - [x] Stage 2 v1.1 generic paths improved; **grain/integration incomplete — not approved**
-- [x] Stage 2 v1.2 workbook delivered (grain + WA + monthly integration); awaiting owner independent review
-- [ ] Owner independently approves Stage 2 v1.2
+- [x] Stage 2 v1.2 workbook delivered (grain + WA + monthly integration); **P0 grain gaps — not approved**
+- [x] Stage 2 v1.3 workbook delivered (cross-pool / monthly inventory / generic months / shared-session / readiness); awaiting owner independent review
+- [ ] Owner independently approves Stage 2 v1.3
 - [ ] Stage 3 authorized only after that approval
 

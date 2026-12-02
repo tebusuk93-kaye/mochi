@@ -178,6 +178,21 @@ Inventory WA uses opening qty **and** opening value; closing rolls to next month
 
 Authoritative remediation text: `docs/stage-2-v1.2-completion-gate.md`.
 
+### Stage 2 grain completion (v1.3)
+
+v1.2 left cross-pool DL/pack duplication, non-month-aware explosion, hardcoded M2 schedule zeros, shared-session omission, and weak readiness. v1.3 completes the grain contract:
+
+| Domain | v1.3 grain rule |
+|---|---|
+| Payroll → UPC DL | Shift loaded once; Table G allocates to **OpKey** by product×month (or session×month) gross share; UPC XLOOKUP by OpKey ID |
+| Production pack | OpKey sellable × month pack unit rate (never product-total repeated per pool) |
+| Material / pack consume | Recipe & pack explosion keyed **Recipe/Pack × Forecast Month**; inventory consume month-filtered |
+| Monthly COGS | Generic identical formulas for every month in MONTHS (2026-01/02/03) |
+| Shared session | Blank product + session → allocate by month gross or Unallocated=full; never omit; INVALID if incomplete |
+| Readiness | Any FAIL/INVALID/incomplete (sales, OpKeys, inventory, payroll, capacity) → NOT READY; validated revenue blank |
+
+Per-table register: `docs/stage-2-v1.3-table-grain-register.md`. Gate: `docs/stage-2-v1.3-completion-gate.md`.
+
 ---
 
 ## 6. Compliance with original hierarchy
