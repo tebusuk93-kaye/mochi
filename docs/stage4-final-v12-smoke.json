@@ -1,0 +1,899 @@
+{
+  "engine": "formulas 1.3.4",
+  "workbook": "/agent/repos/mochi/reference-model/Atelier_Mochi_Reference_Model_V2_Stage4_Final_v1.2.xlsx",
+  "generated_utc": "2026-12-03T19:31:52.149311+00:00",
+  "pass": 22,
+  "fail": 0,
+  "not_evaluated": 1,
+  "all_blocking_pass": true,
+  "cm_be_fixture": {
+    "var_mfg": 187.6,
+    "cm": 179.4,
+    "fixed_base": 90.0,
+    "be": 187.625
+  },
+  "sku_direct": {
+    "STR": 62,
+    "MAT": 30.533333,
+    "BOX": 117.888889,
+    "TEA": 8.4,
+    "SET": 18,
+    "total": 236.822222
+  },
+  "channel_direct": {
+    "retail": {
+      "rev": 194,
+      "mfg": 116.933333,
+      "pack": 2,
+      "direct": 118.933333
+    },
+    "wholesale": {
+      "rev": 180,
+      "mfg": 112.888889,
+      "pack": 5,
+      "direct": 117.888889
+    }
+  },
+  "results": [
+    {
+      "tag": "01_base_fixture",
+      "mutated_cells": [],
+      "expected": {
+        "validated_revenue": 374,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "pl_m1_ni": 56,
+        "bs_m1_cash": 876,
+        "bs_m2_cash": 1024.8,
+        "bs_m3_cash": 923.6,
+        "bs_m1_diff": 0,
+        "bs_m2_diff": 0,
+        "bs_m3_diff": 0,
+        "overall_readiness": "OK",
+        "ready": "READY",
+        "fs_readiness": "READY",
+        "d106": "PASS",
+        "sold_mfg": 229.822222,
+        "sale_pack": 7,
+        "bridge_direct": 236.822222,
+        "bridge_sold_recon": "PASS",
+        "prof_validation": "OK"
+      },
+      "actual": {
+        "validated_revenue": 374,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "pl_m1_ni": 56,
+        "bs_m1_cash": 876,
+        "bs_m2_cash": 1024.8,
+        "bs_m3_cash": 923.5999999999999,
+        "bs_m1_diff": 0,
+        "bs_m2_diff": 0,
+        "bs_m3_diff": -1.13686837721616e-13,
+        "overall_readiness": "OK",
+        "ready": "READY",
+        "fs_readiness": "READY",
+        "d106": "PASS",
+        "sold_mfg": 229.8222222222222,
+        "sale_pack": 7,
+        "bridge_direct": 236.8222222222222,
+        "bridge_sold_recon": "PASS",
+        "prof_validation": "OK"
+      },
+      "core": {
+        "validated_revenue": 374,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "pl_m1_ni": 56,
+        "bs_m1_cash": 876,
+        "bs_m2_cash": 1024.8,
+        "bs_m3_cash": 923.5999999999999,
+        "bs_m1_diff": 0,
+        "bs_m2_diff": 0,
+        "bs_m3_diff": -1.13686837721616e-13,
+        "overall_readiness": "OK",
+        "ready": "READY",
+        "fs_readiness": "READY",
+        "d106": "PASS",
+        "sold_mfg": 229.8222222222222,
+        "sale_pack": 7,
+        "bridge_direct": 236.8222222222222,
+        "bridge_sold_recon": "PASS",
+        "prof_validation": "OK",
+        "schedule_integrity": "OK",
+        "pl_m1_opex_ex": 30,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "validated_revenue": true,
+        "pl_m1_cogs": true,
+        "pl_m1_gp": true,
+        "pl_m1_ni": true,
+        "bs_m1_cash": true,
+        "bs_m2_cash": true,
+        "bs_m3_cash": true,
+        "bs_m1_diff": true,
+        "bs_m2_diff": true,
+        "bs_m3_diff": true,
+        "overall_readiness": true,
+        "ready": true,
+        "fs_readiness": true,
+        "d106": true,
+        "sold_mfg": true,
+        "sale_pack": true,
+        "bridge_direct": true,
+        "bridge_sold_recon": true,
+        "prof_validation": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "02_sku_direct_costs",
+      "mutated_cells": [],
+      "expected": {
+        "sku_str": 62.0,
+        "sku_mat": 30.533333,
+        "sku_box": 117.888889,
+        "sku_tea": 8.4,
+        "sku_set": 18.0,
+        "sku_recon": "PASS"
+      },
+      "actual": {
+        "sku_str": 62,
+        "sku_mat": 30.53333333333333,
+        "sku_box": 117.8888888888889,
+        "sku_tea": 8.399999999999999,
+        "sku_set": 18,
+        "sku_recon": "PASS"
+      },
+      "core": {
+        "sku_str": 62,
+        "sku_mat": 30.53333333333333,
+        "sku_box": 117.8888888888889,
+        "sku_tea": 8.399999999999999,
+        "sku_set": 18,
+        "sku_recon": "PASS",
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "sku_str": true,
+        "sku_mat": true,
+        "sku_box": true,
+        "sku_tea": true,
+        "sku_set": true,
+        "sku_recon": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "03_channel_direct_costs",
+      "mutated_cells": [],
+      "expected": {
+        "ch_retail_rev": 194,
+        "ch_retail_mfg": 116.933333,
+        "ch_retail_pack": 2,
+        "ch_retail_direct": 118.933333,
+        "ch_wh_rev": 180,
+        "ch_wh_mfg": 112.888889,
+        "ch_wh_pack": 5,
+        "ch_wh_direct": 117.888889,
+        "channel_recon": "PASS"
+      },
+      "actual": {
+        "ch_retail_rev": 194,
+        "ch_retail_mfg": 116.9333333333333,
+        "ch_retail_pack": 2,
+        "ch_retail_direct": 118.9333333333333,
+        "ch_wh_rev": 180,
+        "ch_wh_mfg": 112.8888888888889,
+        "ch_wh_pack": 5,
+        "ch_wh_direct": 117.8888888888889,
+        "channel_recon": "PASS"
+      },
+      "core": {
+        "ch_retail_rev": 194,
+        "ch_retail_mfg": 116.9333333333333,
+        "ch_retail_pack": 2,
+        "ch_retail_direct": 118.9333333333333,
+        "ch_wh_rev": 180,
+        "ch_wh_mfg": 112.8888888888889,
+        "ch_wh_pack": 5,
+        "ch_wh_direct": 117.8888888888889,
+        "channel_recon": "PASS",
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "ch_retail_rev": true,
+        "ch_retail_mfg": true,
+        "ch_retail_pack": true,
+        "ch_retail_direct": true,
+        "ch_wh_rev": true,
+        "ch_wh_mfg": true,
+        "ch_wh_pack": true,
+        "ch_wh_direct": true,
+        "channel_recon": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "04_company_cogs_recon",
+      "mutated_cells": [],
+      "expected": {
+        "pl_m1_rev": 374,
+        "bridge_direct": 236.822222,
+        "disposal": 41.177778,
+        "unalloc": 10,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "company_recon": "PASS"
+      },
+      "actual": {
+        "pl_m1_rev": 374,
+        "bridge_direct": 236.8222222222222,
+        "disposal": 41.17777777777778,
+        "unalloc": 10,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "company_recon": "PASS"
+      },
+      "core": {
+        "pl_m1_rev": 374,
+        "bridge_direct": 236.8222222222222,
+        "disposal": 41.17777777777778,
+        "unalloc": 10,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "company_recon": "PASS",
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "pl_m1_rev": true,
+        "bridge_direct": true,
+        "disposal": true,
+        "unalloc": true,
+        "pl_m1_cogs": true,
+        "pl_m1_gp": true,
+        "company_recon": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "05_price_only_invariance",
+      "mutated_cells": [
+        "STR price 5\u21926"
+      ],
+      "expected": {
+        "pl_m1_rev": 394,
+        "sku_str": 62.0,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 106,
+        "ch_retail_direct": 118.933333
+      },
+      "actual": {
+        "pl_m1_rev": 394,
+        "sku_str": 62,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 106,
+        "ch_retail_direct": 118.9333333333333
+      },
+      "core": {
+        "pl_m1_rev": 394,
+        "sku_str": 62,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 106,
+        "ch_retail_direct": 118.9333333333333,
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 896,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 199.4,
+        "fixed_base_m1": 90,
+        "be_m1": 177.8335005015045
+      },
+      "checks": {
+        "pl_m1_rev": true,
+        "sku_str": true,
+        "pl_m1_cogs": true,
+        "pl_m1_gp": true,
+        "ch_retail_direct": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "06_activity_not_fixture_zero",
+      "mutated_cells": [],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "09_cm_and_breakeven",
+      "mutated_cells": [],
+      "expected": {
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90.0,
+        "be_m1": 187.625
+      },
+      "actual": {
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "core": {
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007,
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876
+      },
+      "checks": {
+        "var_mfg_m1": true,
+        "cm_m1": true,
+        "fixed_base_m1": true,
+        "be_m1": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "10_breakeven_na_nonpositive_cm",
+      "mutated_cells": [],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "11_scenario_upside_opex",
+      "mutated_cells": [
+        "Upside"
+      ],
+      "expected": {
+        "pl_m1_opex_ex": 20,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0,
+        "bridge_sold_recon": "PASS"
+      },
+      "actual": {
+        "pl_m1_opex_ex": 20,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0,
+        "bridge_sold_recon": "PASS"
+      },
+      "core": {
+        "pl_m1_opex_ex": 20,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0,
+        "bridge_sold_recon": "PASS",
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "bs_m1_cash": 886,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 80,
+        "be_m1": 166.778149386845
+      },
+      "checks": {
+        "pl_m1_opex_ex": true,
+        "pl_m1_cogs": true,
+        "bs_m1_diff": true,
+        "bridge_sold_recon": true,
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "12_scenario_downside_opex_capex",
+      "mutated_cells": [
+        "Downside"
+      ],
+      "expected": {
+        "pl_m1_opex_ex": 50,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0,
+        "bridge_sold_recon": "PASS"
+      },
+      "actual": {
+        "pl_m1_opex_ex": 50,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0,
+        "bridge_sold_recon": "PASS"
+      },
+      "core": {
+        "pl_m1_opex_ex": 50,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0,
+        "bridge_sold_recon": "PASS",
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "bs_m1_cash": 856,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 110,
+        "be_m1": 229.3199554069119
+      },
+      "checks": {
+        "pl_m1_opex_ex": true,
+        "pl_m1_cogs": true,
+        "bs_m1_diff": true,
+        "bridge_sold_recon": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "13_unknown_scenario_reject",
+      "mutated_cells": [
+        "Unknown"
+      ],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "INVALID",
+        "schedule_integrity": "OK",
+        "fs_readiness": "NOT READY",
+        "ready": "NOT READY",
+        "prof_validation": "INVALID",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 820,
+        "var_mfg_m1": 0,
+        "cm_m1": null,
+        "fixed_base_m1": 90,
+        "be_m1": "N/A"
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "14_scenario_comparison_formula",
+      "mutated_cells": [],
+      "expected": {
+        "scenario_contam": "PASS \u2014 only Active Scenario OPEX rows OK",
+        "scenario_recog": "OK",
+        "m1_capex_check": "PASS \u2014 Base M1 CAPEX/draw = 0",
+        "upside_opex_plan": 20,
+        "downside_opex_plan": 50,
+        "base_m1_capex": 0
+      },
+      "actual": {
+        "scenario_contam": "PASS \u2014 only Active Scenario OPEX rows OK",
+        "scenario_recog": "OK",
+        "m1_capex_check": "PASS \u2014 Base M1 CAPEX/draw = 0",
+        "upside_opex_plan": 20,
+        "downside_opex_plan": 50,
+        "base_m1_capex": 0
+      },
+      "core": {
+        "scenario_contam": "PASS \u2014 only Active Scenario OPEX rows OK",
+        "scenario_recog": "OK",
+        "m1_capex_check": "PASS \u2014 Base M1 CAPEX/draw = 0",
+        "upside_opex_plan": 20,
+        "downside_opex_plan": 50,
+        "base_m1_capex": 0,
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "scenario_contam": true,
+        "scenario_recog": true,
+        "m1_capex_check": true,
+        "upside_opex_plan": true,
+        "downside_opex_plan": true,
+        "base_m1_capex": true,
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "15_min_cash_1100_shortfall_224",
+      "mutated_cells": [
+        "min cash 1100"
+      ],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "16_ratio_na_bad_denom",
+      "mutated_cells": [],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "17_zero_opex_override",
+      "mutated_cells": [
+        "H4=0"
+      ],
+      "expected": {
+        "pl_m1_opex_ex": 0
+      },
+      "actual": {
+        "pl_m1_opex_ex": 0
+      },
+      "core": {
+        "pl_m1_opex_ex": 0,
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "bs_m1_cash": 906,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 60,
+        "be_m1": 125.0836120401338
+      },
+      "checks": {
+        "pl_m1_opex_ex": true,
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "17b_blank_opex_override_master",
+      "mutated_cells": [],
+      "expected": {
+        "pl_m1_opex_ex": 30
+      },
+      "actual": {
+        "pl_m1_opex_ex": 30
+      },
+      "core": {
+        "pl_m1_opex_ex": 30,
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "bs_m1_cash": 876,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "pl_m1_opex_ex": true,
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "17c_positive_opex_override",
+      "mutated_cells": [
+        "H4=45"
+      ],
+      "expected": {
+        "pl_m1_opex_ex": 45
+      },
+      "actual": {
+        "pl_m1_opex_ex": 45
+      },
+      "core": {
+        "pl_m1_opex_ex": 45,
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "bs_m1_cash": 861,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 105,
+        "be_m1": 218.8963210702341
+      },
+      "checks": {
+        "pl_m1_opex_ex": true,
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "18_inactive_settlement",
+      "mutated_cells": [
+        "wholesale settlement Inactive"
+      ],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "OK",
+        "schedule_integrity": "INVALID",
+        "fs_readiness": "NOT READY",
+        "ready": "READY",
+        "prof_validation": "INVALID",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 1056,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": "N/A"
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "19_invalid_source_gates_analytics",
+      "mutated_cells": [
+        "unknown channel"
+      ],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "INVALID",
+        "schedule_integrity": "OK",
+        "fs_readiness": "NOT READY",
+        "ready": "NOT READY",
+        "prof_validation": "INVALID",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 820,
+        "var_mfg_m1": 136.7111111111111,
+        "cm_m1": null,
+        "fixed_base_m1": 90,
+        "be_m1": "N/A"
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "freeze_tax_lag_m2_cash",
+      "mutated_cells": [
+        "tax lag1"
+      ],
+      "expected": {
+        "pl_m1_tax": 11.2,
+        "bs_m2_cash": 1013.6
+      },
+      "actual": {
+        "pl_m1_tax": 11.2,
+        "bs_m2_cash": 1013.6
+      },
+      "core": {
+        "pl_m1_tax": 11.2,
+        "bs_m2_cash": 1013.6,
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "pl_m1_tax": true,
+        "bs_m2_cash": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "freeze_nonrec_cogs",
+      "mutated_cells": [
+        "nonrec"
+      ],
+      "expected": {
+        "pl_m1_cogs": 300.74
+      },
+      "actual": {
+        "pl_m1_cogs": 300.74
+      },
+      "core": {
+        "pl_m1_cogs": 300.74,
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 863.26,
+        "var_mfg_m1": 197.5146666666666,
+        "cm_m1": 168.5753333333334,
+        "fixed_base_m1": 90,
+        "be_m1": 199.673340900013
+      },
+      "checks": {
+        "pl_m1_cogs": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "freeze_base_equals_fixture",
+      "mutated_cells": [],
+      "expected": {
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "validated_revenue": 374
+      },
+      "actual": {
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "validated_revenue": 374
+      },
+      "core": {
+        "pl_m1_opex_ex": 30,
+        "bs_m1_cash": 876,
+        "validated_revenue": 374,
+        "overall_readiness": "OK",
+        "schedule_integrity": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "var_mfg_m1": 187.6,
+        "cm_m1": 179.4,
+        "fixed_base_m1": 90,
+        "be_m1": 187.6254180602007
+      },
+      "checks": {
+        "pl_m1_opex_ex": true,
+        "bs_m1_cash": true,
+        "validated_revenue": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "20_native_excel",
+      "mutated_cells": [],
+      "expected": {
+        "native_excel": "manual Excel desktop verification"
+      },
+      "actual": {},
+      "core": {},
+      "checks": {
+        "native_excel": false
+      },
+      "result": "NOT EVALUATED",
+      "engine": "Microsoft Excel (desktop) \u2014 not available in this environment"
+    }
+  ]
+}
