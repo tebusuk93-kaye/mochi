@@ -266,6 +266,19 @@ Authoritative gate: `docs/stage-4-v1.0-completion-gate.md`. Target: `Atelier_Moc
 Authoritative gate: `docs/stage-4-v1.1-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage4_v1.1.xlsx`.  
 **Stage 5 remains deferred** until owner independently approves Stage 4.
 
+### Stage 4 Final v1.2 residual P0 remediation (2026-12-03)
+
+| ID | Topic | Clarification |
+|---|---|---|
+| S4-V12-P01 | Scenario-aware COGS bridge | Bridge OpKey uses effective OpKey scenario inheritance; missing costs INVALID; recon FAIL → Profitability INVALID |
+| S4-V12-P02 | CM / break-even behaviour | Allocated FOH not variable; fixed base = period FOH + fixed OPEX; N/A if CM≤0 |
+| S4-V12-P03 | Scenario comparison | Formula-driven Base/Upside/Downside; M1 CAPEX/financing month filters; simultaneous FS INCOMPLETE |
+| S4-V12-P04 | Generic dims / ratios | Analysis Month selector; DSCR/WC with current debt; N/A undefined |
+| S4-V12-P05 | OPEX zero retrieval | ISNUMBER override; numeric 0 ≠ blank; blank/zero/positive tested |
+
+Authoritative gate: `docs/stage-4-final-v1.2-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage4_Final_v1.2.xlsx`.  
+**Stage 5 remains deferred** until owner independently approves Stage 4 Final v1.2.
+
 ---
 
 ## 8. Approval gate
@@ -287,6 +300,7 @@ Authoritative gate: `docs/stage-4-v1.1-completion-gate.md`. Target: `Atelier_Moc
 - [x] Owner conditionally approved Stage 3 Final v1.2 and authorized Stage 4 (2026-12-02)
 - [x] Stage 4 v1.0 workbook delivered (init A–E + profitability/ratios/funding/scenarios)
 - [x] Stage 4 v1.1 workbook delivered (sales COGS bridge + profitability/scenario remediation)
-- [ ] Owner independently approves Stage 4 v1.1
+- [x] Stage 4 Final v1.2 workbook delivered (scenario-aware bridge + CM/BE + comparison + OPEX zero)
+- [ ] Owner independently approves Stage 4 Final v1.2
 - [ ] Stage 5 authorized only after that approval
 
