@@ -3,16 +3,19 @@
 **For:** Independent owner review at Stage 5A gate  
 **Authority:** `docs/stage-5a-v1.0-completion-gate.md`  
 **Branch:** `cursor/stage5a-analytical-v10-0d8e`  
+**Commit (workbook deliverable):** `f3942a855299123e79bdff678d6d10594f165495`  
 **Do not merge to main. Do not start Stage 5B/5C without owner approval. No dashboard.**
 
 ## 1. Downloadable workbook
 
-**GitHub file view (commit-pinned after push):** see commit SHA in §2 / PR.  
+**GitHub file view (commit-pinned):**  
+https://github.com/tebusuk93-kaye/mochi/blob/f3942a855299123e79bdff678d6d10594f165495/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_v1.0.xlsx
+
+**Direct raw download (commit-pinned):**  
+https://raw.githubusercontent.com/tebusuk93-kaye/mochi/f3942a855299123e79bdff678d6d10594f165495/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_v1.0.xlsx
+
 **Branch tip file view:**  
 https://github.com/tebusuk93-kaye/mochi/blob/cursor/stage5a-analytical-v10-0d8e/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_v1.0.xlsx
-
-**Direct raw download (branch tip):**  
-https://raw.githubusercontent.com/tebusuk93-kaye/mochi/cursor/stage5a-analytical-v10-0d8e/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_v1.0.xlsx
 
 ## 2. Artifact identity
 
