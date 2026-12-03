@@ -1,6 +1,6 @@
 # Stage 0 — Phased Implementation Plan and Release Gates
 
-**Status:** Stage 4 v1.0 delivered (scenario analysis + Stage 4 init). Stage 5 deferred.  
+**Status:** Stage 4 Final v1.2 conditionally approved; **Stage 5A delivered** (analytical remediation). Stage 5B/5C not started.  
 **Authority:** Spec §14–15
 
 ---
@@ -29,7 +29,24 @@
 | **2 — Operations & forecast COGS** | Activities, pools, sales, production, shifts (Repetitions), purchases; 17, 18 (dual price basis), 27-A issue rates, valued DM, 20-B/C, **25 before final 21**, 22-C, 23 | 07–12, 14→25 early as needed, 17, 18, 19-C, 20-B/C, 21, 22-C, 23, 27-A | Month 1 Fixture A qty/cost/waste match; monthly identities; mfg dep upstream complete or explicitly limited |
 | **3 — Integrated statements** | OPEX, CAPEX completion, Debt (fee treatment field), WC completion, Tax, Opening, P&L/CF/BS | 13–16, 24–31 | Both Fixture A months match; BS balances; no plugs |
 | **4 — Scenarios & analysis** | Profitability (D-120 measures), ratios, funding, scenarios, Model Checks (incl. capacity) | 32–36 | Analyses reconcile; critical checks PASS |
-| **5 — Production-ready Excel** | Approved horizon/products/channels/scenarios; formatting; expansion proof | Full register polish | Standalone recalculating XLSX; limitations documented |
+| **5A — Analytical remediation** | Genuine CM/BE cost behaviour; simultaneous scenario comparison; month-consistent analytical recon; ratio/current-debt/DSCR hygiene | 32–35 (analytics only; FS engine frozen) | Owner Stage 5A gate; freeze paths preserved |
+| **5B — Horizon & contractual maturity** *(not implemented)* | Expand forecast horizon toward approved 36 months; contractual debt maturity beyond short horizon; full schedule-driven current/noncurrent; native Excel regression as available | Horizon/MONTHS + 26/33/34 | Do not invent repayments; incomplete maturity → N/A until schedule complete |
+| **5C — Production polish** *(not implemented)* | Formatting/colour audit; Tables/capacity proof; formula simplification; lender-ready packaging; dashboard still out of scope unless separately authorized | Full register polish | Standalone recalculating XLSX; limitations documented |
+| **5 — Production-ready Excel** *(umbrella)* | 5A → 5B → 5C sequence; no dashboard in 5A/5B | See 5A–5C | Each substage gated |
+
+### Stage 5B requirements (record only — do not implement in 5A)
+
+1. Configurable horizon expansion (default path toward 36 months) without breaking Fixture A freeze months.
+2. Contractual principal schedule covering next-12-month current portion when horizon ≥ 12; otherwise label maturity incomplete / N/A.
+3. Re-validate DSCR, liquidity, and WC on the expanded schedule; no invented amortization.
+4. Native Excel desktop evaluation when available.
+
+### Stage 5C requirements (record only — do not implement in 5A)
+
+1. Header/colour/legend audit to approved RGB; remove residual fixture-only labels where generic.
+2. Capacity/Tables expansion proof and Model Checks for exhaustion.
+3. Formula simplification pass (no behaviour change); lender-ready packaging notes.
+4. Dashboard remains out of scope unless owner authorizes a separate track.
 
 Each stage produces: recoverable workbook version, updated dependency map, test report, open-issues list. Do not advance without gate + owner approval. Prefer a small correct reference model before expanding the full register.
 

@@ -1,0 +1,749 @@
+{
+  "engine": "formulas 1.3.4",
+  "workbook": "/agent/repos/mochi/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_v1.0.xlsx",
+  "generated_utc": "2026-12-03T20:42:28.972305+00:00",
+  "pass": 19,
+  "fail": 0,
+  "not_evaluated": 1,
+  "all_blocking_pass": true,
+  "cm_be_fixture": {
+    "vc": 118.0,
+    "cm": 256.0,
+    "fixed_base": 200.0,
+    "be": 292.1875,
+    "cm_pct": 0.6844919786096256
+  },
+  "results": [
+    {
+      "tag": "01_base_fixture",
+      "mutated_cells": [],
+      "expected": {
+        "validated_revenue": 374,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "pl_m1_ni": 56,
+        "bs_m1_cash": 876,
+        "bs_m2_cash": 1024.8,
+        "bs_m3_cash": 923.6,
+        "bs_m1_diff": 0,
+        "bs_m2_diff": 0,
+        "bs_m3_diff": 0,
+        "overall_readiness": "OK",
+        "ready": "READY",
+        "fs_readiness": "READY",
+        "sold_mfg": 229.822222,
+        "sale_pack": 7,
+        "bridge_direct": 236.822222,
+        "bridge_sold_recon": "PASS",
+        "prof_validation": "OK"
+      },
+      "actual": {
+        "validated_revenue": 374,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "pl_m1_ni": 56,
+        "bs_m1_cash": 876,
+        "bs_m2_cash": 1024.8,
+        "bs_m3_cash": 923.5999999999999,
+        "bs_m1_diff": 0,
+        "bs_m2_diff": 0,
+        "bs_m3_diff": -1.13686837721616e-13,
+        "overall_readiness": "OK",
+        "ready": "READY",
+        "fs_readiness": "READY",
+        "sold_mfg": 229.8222222222222,
+        "sale_pack": 7,
+        "bridge_direct": 236.8222222222222,
+        "bridge_sold_recon": "PASS",
+        "prof_validation": "OK"
+      },
+      "core": {
+        "validated_revenue": 374,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "pl_m1_ni": 56,
+        "bs_m1_cash": 876,
+        "bs_m2_cash": 1024.8,
+        "bs_m3_cash": 923.5999999999999,
+        "bs_m1_diff": 0,
+        "bs_m2_diff": 0,
+        "bs_m3_diff": -1.13686837721616e-13,
+        "overall_readiness": "OK",
+        "ready": "READY",
+        "fs_readiness": "READY",
+        "sold_mfg": 229.8222222222222,
+        "sale_pack": 7,
+        "bridge_direct": 236.8222222222222,
+        "bridge_sold_recon": "PASS",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "validated_revenue": true,
+        "pl_m1_cogs": true,
+        "pl_m1_gp": true,
+        "pl_m1_ni": true,
+        "bs_m1_cash": true,
+        "bs_m2_cash": true,
+        "bs_m3_cash": true,
+        "bs_m1_diff": true,
+        "bs_m2_diff": true,
+        "bs_m3_diff": true,
+        "overall_readiness": true,
+        "ready": true,
+        "fs_readiness": true,
+        "sold_mfg": true,
+        "sale_pack": true,
+        "bridge_direct": true,
+        "bridge_sold_recon": true,
+        "prof_validation": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "02_sku_direct_costs",
+      "mutated_cells": [],
+      "expected": {
+        "sku_str": 62.0,
+        "sku_mat": 30.533333,
+        "sku_box": 117.888889,
+        "sku_tea": 8.4,
+        "sku_set": 18.0
+      },
+      "actual": {
+        "sku_str": 62,
+        "sku_mat": 30.53333333333333,
+        "sku_box": 117.8888888888889,
+        "sku_tea": 8.399999999999999,
+        "sku_set": 18
+      },
+      "core": {
+        "sku_str": 62,
+        "sku_mat": 30.53333333333333,
+        "sku_box": 117.8888888888889,
+        "sku_tea": 8.399999999999999,
+        "sku_set": 18,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "sku_str": true,
+        "sku_mat": true,
+        "sku_box": true,
+        "sku_tea": true,
+        "sku_set": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "03_channel_direct_costs",
+      "mutated_cells": [],
+      "expected": {
+        "ch_retail_rev": 194,
+        "ch_retail_direct": 118.933333,
+        "ch_wh_rev": 180,
+        "ch_wh_direct": 117.888889,
+        "channel_recon": "PASS"
+      },
+      "actual": {
+        "ch_retail_rev": 194,
+        "ch_retail_direct": 118.9333333333333,
+        "ch_wh_rev": 180,
+        "ch_wh_direct": 117.8888888888889,
+        "channel_recon": "PASS"
+      },
+      "core": {
+        "ch_retail_rev": 194,
+        "ch_retail_direct": 118.9333333333333,
+        "ch_wh_rev": 180,
+        "ch_wh_direct": 117.8888888888889,
+        "channel_recon": "PASS",
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "ch_retail_rev": true,
+        "ch_retail_direct": true,
+        "ch_wh_rev": true,
+        "ch_wh_direct": true,
+        "channel_recon": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "05_price_only_invariance",
+      "mutated_cells": [
+        "STR price 5\u21926"
+      ],
+      "expected": {
+        "pl_m1_rev": 394,
+        "sku_str": 62.0,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 106
+      },
+      "actual": {
+        "pl_m1_rev": 394,
+        "sku_str": 62,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 106
+      },
+      "core": {
+        "pl_m1_rev": 394,
+        "sku_str": 62,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 106,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 276,
+        "fixed_base_m1": 200,
+        "be_m1": 285.5072463768116,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "pl_m1_rev": true,
+        "sku_str": true,
+        "pl_m1_cogs": true,
+        "pl_m1_gp": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "09_cm_breakeven_5a",
+      "mutated_cells": [],
+      "expected": {
+        "vc_m1": 118.0,
+        "cm_m1": 256.0,
+        "cm_pct_m1": 0.6844919786096256,
+        "fixed_payroll_m1": 110,
+        "fixed_foh_m1": 60,
+        "fixed_opex_m1": 30,
+        "fixed_base_m1": 200.0,
+        "be_m1": 292.1875,
+        "op_m1": 56
+      },
+      "actual": {
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "cm_pct_m1": 0.6844919786096256,
+        "fixed_payroll_m1": 110,
+        "fixed_foh_m1": 60,
+        "fixed_opex_m1": 30,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875,
+        "op_m1": 56
+      },
+      "core": {
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "cm_pct_m1": 0.6844919786096256,
+        "fixed_payroll_m1": 110,
+        "fixed_foh_m1": 60,
+        "fixed_opex_m1": 30,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875,
+        "op_m1": 56,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "vc_m1": true,
+        "cm_m1": true,
+        "cm_pct_m1": true,
+        "fixed_payroll_m1": true,
+        "fixed_foh_m1": true,
+        "fixed_opex_m1": true,
+        "fixed_base_m1": true,
+        "be_m1": true,
+        "op_m1": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "11_scenario_upside",
+      "mutated_cells": [
+        "Upside"
+      ],
+      "expected": {
+        "pl_m1_opex_ex": 20,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0
+      },
+      "actual": {
+        "pl_m1_opex_ex": 20,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0
+      },
+      "core": {
+        "pl_m1_opex_ex": 20,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 190,
+        "be_m1": 277.578125,
+        "simul": "FAIL \u2014 mirror incomplete"
+      },
+      "checks": {
+        "pl_m1_opex_ex": true,
+        "pl_m1_cogs": true,
+        "bs_m1_diff": true,
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "12_scenario_downside",
+      "mutated_cells": [
+        "Downside"
+      ],
+      "expected": {
+        "pl_m1_opex_ex": 50,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0
+      },
+      "actual": {
+        "pl_m1_opex_ex": 50,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0
+      },
+      "core": {
+        "pl_m1_opex_ex": 50,
+        "pl_m1_cogs": 288,
+        "bs_m1_diff": 0,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 220,
+        "be_m1": 321.40625,
+        "simul": "FAIL \u2014 mirror incomplete"
+      },
+      "checks": {
+        "pl_m1_opex_ex": true,
+        "pl_m1_cogs": true,
+        "bs_m1_diff": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "13_unknown_scenario",
+      "mutated_cells": [
+        "Unknown"
+      ],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "INVALID",
+        "fs_readiness": "NOT READY",
+        "ready": "NOT READY",
+        "prof_validation": "INVALID",
+        "vc_m1": 118,
+        "cm_m1": null,
+        "fixed_base_m1": 200,
+        "be_m1": "N/A",
+        "simul": "FAIL \u2014 mirror incomplete"
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "14_simultaneous_scenario_comparison",
+      "mutated_cells": [],
+      "expected": {
+        "opex_base": 30,
+        "opex_up": 20,
+        "opex_dn": 50,
+        "ni_base": 56,
+        "ni_up": 66,
+        "ni_dn": 36,
+        "m1_capex_check": "PASS \u2014 Base M1 CAPEX/draw = 0",
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside",
+        "scenario_contam": "PASS \u2014 only Active Scenario OPEX rows OK"
+      },
+      "actual": {
+        "opex_base": 30,
+        "opex_up": 20,
+        "opex_dn": 50,
+        "ni_base": 56,
+        "ni_up": 66,
+        "ni_dn": 36,
+        "m1_capex_check": "PASS \u2014 Base M1 CAPEX/draw = 0",
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside",
+        "scenario_contam": "PASS \u2014 only Active Scenario OPEX rows OK"
+      },
+      "core": {
+        "opex_base": 30,
+        "opex_up": 20,
+        "opex_dn": 50,
+        "ni_base": 56,
+        "ni_up": 66,
+        "ni_dn": 36,
+        "m1_capex_check": "PASS \u2014 Base M1 CAPEX/draw = 0",
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside",
+        "scenario_contam": "PASS \u2014 only Active Scenario OPEX rows OK",
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875
+      },
+      "checks": {
+        "opex_base": true,
+        "opex_up": true,
+        "opex_dn": true,
+        "ni_base": true,
+        "ni_up": true,
+        "ni_dn": true,
+        "m1_capex_check": true,
+        "simul": true,
+        "scenario_contam": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "14b_opex_zero_in_comparison",
+      "mutated_cells": [
+        "H4=0"
+      ],
+      "expected": {
+        "pl_m1_opex_ex": 0,
+        "opex_base": 0
+      },
+      "actual": {
+        "pl_m1_opex_ex": 0,
+        "opex_base": 0
+      },
+      "core": {
+        "pl_m1_opex_ex": 0,
+        "opex_base": 0,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 170,
+        "be_m1": 248.359375,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "pl_m1_opex_ex": true,
+        "opex_base": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "15_min_cash_shortfall",
+      "mutated_cells": [
+        "min cash 1100"
+      ],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "16_ratio_na",
+      "mutated_cells": [],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "17_opex_blank_zero_positive",
+      "mutated_cells": [],
+      "expected": {
+        "pl_m1_opex_ex": 30
+      },
+      "actual": {
+        "pl_m1_opex_ex": 30
+      },
+      "core": {
+        "pl_m1_opex_ex": 30,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "pl_m1_opex_ex": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "17b_opex_zero",
+      "mutated_cells": [
+        "H4=0"
+      ],
+      "expected": {
+        "pl_m1_opex_ex": 0
+      },
+      "actual": {
+        "pl_m1_opex_ex": 0
+      },
+      "core": {
+        "pl_m1_opex_ex": 0,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 170,
+        "be_m1": 248.359375,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "pl_m1_opex_ex": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "17c_opex_50",
+      "mutated_cells": [
+        "H4=50"
+      ],
+      "expected": {
+        "pl_m1_opex_ex": 50
+      },
+      "actual": {
+        "pl_m1_opex_ex": 50
+      },
+      "core": {
+        "pl_m1_opex_ex": 50,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 220,
+        "be_m1": 321.40625,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "pl_m1_opex_ex": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "20_month2_channel_recon",
+      "mutated_cells": [
+        "analysis month Feb"
+      ],
+      "expected": {
+        "channel_recon": "PASS",
+        "activity_recon": "PASS",
+        "prof_validation": "OK"
+      },
+      "actual": {
+        "channel_recon": "PASS",
+        "activity_recon": "PASS",
+        "prof_validation": "OK"
+      },
+      "core": {
+        "channel_recon": "PASS",
+        "activity_recon": "PASS",
+        "prof_validation": "OK",
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "channel_recon": true,
+        "activity_recon": true,
+        "prof_validation": true,
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "19_invalid_gates_analytics",
+      "mutated_cells": [
+        "unknown channel"
+      ],
+      "expected": {},
+      "actual": {},
+      "core": {
+        "overall_readiness": "INVALID",
+        "fs_readiness": "NOT READY",
+        "ready": "NOT READY",
+        "prof_validation": "INVALID",
+        "vc_m1": 118,
+        "cm_m1": null,
+        "fixed_base_m1": 200,
+        "be_m1": "N/A",
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "freeze_tax_lag",
+      "mutated_cells": [
+        "tax lag1"
+      ],
+      "expected": {
+        "pl_m1_tax": 11.2,
+        "bs_m2_cash": 1013.6
+      },
+      "actual": {
+        "pl_m1_tax": 11.2,
+        "bs_m2_cash": 1013.6
+      },
+      "core": {
+        "pl_m1_tax": 11.2,
+        "bs_m2_cash": 1013.6,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 118,
+        "cm_m1": 256,
+        "fixed_base_m1": 200,
+        "be_m1": 292.1875,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "pl_m1_tax": true,
+        "bs_m2_cash": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "freeze_nonrec",
+      "mutated_cells": [
+        "nonrec"
+      ],
+      "expected": {
+        "pl_m1_cogs": 300.74
+      },
+      "actual": {
+        "pl_m1_cogs": 300.74
+      },
+      "core": {
+        "pl_m1_cogs": 300.74,
+        "overall_readiness": "OK",
+        "fs_readiness": "READY",
+        "ready": "READY",
+        "prof_validation": "OK",
+        "vc_m1": 130.74,
+        "cm_m1": 243.26,
+        "fixed_base_m1": 200,
+        "be_m1": 307.4899284715942,
+        "simul": "PASS \u2014 formula mirror live for Base/Upside/Downside"
+      },
+      "checks": {
+        "pl_m1_cogs": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "99_native_excel",
+      "mutated_cells": [],
+      "expected": {
+        "native_excel": "manual Excel desktop verification"
+      },
+      "actual": {},
+      "core": {},
+      "checks": {
+        "native_excel": false
+      },
+      "result": "NOT EVALUATED",
+      "engine": "Microsoft Excel (desktop) \u2014 not available"
+    }
+  ]
+}
