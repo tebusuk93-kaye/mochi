@@ -3,17 +3,19 @@
 **For:** Independent owner review  
 **Authority:** `docs/stage-4-final-v1.2-completion-gate.md`  
 **Branch:** `cursor/stage4-final-v12-0d8e`  
+**Commit:** `272c333c3f12d1c67078118f7f05c894777723ae`  
 **Do not merge to main. Do not Stage 5.**
 
 ## 1. Downloadable workbook
 
-**GitHub file view:**  
+**GitHub file view (commit-pinned):**  
+https://github.com/tebusuk93-kaye/mochi/blob/272c333c3f12d1c67078118f7f05c894777723ae/reference-model/Atelier_Mochi_Reference_Model_V2_Stage4_Final_v1.2.xlsx
+
+**Direct raw download (commit-pinned):**  
+https://raw.githubusercontent.com/tebusuk93-kaye/mochi/272c333c3f12d1c67078118f7f05c894777723ae/reference-model/Atelier_Mochi_Reference_Model_V2_Stage4_Final_v1.2.xlsx
+
+**Branch tip file view:**  
 https://github.com/tebusuk93-kaye/mochi/blob/cursor/stage4-final-v12-0d8e/reference-model/Atelier_Mochi_Reference_Model_V2_Stage4_Final_v1.2.xlsx
-
-**Direct raw download:**  
-https://raw.githubusercontent.com/tebusuk93-kaye/mochi/cursor/stage4-final-v12-0d8e/reference-model/Atelier_Mochi_Reference_Model_V2_Stage4_Final_v1.2.xlsx
-
-*(Commit-pinned URLs are filled after push — see SHA below / smoke JSON.)*
 
 ## 2. Artifact identity
 
