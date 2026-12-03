@@ -4,6 +4,7 @@
 **Authority:** `docs/stage-5a-v1.0-completion-gate.md`  
 **Branch:** `cursor/stage5a-analytical-v10-0d8e`  
 **Commit (workbook deliverable):** `f3942a855299123e79bdff678d6d10594f165495`  
+**PR:** https://github.com/tebusuk93-kaye/mochi/pull/12  
 **Do not merge to main. Do not start Stage 5B/5C without owner approval. No dashboard.**
 
 ## 1. Downloadable workbook
