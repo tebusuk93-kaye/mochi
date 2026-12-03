@@ -263,21 +263,19 @@ Authoritative gate: `docs/stage-4-v1.0-completion-gate.md`. Target: `Atelier_Moc
 | S4-V11-GATE | Analytics validity | FS NOT READY → profitability/ratios/funding INVALID |
 | S4-V11-CARRY | Stage 3 A/B | OPEX H4=0 → 0; inactive settlement → INVALID / NOT READY |
 
-Authoritative gate: `docs/stage-4-v1.1-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage4_v1.1.xlsx`.  
-**Stage 5 remains deferred** until owner independently approves Stage 4.
+Authoritative gate: `docs/stage-4-v1.1-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage4_v1.1.xlsx`.
 
-### Stage 4 Final v1.2 residual P0 remediation (2026-12-03)
+### Stage 5A analytical remediation (2026-12-03)
 
 | ID | Topic | Clarification |
 |---|---|---|
-| S4-V12-P01 | Scenario-aware COGS bridge | Bridge OpKey uses effective OpKey scenario inheritance; missing costs INVALID; recon FAIL → Profitability INVALID |
-| S4-V12-P02 | CM / break-even behaviour | Allocated FOH not variable; fixed base = period FOH + fixed OPEX; N/A if CM≤0 |
-| S4-V12-P03 | Scenario comparison | Formula-driven Base/Upside/Downside; M1 CAPEX/financing month filters; simultaneous FS INCOMPLETE |
-| S4-V12-P04 | Generic dims / ratios | Analysis Month selector; DSCR/WC with current debt; N/A undefined |
-| S4-V12-P05 | OPEX zero retrieval | ISNUMBER override; numeric 0 ≠ blank; blank/zero/positive tested |
+| S5A-A | CM / break-even | Genuine VC (sold+disposal−DL−alloc FOH+sale pack); fixed payroll in capacity; FOH+OPEX in fixed base; fixture VC 118 / CM 256 / BE 292.1875 / OP 56 |
+| S5A-B | Simultaneous scenarios | Formula-driven Base/Upside/Downside mirror; OPEX 0≠blank consistent with P&L; no hardcoded snapshots |
+| S5A-C | Month recon | Analysis Month scopes channel/activity recons; FAIL→Profitability INVALID |
+| S5A-D | Ratios | Contractual current debt; DSCR no double interest; D/E N/A if equity≤0; incomplete→N/A |
+| S5A-SCOPE | Out of scope | No FS rebuild; no 36-month yet; no dashboard; no merge to main; 5B/5C recorded only |
 
-Authoritative gate: `docs/stage-4-final-v1.2-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage4_Final_v1.2.xlsx`.  
-**Stage 5 remains deferred** until owner independently approves Stage 4 Final v1.2.
+Authoritative gate: `docs/stage-5a-v1.0-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage5A_v1.0.xlsx`.
 
 ---
 
@@ -300,7 +298,8 @@ Authoritative gate: `docs/stage-4-final-v1.2-completion-gate.md`. Target: `Ateli
 - [x] Owner conditionally approved Stage 3 Final v1.2 and authorized Stage 4 (2026-12-02)
 - [x] Stage 4 v1.0 workbook delivered (init A–E + profitability/ratios/funding/scenarios)
 - [x] Stage 4 v1.1 workbook delivered (sales COGS bridge + profitability/scenario remediation)
-- [x] Stage 4 Final v1.2 workbook delivered (scenario-aware bridge + CM/BE + comparison + OPEX zero)
-- [ ] Owner independently approves Stage 4 Final v1.2
-- [ ] Stage 5 authorized only after that approval
+- [x] Stage 4 Final v1.2 workbook delivered; owner conditionally approved and authorized Stage 5A only (2026-12-03)
+- [x] Stage 5A v1.0 analytical remediation delivered (CM/BE, simultaneous scenarios, month recon, ratios hygiene)
+- [ ] Owner independently approves Stage 5A before Stage 5B/5C
+- [ ] Stage 5B (horizon/maturity) and Stage 5C (polish) not authorized yet
 
