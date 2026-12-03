@@ -251,6 +251,21 @@ Authoritative gate: `docs/stage-4-v1.0-completion-gate.md`. Target: `Atelier_Moc
 | Stage 3 residual | FG carry-forward for storable products; equal-payment amortization |
 | Stage 5 | 36-month horizon; capacity/Tables; headers/colour audit; formula simplification; full regression; DEMO vs actual; lender-ready review; native Excel evaluation |
 
+### Stage 4 v1.1 profitability bridge remediation (2026-12-03)
+
+| ID | Topic | Clarification |
+|---|---|---|
+| S4-V11-P01 | Sales COGS bridge | Authoritative CALC grain Scenario×Month×Sales×Composition; Forecast UPC; no revenue-share |
+| S4-V11-P02 | SKU/channel/activity P&L | Direct costs from bridge; company recon to COGS 288; shared OH not duplicated |
+| S4-V11-P03 | Price-only invariance | Selling price change must not change physical mfg costs |
+| S4-V11-P04 | CM / break-even | Direct ≠ variable; fixed mfg in BE base; N/A if incomplete |
+| S4-V11-P05 | Scenario inheritance | Replace-not-add; Unknown REJECT; formula comparison; CAPEX/loan scenario-scoped |
+| S4-V11-GATE | Analytics validity | FS NOT READY → profitability/ratios/funding INVALID |
+| S4-V11-CARRY | Stage 3 A/B | OPEX H4=0 → 0; inactive settlement → INVALID / NOT READY |
+
+Authoritative gate: `docs/stage-4-v1.1-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage4_v1.1.xlsx`.  
+**Stage 5 remains deferred** until owner independently approves Stage 4.
+
 ---
 
 ## 8. Approval gate
@@ -271,6 +286,7 @@ Authoritative gate: `docs/stage-4-v1.0-completion-gate.md`. Target: `Atelier_Moc
 - [x] Stage 3 Final v1.2 workbook delivered (AR/AP month-index settlement, opening inv/debt/FA, tax gross+EBT, input validation, layered readiness)
 - [x] Owner conditionally approved Stage 3 Final v1.2 and authorized Stage 4 (2026-12-02)
 - [x] Stage 4 v1.0 workbook delivered (init A–E + profitability/ratios/funding/scenarios)
-- [ ] Owner independently approves Stage 4 v1.0
+- [x] Stage 4 v1.1 workbook delivered (sales COGS bridge + profitability/scenario remediation)
+- [ ] Owner independently approves Stage 4 v1.1
 - [ ] Stage 5 authorized only after that approval
 
