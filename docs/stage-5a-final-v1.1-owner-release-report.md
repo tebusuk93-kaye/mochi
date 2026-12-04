@@ -8,7 +8,12 @@
 
 ## 1. Downloadable workbook
 
-**GitHub file view (commit-pinned after push):** see §2.  
+**GitHub file view (commit-pinned):**  
+https://github.com/tebusuk93-kaye/mochi/blob/4bbf5f1116d1f2620d6920a3f7fa89f61624bf76/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_Final_v1.1.xlsx
+
+**Direct raw download (commit-pinned):**  
+https://raw.githubusercontent.com/tebusuk93-kaye/mochi/4bbf5f1116d1f2620d6920a3f7fa89f61624bf76/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_Final_v1.1.xlsx
+
 **Branch tip file view:**  
 https://github.com/tebusuk93-kaye/mochi/blob/cursor/stage5a-final-v11-34e2/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_Final_v1.1.xlsx
 
