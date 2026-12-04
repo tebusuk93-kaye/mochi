@@ -1,6 +1,6 @@
 # Stage 0 — Phased Implementation Plan and Release Gates
 
-**Status:** Stage 5B Production-ready Excel delivered (DEMO+Production). Simultaneous scenarios deferred to web (D-109-REV). Awaiting owner 5B gate review. No merge to main.  
+**Status:** Stage 5B v1.0 NOT approved; Stage5B_v1.1 DEMO+Production remediation delivered. Simultaneous scenarios deferred to web (D-109-REV). Awaiting owner 5B gate review. No merge to main.  
 **Authority:** Spec §14–15
 
 ---

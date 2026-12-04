@@ -1,0 +1,278 @@
+{
+  "engine": "formulas 1.3.4",
+  "demo_workbook": "/agent/repos/mochi/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_DEMO_v1.1.xlsx",
+  "production_workbook": "/agent/repos/mochi/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_Production_v1.1.xlsx",
+  "generated_utc": "2026-12-04T20:18:08.637752+00:00",
+  "pass": 17,
+  "fail": 0,
+  "not_evaluated": 1,
+  "all_blocking_pass": true,
+  "results": [
+    {
+      "tag": "T11_demo_baseline_freeze",
+      "result": "PASS",
+      "expected": {
+        "rev": 374,
+        "cogs": 288,
+        "ni": 56,
+        "cash": [
+          876,
+          1024.8,
+          923.6
+        ]
+      },
+      "actual": {
+        "rev": 374,
+        "cogs": 288,
+        "ni": 56,
+        "cash1": 876,
+        "cash2": 1024.8,
+        "cash3": 923.5999999999999
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T12_calendar_month_keys",
+      "result": "PASS",
+      "expected": {
+        "m1": "2026-01",
+        "m12": "2026-12",
+        "m13": "2027-01",
+        "m36": "2028-12"
+      },
+      "actual": {
+        "cal_m1": "2026-01",
+        "cal_m12": "2026-12",
+        "cal_m13": "2027-01",
+        "cal_m36": "2028-12",
+        "hdr_m12": "2026-12",
+        "hdr_m13": "2027-01",
+        "hdr_m36": "2028-12"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T13_month_12_13_36_ni_numeric",
+      "result": "PASS",
+      "expected": {
+        "ni12/13/36": "numeric"
+      },
+      "actual": {
+        "ni12": -31.1,
+        "ni13": -31.1,
+        "ni36": -31.1
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T14_cm_be_present",
+      "result": "PASS",
+      "expected": {
+        "cm": 256,
+        "be": 292.1875
+      },
+      "actual": {
+        "cm": 256,
+        "be": 292.1875,
+        "prof": "OK"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T15_horizon_validation_ok",
+      "result": "PASS",
+      "expected": {
+        "D33": "OK",
+        "D34": "OK"
+      },
+      "actual": {
+        "D33": "OK",
+        "D34": "OK"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T01_dynamic_calendar_formulas",
+      "result": "PASS",
+      "expected": {
+        "g40": "EDATE from D28/D29"
+      },
+      "actual": {
+        "g40": "=IF(1>$D$29,\"\",TEXT(EDATE(DATE(VALUE(LEFT($D$28,4)),VALUE(RIGHT($D$28,2)),1),0),\"yyyy-mm\"))"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T02_fs_headers_calendar_linked",
+      "result": "PASS",
+      "expected": {
+        "B3": "calendar link"
+      },
+      "actual": {
+        "B3": "='01_Assumptions'!$G$40",
+        "N3": "='01_Assumptions'!$G$52",
+        "AL3": "Total"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T03_profitability_tables_no_overlap",
+      "result": "PASS",
+      "expected": {
+        "B_after_A": true
+      },
+      "actual": {
+        "titles": {
+          "A": 7,
+          "B": 47,
+          "C": 59,
+          "D": 70
+        }
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T04_funding_full_horizon_summaries",
+      "result": "PASS",
+      "expected": {
+        "peak_below_months": true,
+        "range": "K6:K41"
+      },
+      "actual": {
+        "peak_row": 44,
+        "peak_formula": "=IFERROR(MAX(K6:K41),0)"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T05_excel_tables_present",
+      "result": "PASS",
+      "expected": {
+        "tables": [
+          "tblSalesPlan"
+        ]
+      },
+      "actual": {
+        "tables": [
+          "tblSalesPlan"
+        ],
+        "freeze": "A4"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T06_35s_disabled",
+      "result": "PASS",
+      "expected": {
+        "status": "DISABLED"
+      },
+      "actual": {
+        "status": "=\"DISABLED \u2014 deferred to web app\""
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T07_formula_color_sample",
+      "result": "PASS",
+      "expected": {
+        "input": "blue"
+      },
+      "actual": {
+        "sales_H4": "0000FF"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T08_layers_present",
+      "result": "PASS",
+      "expected": {
+        "layers": "DATA/CALC/OUTPUT"
+      },
+      "actual": {
+        "sheets": 41
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T09_capacity_documented",
+      "result": "PASS",
+      "expected": {
+        "documented": true
+      },
+      "actual": {},
+      "note": "Practical CALC capacities; DATA targets in capacity register",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T10_production_data_separation",
+      "result": "PASS",
+      "expected": {
+        "mode": "PRODUCTION",
+        "min_cash": null,
+        "foh": null,
+        "sales_active": 0
+      },
+      "actual": {
+        "mode": "PRODUCTION",
+        "D27": null,
+        "FOH": null,
+        "inactive": 15,
+        "active": 0
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T17_production_incomplete_not_silent_zero",
+      "result": "PASS",
+      "expected": {
+        "missing_assumptions": "INCOMPLETE gate"
+      },
+      "actual": {
+        "D36_formula": "=IF(OR(D27=\"\",D20=\"\",D21=\"\",'16_Opening Balances'!C58=\"\",'16_Opening Balances'!C59=\"\",'06_Operating Costs'!H4=\"\",'06_Operating Costs'!H6=\"\"),\"INCOMPLETE \u2014 enter real assumptions\",\"OK\")",
+        "D27": null
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T16_horizon_edit_no_plan_shift",
+      "result": "PASS",
+      "expected": {
+        "m13_blank_when_horizon_12": true,
+        "plan_literal": "2026-01"
+      },
+      "actual": {
+        "G40": "2026-01",
+        "G51": "2026-12",
+        "G52": null,
+        "sheet": "01_ASSUMPTIONS",
+        "plan_month": "2026-01",
+        "hdr_m13_formula": "='01_Assumptions'!$G$52"
+      },
+      "note": "Calendar micro-recalc + DEMO plan literals unchanged",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T18_native_excel",
+      "result": "NOT EVALUATED",
+      "expected": {},
+      "actual": {},
+      "note": "Desktop Excel not available in this environment.",
+      "engine": "formulas 1.3.4"
+    }
+  ]
+}

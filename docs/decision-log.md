@@ -330,3 +330,4 @@ Authoritative gate: `docs/stage-5a-final-v1.1-completion-gate.md`. Target: `Atel
 | S5B-MATURITY | Debt current/noncurrent from contractual schedule; else N/A/INCOMPLETE | IMPLEMENTED | Do not invent repayments |
 | S5B-SCOPE | No dashboard; no merge to main without owner approval; stop at 5B gate | CONFIRMED | |
 
+| S5B-V11 | Stage 5B v1.1 remediation of v1.0 rejection: Production separation, D28/D29 calendar, 32/34 layout, practical capacity+Tables, funding horizon | IMPLEMENTED | Awaiting owner review; no lender-ready claim |
