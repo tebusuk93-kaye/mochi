@@ -36,6 +36,7 @@ JSON: `docs/stage5b-v11-smoke.json`
 - Production file: https://github.com/tebusuk93-kaye/mochi/blob/d709edc5f391904d765301d0f4bd7a0f9dd64b4f/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_Production_v1.1.xlsx
 - Production raw: https://github.com/tebusuk93-kaye/mochi/raw/d709edc5f391904d765301d0f4bd7a0f9dd64b4f/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_Production_v1.1.xlsx
 - Tests: 17 PASS / 0 FAIL / 1 NOT EVALUATED
+- PR: https://github.com/tebusuk93-kaye/mochi/pull/16
 
 ## Ask
 
