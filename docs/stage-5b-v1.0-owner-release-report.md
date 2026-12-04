@@ -41,8 +41,8 @@ Guide, decision log, worksheet register, input instructions, capacity register, 
 ## Download
 
 - Branch: `cursor/stage5b-production-excel-34e2`
-- Branch tip: `999bc8b3894bb588c77a9a9a226b8fc3065016c6` (docs pin; XLSX blobs identical)
-- Tested XLSX commit: `64aeca097591acdf6fcffa6423fd57a9dbfa43af` (exact bytes used in smoke)
+- Tested XLSX commit (exact smoke bytes): `64aeca097591acdf6fcffa6423fd57a9dbfa43af`
+- Tip docs may advance after this commit; XLSX blobs remain identical to the tested commit.
 - DEMO file: https://github.com/tebusuk93-kaye/mochi/blob/64aeca097591acdf6fcffa6423fd57a9dbfa43af/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_DEMO_v1.0.xlsx
 - DEMO raw: https://github.com/tebusuk93-kaye/mochi/raw/64aeca097591acdf6fcffa6423fd57a9dbfa43af/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_DEMO_v1.0.xlsx
 - Production file: https://github.com/tebusuk93-kaye/mochi/blob/64aeca097591acdf6fcffa6423fd57a9dbfa43af/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_Production_v1.0.xlsx
