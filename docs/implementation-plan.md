@@ -1,6 +1,6 @@
 # Stage 0 — Phased Implementation Plan and Release Gates
 
-**Status:** Stage 4 Final v1.2 conditionally approved; **Stage 5A delivered** (analytical remediation). Stage 5B/5C not started.  
+**Status:** Stage 4 Final v1.2 conditionally approved; **Stage 5A Final v1.1 delivered** (independent scenarios + source fixed costs). Stage 5B/5C not started.  
 **Authority:** Spec §14–15
 
 ---
