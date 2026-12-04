@@ -50,6 +50,7 @@ Guide, decision log, worksheet register, input instructions, capacity register, 
 - DEMO SHA256: `4902e46e2c3f33137ba436f3ed8a7acf4a9cc5d13d53709ad1af37151c439ddc` · 1935471 bytes
 - Production SHA256: `71539fd3778ea68aff5e919a66658fe6cf8c9e70fb3d3917077aa64c3ddd81ef` · 1935236 bytes
 - Tests: 33 PASS / 0 FAIL / 1 NOT EVALUATED
+- PR: https://github.com/tebusuk93-kaye/mochi/pull/15
 
 ## Ask
 
