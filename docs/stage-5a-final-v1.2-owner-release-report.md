@@ -19,3 +19,11 @@ No FS methodology redesign. No 36-month / 5B. No dashboard. Stop at 5A gate.
 ## Ask
 
 Owner independent approval of Stage 5A Final v1.2.
+
+## Download
+
+- URL: https://github.com/tebusuk93-kaye/mochi/raw/32a5dec9899098bfd2f300073c242b23b0fba315/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_Final_v1.2.xlsx
+- Commit: `32a5dec9899098bfd2f300073c242b23b0fba315`
+- SHA256: `e844f2a8a663b068c6d08e1651753ee4868e98d97c7a5a285d26094b723591c2`
+- Size: 346803 bytes
+- Tests: 19 PASS / 0 FAIL / 1 NOT EVALUATED
