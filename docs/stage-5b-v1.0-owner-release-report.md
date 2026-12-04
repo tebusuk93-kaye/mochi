@@ -40,7 +40,16 @@ Guide, decision log, worksheet register, input instructions, capacity register, 
 
 ## Download
 
-_URLs pinned after push in follow-up commit._
+- Branch: `cursor/stage5b-production-excel-34e2`
+- Branch tip: `999bc8b3894bb588c77a9a9a226b8fc3065016c6` (docs pin; XLSX blobs identical)
+- Tested XLSX commit: `64aeca097591acdf6fcffa6423fd57a9dbfa43af` (exact bytes used in smoke)
+- DEMO file: https://github.com/tebusuk93-kaye/mochi/blob/64aeca097591acdf6fcffa6423fd57a9dbfa43af/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_DEMO_v1.0.xlsx
+- DEMO raw: https://github.com/tebusuk93-kaye/mochi/raw/64aeca097591acdf6fcffa6423fd57a9dbfa43af/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_DEMO_v1.0.xlsx
+- Production file: https://github.com/tebusuk93-kaye/mochi/blob/64aeca097591acdf6fcffa6423fd57a9dbfa43af/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_Production_v1.0.xlsx
+- Production raw: https://github.com/tebusuk93-kaye/mochi/raw/64aeca097591acdf6fcffa6423fd57a9dbfa43af/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_Production_v1.0.xlsx
+- DEMO SHA256: `4902e46e2c3f33137ba436f3ed8a7acf4a9cc5d13d53709ad1af37151c439ddc` · 1935471 bytes
+- Production SHA256: `71539fd3778ea68aff5e919a66658fe6cf8c9e70fb3d3917077aa64c3ddd81ef` · 1935236 bytes
+- Tests: 33 PASS / 0 FAIL / 1 NOT EVALUATED
 
 ## Ask
 
