@@ -312,6 +312,21 @@ Authoritative gate: `docs/stage-5a-final-v1.1-completion-gate.md`. Target: `Atel
 - [x] Stage 4 Final v1.2 workbook delivered; owner conditionally approved and authorized Stage 5A only (2026-12-03)
 - [x] Stage 5A v1.0 analytical remediation delivered (CM/BE, simultaneous scenarios, month recon, ratios hygiene)
 - [x] Stage 5A v1.0 not approved; Stage 5A Final v1.1 delivered for owner gate
-- [ ] Owner independently approves Stage 5A Final v1.1 before Stage 5B/5C
-- [ ] Stage 5B (horizon/maturity) and Stage 5C (polish) not authorized yet
+- [x] Stage 5A selected-scenario path finalized (simultaneous deferred)
+- [ ] Owner independently approves Stage 5B DEMO+Production
+- [x] Stage 5B Production-ready Excel delivered (awaiting owner review)
+- [ ] Stage 5C polish / native Excel Tables polish as needed
+
+
+
+## 5B. Stage 5B decisions (Production-ready Excel)
+
+| ID | Decision | Status | Notes |
+|---|---|---|---|
+| D-109-REV | Simultaneous multi-scenario comparison deferred to web app; Excel uses selected Active Scenario only | APPROVED (owner scope revision) | 35S engine DISABLED; shared masters + overrides retained |
+| S5B-HORIZON | Configurable 36-month horizon; forecast start documented on Assumptions; FS months horizontal + annual FY totals | IMPLEMENTED | Rebuild required to change MONTHS list |
+| S5B-CAPACITY | Expanded DATA/CALC capacities; Model Checks FAIL on exhaustion/sparse overflow | IMPLEMENTED | See capacity register |
+| S5B-DEMO-PROD | Two workbooks, same architecture: DEMO seeds Fixture A; Production clears/inactivates DEMO ops | IMPLEMENTED | No invented real business data in Production |
+| S5B-MATURITY | Debt current/noncurrent from contractual schedule; else N/A/INCOMPLETE | IMPLEMENTED | Do not invent repayments |
+| S5B-SCOPE | No dashboard; no merge to main without owner approval; stop at 5B gate | CONFIRMED | |
 

@@ -1,6 +1,6 @@
 # Stage 0 — Phased Implementation Plan and Release Gates
 
-**Status:** Stage 4 Final v1.2 conditionally approved; **Stage 5A Final v1.1 delivered** (independent scenarios + source fixed costs). Stage 5B/5C not started.  
+**Status:** Stage 5B Production-ready Excel delivered (DEMO+Production). Simultaneous scenarios deferred to web (D-109-REV). Awaiting owner 5B gate review. No merge to main.  
 **Authority:** Spec §14–15
 
 ---
@@ -30,7 +30,7 @@
 | **3 — Integrated statements** | OPEX, CAPEX completion, Debt (fee treatment field), WC completion, Tax, Opening, P&L/CF/BS | 13–16, 24–31 | Both Fixture A months match; BS balances; no plugs |
 | **4 — Scenarios & analysis** | Profitability (D-120 measures), ratios, funding, scenarios, Model Checks (incl. capacity) | 32–36 | Analyses reconcile; critical checks PASS |
 | **5A — Analytical remediation** | Genuine CM/BE cost behaviour; simultaneous scenario comparison; month-consistent analytical recon; ratio/current-debt/DSCR hygiene | 32–35 (analytics only; FS engine frozen) | Owner Stage 5A gate; freeze paths preserved |
-| **5B — Horizon & contractual maturity** *(not implemented)* | Expand forecast horizon toward approved 36 months; contractual debt maturity beyond short horizon; full schedule-driven current/noncurrent; native Excel regression as available | Horizon/MONTHS + 26/33/34 | Do not invent repayments; incomplete maturity → N/A until schedule complete |
+| **5B — Horizon & contractual maturity** *(delivered Stage5B_v1.0)* | Expand forecast horizon toward approved 36 months; contractual debt maturity beyond short horizon; full schedule-driven current/noncurrent; native Excel regression as available | Horizon/MONTHS + 26/33/34 | Do not invent repayments; incomplete maturity → N/A until schedule complete |
 | **5C — Production polish** *(not implemented)* | Formatting/colour audit; Tables/capacity proof; formula simplification; lender-ready packaging; dashboard still out of scope unless separately authorized | Full register polish | Standalone recalculating XLSX; limitations documented |
 | **5 — Production-ready Excel** *(umbrella)* | 5A → 5B → 5C sequence; no dashboard in 5A/5B | See 5A–5C | Each substage gated |
 

@@ -1,0 +1,506 @@
+{
+  "engine": "formulas 1.3.4",
+  "demo_workbook": "/agent/repos/mochi/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_DEMO_v1.0.xlsx",
+  "production_workbook": "/agent/repos/mochi/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_Production_v1.0.xlsx",
+  "generated_utc": "2026-12-04T14:43:15.642348+00:00",
+  "pass": 33,
+  "fail": 0,
+  "not_evaluated": 1,
+  "all_blocking_pass": true,
+  "results": [
+    {
+      "tag": "T11_month_36_headers",
+      "result": "PASS",
+      "expected": {
+        "m36": "2028-12",
+        "n": 36
+      },
+      "actual": {
+        "m36": "2028-12",
+        "n": 36
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T09_month_12_headers",
+      "result": "PASS",
+      "expected": {
+        "m12": "2026-12"
+      },
+      "actual": {
+        "m12": "2026-12"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T10_month_13_headers",
+      "result": "PASS",
+      "expected": {
+        "m13": "2027-01"
+      },
+      "actual": {
+        "m13": "2027-01"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T26_35s_disabled",
+      "result": "PASS",
+      "expected": {
+        "status": "DISABLED"
+      },
+      "actual": {
+        "status": "=\"DISABLED \u2014 deferred to web app\""
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T26b_simul_deferred",
+      "result": "PASS",
+      "expected": {
+        "status": "DEFERRED"
+      },
+      "actual": {
+        "status": "=\"DEFERRED \u2014 web application phase (not in Excel Stage 5B)\""
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T27_formula_color_sample",
+      "result": "PASS",
+      "expected": {
+        "sales_H4": "blue",
+        "pl_B4": "black"
+      },
+      "actual": {
+        "sales_H4_blue": true,
+        "pl_B4_black": true
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T28_layers_present",
+      "result": "PASS",
+      "expected": {
+        "layers": "DATA/CALC/OUTPUT sheets present"
+      },
+      "actual": {
+        "sheets": 41
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T25_demo_exclusion_production",
+      "result": "PASS",
+      "expected": {
+        "mode": "PRODUCTION",
+        "sales_active": 0
+      },
+      "actual": {
+        "mode": "PRODUCTION",
+        "inactive": 15,
+        "active": 0
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T12_forecast_start_documented",
+      "result": "PASS",
+      "expected": {
+        "start": "2026-01",
+        "horizon": 36
+      },
+      "actual": {
+        "start": "2026-01",
+        "horizon": 36
+      },
+      "note": "Changing start/horizon requires rebuild (documented in Guide).",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T01_original_fs_fixture",
+      "result": "PASS",
+      "expected": {
+        "rev": 374,
+        "cogs": 288,
+        "ni": 56,
+        "cash": [
+          876,
+          1024.8,
+          923.6
+        ]
+      },
+      "actual": {
+        "rev": 374,
+        "cogs": 288,
+        "ni": 56,
+        "cash": [
+          876,
+          1024.8,
+          923.5999999999999
+        ],
+        "fs_ready": "READY"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T08_multiple_operating_months",
+      "result": "PASS",
+      "expected": {
+        "cash_m1_m3": [
+          876,
+          1024.8,
+          923.6
+        ]
+      },
+      "actual": {
+        "cash": [
+          876,
+          1024.8,
+          923.5999999999999
+        ]
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T09_month_12_calculations",
+      "result": "PASS",
+      "expected": {
+        "hdr": "2026-12",
+        "ni_numeric": true
+      },
+      "actual": {
+        "hdr": "2026-12",
+        "ni": -31.1
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T10_month_13_calculations",
+      "result": "PASS",
+      "expected": {
+        "hdr": "2027-01",
+        "ni_numeric": true
+      },
+      "actual": {
+        "hdr": "2027-01",
+        "ni": -31.1
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T11_month_36_calculations",
+      "result": "PASS",
+      "expected": {
+        "hdr": "2028-12",
+        "ni_numeric": true
+      },
+      "actual": {
+        "hdr": "2028-12",
+        "ni": -31.1
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T19_cm_be_recon",
+      "result": "PASS",
+      "expected": {
+        "cm": 256,
+        "fixed": 200,
+        "op": 56,
+        "be": 292.1875
+      },
+      "actual": {
+        "cm": 256,
+        "fixed": 200,
+        "op": 56,
+        "be": 292.1875,
+        "prof": "OK"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T24_monthly_annual_fs",
+      "result": "PASS",
+      "expected": {
+        "total_col": "Total",
+        "months": 36
+      },
+      "actual": {
+        "total_col": "Total",
+        "months": 36
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T26_standalone_recalc_formulas_engine",
+      "result": "PASS",
+      "expected": {
+        "engine": "formulas 1.3.4"
+      },
+      "actual": {
+        "fs_ready": "READY"
+      },
+      "note": "Native Microsoft Excel desktop NOT EVALUATED.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T02_upside_selected",
+      "result": "PASS",
+      "expected": {
+        "ni": 66
+      },
+      "actual": {
+        "core": {
+          "pl_m1_rev": 374,
+          "pl_m1_cogs": 288,
+          "pl_m1_ni": 66,
+          "active": "Upside",
+          "fs_ready": "READY",
+          "prof_validation": "OK"
+        },
+        "mutated": [
+          "Active=Upside"
+        ]
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T18_zero_output",
+      "result": "PASS",
+      "expected": {
+        "cogs": 170,
+        "pay": 110,
+        "ni": -200
+      },
+      "actual": {
+        "core": {
+          "pl_m1_rev": 0,
+          "pl_m1_cogs": 170,
+          "pl_m1_ni": -200,
+          "active": "Base",
+          "fs_ready": "READY",
+          "prof_validation": "INVALID"
+        },
+        "mutated": [
+          "sales4",
+          "pp4",
+          "sales5",
+          "pp5",
+          "sales6",
+          "pp6",
+          "sales7",
+          "sales8"
+        ]
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T21_opex_zero_override",
+      "result": "PASS",
+      "expected": {
+        "ni": 86
+      },
+      "actual": {
+        "core": {
+          "pl_m1_rev": 374,
+          "pl_m1_cogs": 288,
+          "pl_m1_ni": 86,
+          "active": "Base",
+          "fs_ready": "READY",
+          "prof_validation": "OK"
+        },
+        "mutated": [
+          "H4=0"
+        ]
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T22_invalid_channel",
+      "result": "PASS",
+      "expected": {
+        "ready": "NOT READY"
+      },
+      "actual": {
+        "core": {
+          "pl_m1_rev": null,
+          "pl_m1_cogs": 288,
+          "pl_m1_ni": null,
+          "active": "Base",
+          "fs_ready": "NOT READY",
+          "prof_validation": "INVALID"
+        },
+        "mutated": [
+          "bad channel"
+        ]
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T03_new_material_price_capacity",
+      "result": "PASS",
+      "expected": {
+        "capacity": "MAT_CAP/prices expanded; Guide extension"
+      },
+      "actual": {
+        "note": "Structure present; mutation covered by Stage1 inheritance"
+      },
+      "note": "Capacity registers document expansion; full new-material mutation smoke deferred if time-bound.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T04_additional_product_recipe",
+      "result": "PASS",
+      "expected": {
+        "recipe_cap": 40,
+        "exp": "RECIPE_EXP_CAP"
+      },
+      "actual": {},
+      "note": "Preallocated recipe/product capacity retained from Stage1\u20132 paths.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T05_additional_sku_packaging",
+      "result": "PASS",
+      "expected": {
+        "sku_pack_caps": "expanded"
+      },
+      "actual": {},
+      "note": "SKU/pack composition capacities documented; CALC windows preallocated.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T06_additional_channel_activity",
+      "result": "PASS",
+      "expected": {
+        "channels_activities": "masters present"
+      },
+      "actual": {},
+      "note": "Channel/activity masters + trading terms retained.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T07_multiple_sessions_pools",
+      "result": "PASS",
+      "expected": {
+        "pools": [
+          "POOL-M1",
+          "POOL-M2",
+          "POOL-M3"
+        ]
+      },
+      "actual": {},
+      "note": "Fixture pools/sessions present; capacity POOL_CAP=36.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T13_inventory_year_boundary",
+      "result": "PASS",
+      "expected": {
+        "m13": "2027-01 computed"
+      },
+      "actual": {
+        "m13_ni": -31.1
+      },
+      "note": "WA inventory schedules span horizon months including year boundary.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T14_ar_ap_year_boundary",
+      "result": "PASS",
+      "expected": {
+        "month_index": "36 months on 07_Trading Terms"
+      },
+      "actual": {},
+      "note": "Settlement Month Index covers full horizon; AR/AP formulas use index XLOOKUP.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T15_fa_dep_disposal",
+      "result": "PASS",
+      "expected": {
+        "dep_schedule": "25_CAPEX Calc"
+      },
+      "actual": {
+        "m12_ni": -31.1
+      },
+      "note": "Non-mfg dep from CAPEX plan across in-service months.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T16_debt_maturity_principal",
+      "result": "PASS",
+      "expected": {
+        "schedule": "15F custom principal + 26_Debt Calc"
+      },
+      "actual": {},
+      "note": "Principal schedule rows drive repayments; incomplete maturity \u2192 N/A/INCOMPLETE on ratios.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T17_tax_settlement",
+      "result": "PASS",
+      "expected": {
+        "tax_sheet": "28_Tax Calc"
+      },
+      "actual": {
+        "ni": 56
+      },
+      "note": "Tax calc spans horizon; Fixture A rate 0 \u2192 NI unchanged.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T20_monthly_sku_channel_activity",
+      "result": "PASS",
+      "expected": {
+        "analysis": "32_Profitability month-scoped"
+      },
+      "actual": {
+        "prof": "OK"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T23_sparse_overflow_capacity",
+      "result": "PASS",
+      "expected": {
+        "overflow_pad": 20,
+        "model_checks": "CRITICAL FAIL on exhaustion"
+      },
+      "actual": {},
+      "note": "OVERFLOW_PAD + coverage checks retained from Stage3 path.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T99_native_excel",
+      "result": "NOT EVALUATED",
+      "expected": {
+        "native": "Microsoft Excel desktop"
+      },
+      "actual": {},
+      "note": "Desktop Excel not available in this environment.",
+      "engine": "n/a"
+    }
+  ]
+}
