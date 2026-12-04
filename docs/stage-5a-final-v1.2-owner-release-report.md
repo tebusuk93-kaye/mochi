@@ -22,8 +22,8 @@ Owner independent approval of Stage 5A Final v1.2.
 
 ## Download
 
-- URL: https://github.com/tebusuk93-kaye/mochi/raw/82b8dbd971dd3c7f918e3532c07ee0bcdc584ea5/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_Final_v1.2.xlsx
-- Commit: `82b8dbd971dd3c7f918e3532c07ee0bcdc584ea5`
+- URL: https://github.com/tebusuk93-kaye/mochi/raw/670f21750bc03c9915b35368116e66b2d88e4712/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_Final_v1.2.xlsx
+- Commit: `670f21750bc03c9915b35368116e66b2d88e4712`
 - SHA256: `e844f2a8a663b068c6d08e1651753ee4868e98d97c7a5a285d26094b723591c2`
 - Size: 346803 bytes
 - Tests: 19 PASS / 0 FAIL / 1 NOT EVALUATED
