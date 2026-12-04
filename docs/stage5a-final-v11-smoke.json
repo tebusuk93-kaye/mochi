@@ -1,0 +1,410 @@
+{
+  "engine": "formulas 1.3.4",
+  "workbook": "/agent/repos/mochi/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5A_Final_v1.1.xlsx",
+  "generated_utc": "2026-12-04T01:44:20.910130+00:00",
+  "pass": 11,
+  "fail": 0,
+  "not_evaluated": 1,
+  "all_blocking_pass": true,
+  "results": [
+    {
+      "tag": "01_base_fixture",
+      "mutated_cells": [],
+      "expected": {
+        "pl_m1_rev": 374,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "pl_m1_ni": 56,
+        "bs_m1_cash": 876,
+        "bs_m2_cash": 1024.8,
+        "bs_m3_cash": 923.6,
+        "vc": 118,
+        "pay": 110,
+        "foh": 60,
+        "ox": 30,
+        "fixed": 200,
+        "cm": 256,
+        "be": 292.1875,
+        "op": 56,
+        "base_rev": 374,
+        "up_rev": 374,
+        "dn_rev": 374,
+        "base_cogs": 288,
+        "up_cogs": 288,
+        "dn_cogs": 288,
+        "base_opex": 30,
+        "up_opex": 20,
+        "dn_opex": 50,
+        "base_ni": 56,
+        "up_ni": 66,
+        "dn_ni": 36,
+        "simul": "PASS \u2014 independent 35S blocks live for Base/Upside/Downside",
+        "prof_validation": "OK"
+      },
+      "actual": {
+        "pl_m1_rev": 374,
+        "pl_m1_cogs": 288,
+        "pl_m1_gp": 86,
+        "pl_m1_ni": 56,
+        "bs_m1_cash": 876,
+        "bs_m2_cash": 1024.8,
+        "bs_m3_cash": 923.5999999999999,
+        "vc": 118,
+        "pay": 110,
+        "foh": 60,
+        "ox": 30,
+        "fixed": 200,
+        "cm": 256,
+        "be": 292.1875,
+        "op": 56,
+        "base_rev": 374,
+        "up_rev": 374,
+        "dn_rev": 374,
+        "base_cogs": 288,
+        "up_cogs": 288,
+        "dn_cogs": 288,
+        "base_opex": 30,
+        "up_opex": 20,
+        "dn_opex": 50,
+        "base_ni": 56,
+        "up_ni": 66,
+        "dn_ni": 36,
+        "simul": "PASS \u2014 independent 35S blocks live for Base/Upside/Downside",
+        "prof_validation": "OK"
+      },
+      "checks": {
+        "pl_m1_rev": true,
+        "pl_m1_cogs": true,
+        "pl_m1_gp": true,
+        "pl_m1_ni": true,
+        "bs_m1_cash": true,
+        "bs_m2_cash": true,
+        "bs_m3_cash": true,
+        "vc": true,
+        "pay": true,
+        "foh": true,
+        "ox": true,
+        "fixed": true,
+        "cm": true,
+        "be": true,
+        "op": true,
+        "base_rev": true,
+        "up_rev": true,
+        "dn_rev": true,
+        "base_cogs": true,
+        "up_cogs": true,
+        "dn_cogs": true,
+        "base_opex": true,
+        "up_opex": true,
+        "dn_opex": true,
+        "base_ni": true,
+        "up_ni": true,
+        "dn_ni": true,
+        "simul": true,
+        "prof_validation": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "02_upside_price_only_base_active",
+      "mutated_cells": [
+        "J9=6 Upside STR price"
+      ],
+      "expected": {
+        "base_rev": 374,
+        "up_rev": 394,
+        "dn_rev": 374,
+        "base_cogs": 288,
+        "up_cogs": 288,
+        "dn_cogs": 288,
+        "base_opex": 30,
+        "up_opex": 20,
+        "dn_opex": 50,
+        "base_ni": 56,
+        "up_ni": 86,
+        "dn_ni": 36,
+        "pl_m1_rev": 374,
+        "pl_m1_ni": 56
+      },
+      "actual": {
+        "base_rev": 374,
+        "up_rev": 394,
+        "dn_rev": 374,
+        "base_cogs": 288,
+        "up_cogs": 288,
+        "dn_cogs": 288,
+        "base_opex": 30,
+        "up_opex": 20,
+        "dn_opex": 50,
+        "base_ni": 56,
+        "up_ni": 86,
+        "dn_ni": 36,
+        "pl_m1_rev": 374,
+        "pl_m1_ni": 56
+      },
+      "checks": {
+        "base_rev": true,
+        "up_rev": true,
+        "dn_rev": true,
+        "base_cogs": true,
+        "up_cogs": true,
+        "dn_cogs": true,
+        "base_opex": true,
+        "up_opex": true,
+        "dn_opex": true,
+        "base_ni": true,
+        "up_ni": true,
+        "dn_ni": true,
+        "pl_m1_rev": true,
+        "pl_m1_ni": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "03_upside_price_upside_active",
+      "mutated_cells": [
+        "J9=6",
+        "Active=Upside"
+      ],
+      "expected": {
+        "base_rev": 374,
+        "up_rev": 394,
+        "dn_rev": 374,
+        "base_cogs": 288,
+        "up_cogs": 288,
+        "dn_cogs": 288,
+        "base_opex": 30,
+        "up_opex": 20,
+        "dn_opex": 50,
+        "base_ni": 56,
+        "up_ni": 86,
+        "dn_ni": 36,
+        "pl_m1_rev": 394,
+        "pl_m1_ni": 86
+      },
+      "actual": {
+        "base_rev": 374,
+        "up_rev": 394,
+        "dn_rev": 374,
+        "base_cogs": 288,
+        "up_cogs": 288,
+        "dn_cogs": 288,
+        "base_opex": 30,
+        "up_opex": 20,
+        "dn_opex": 50,
+        "base_ni": 56,
+        "up_ni": 86,
+        "dn_ni": 36,
+        "pl_m1_rev": 394,
+        "pl_m1_ni": 86
+      },
+      "checks": {
+        "base_rev": true,
+        "up_rev": true,
+        "dn_rev": true,
+        "base_cogs": true,
+        "up_cogs": true,
+        "dn_cogs": true,
+        "base_opex": true,
+        "up_opex": true,
+        "dn_opex": true,
+        "base_ni": true,
+        "up_ni": true,
+        "dn_ni": true,
+        "pl_m1_rev": true,
+        "pl_m1_ni": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "04_upside_price_downside_active",
+      "mutated_cells": [
+        "J9=6",
+        "Active=Downside"
+      ],
+      "expected": {
+        "base_rev": 374,
+        "up_rev": 394,
+        "dn_rev": 374,
+        "base_ni": 56,
+        "up_ni": 86,
+        "dn_ni": 36,
+        "pl_m1_opex": 50
+      },
+      "actual": {
+        "base_rev": 374,
+        "up_rev": 394,
+        "dn_rev": 374,
+        "base_ni": 56,
+        "up_ni": 86,
+        "dn_ni": 36,
+        "pl_m1_opex": 50
+      },
+      "checks": {
+        "base_rev": true,
+        "up_rev": true,
+        "dn_rev": true,
+        "base_ni": true,
+        "up_ni": true,
+        "dn_ni": true,
+        "pl_m1_opex": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "05_zero_output_source_fixed",
+      "mutated_cells": [
+        "sales 4",
+        "pp 4",
+        "sales 5",
+        "pp 5",
+        "sales 6",
+        "pp 6",
+        "sales 7",
+        "sales 8"
+      ],
+      "expected": {
+        "pl_m1_cogs": 170,
+        "pay": 110,
+        "foh": 60,
+        "ox": 30,
+        "fixed": 200,
+        "pl_m1_op": -200,
+        "pl_m1_ni": -200
+      },
+      "actual": {
+        "pl_m1_cogs": 170,
+        "pay": 110,
+        "foh": 60,
+        "ox": 30,
+        "fixed": 200,
+        "pl_m1_op": -200,
+        "pl_m1_ni": -200
+      },
+      "checks": {
+        "pl_m1_cogs": true,
+        "pay": true,
+        "foh": true,
+        "ox": true,
+        "fixed": true,
+        "pl_m1_op": true,
+        "pl_m1_ni": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "06_opex_zero_comparison",
+      "mutated_cells": [
+        "H4=0"
+      ],
+      "expected": {
+        "pl_m1_opex": 0,
+        "base_opex": 0
+      },
+      "actual": {
+        "pl_m1_opex": 0,
+        "base_opex": 0
+      },
+      "checks": {
+        "pl_m1_opex": true,
+        "base_opex": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "07_feb_recon",
+      "mutated_cells": [
+        "Feb"
+      ],
+      "expected": {
+        "channel_recon": "PASS",
+        "activity_recon": "PASS",
+        "prof_validation": "OK"
+      },
+      "actual": {
+        "channel_recon": "PASS",
+        "activity_recon": "PASS",
+        "prof_validation": "OK"
+      },
+      "checks": {
+        "channel_recon": true,
+        "activity_recon": true,
+        "prof_validation": true,
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "08_min_cash",
+      "mutated_cells": [
+        "min1100"
+      ],
+      "expected": {},
+      "actual": {},
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "09_ratio_na",
+      "mutated_cells": [],
+      "expected": {},
+      "actual": {},
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "10_invalid_channel",
+      "mutated_cells": [
+        "bad ch"
+      ],
+      "expected": {},
+      "actual": {},
+      "checks": {
+        "pred": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "11_sku_direct",
+      "mutated_cells": [],
+      "expected": {
+        "sku_str": 62.0
+      },
+      "actual": {
+        "sku_str": 62
+      },
+      "checks": {
+        "sku_str": true
+      },
+      "result": "PASS",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "99_native_excel",
+      "mutated_cells": [],
+      "expected": {
+        "native_excel": "manual Excel desktop verification"
+      },
+      "actual": {},
+      "checks": {
+        "native_excel": false
+      },
+      "result": "NOT EVALUATED",
+      "engine": "Microsoft Excel (desktop) \u2014 not available"
+    }
+  ]
+}

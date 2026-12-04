@@ -275,7 +275,18 @@ Authoritative gate: `docs/stage-4-v1.1-completion-gate.md`. Target: `Atelier_Moc
 | S5A-D | Ratios | Contractual current debt; DSCR no double interest; D/E N/A if equity≤0; incomplete→N/A |
 | S5A-SCOPE | Out of scope | No FS rebuild; no 36-month yet; no dashboard; no merge to main; 5B/5C recorded only |
 
-Authoritative gate: `docs/stage-5a-v1.0-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage5A_v1.0.xlsx`.
+Authoritative gate: `docs/stage-5a-v1.0-completion-gate.md`.
+
+### Stage 5A Final v1.1 (2026-12-04)
+
+| ID | Topic | Clarification |
+|---|---|---|
+| S5A-FINAL-V11-P0 | Independent scenarios | 35S formula blocks + comparison line revenue/bridge; Active change must not alter comparison |
+| S5A-FINAL-V11-P1 | Source fixed costs | Payroll/FOH from incurred sources; zero-output COGS 170 / fixed 200 / OP −200 |
+| S5A-FINAL-V11-GATE | Stop | Owner gate; no 5B/5C/dashboard/merge |
+
+Authoritative gate: `docs/stage-5a-final-v1.1-completion-gate.md`. Target: `Atelier_Mochi_Reference_Model_V2_Stage5A_Final_v1.1.xlsx`.
+ Target: `Atelier_Mochi_Reference_Model_V2_Stage5A_v1.0.xlsx`.
 
 ---
 
@@ -300,6 +311,7 @@ Authoritative gate: `docs/stage-5a-v1.0-completion-gate.md`. Target: `Atelier_Mo
 - [x] Stage 4 v1.1 workbook delivered (sales COGS bridge + profitability/scenario remediation)
 - [x] Stage 4 Final v1.2 workbook delivered; owner conditionally approved and authorized Stage 5A only (2026-12-03)
 - [x] Stage 5A v1.0 analytical remediation delivered (CM/BE, simultaneous scenarios, month recon, ratios hygiene)
-- [ ] Owner independently approves Stage 5A before Stage 5B/5C
+- [x] Stage 5A v1.0 not approved; Stage 5A Final v1.1 delivered for owner gate
+- [ ] Owner independently approves Stage 5A Final v1.1 before Stage 5B/5C
 - [ ] Stage 5B (horizon/maturity) and Stage 5C (polish) not authorized yet
 
