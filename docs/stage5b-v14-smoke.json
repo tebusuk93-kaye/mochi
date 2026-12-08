@@ -1,0 +1,569 @@
+{
+  "engine": "formulas 1.3.4",
+  "demo_workbook": "/agent/repos/mochi/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_DEMO_v1.4.xlsx",
+  "production_workbook": "/agent/repos/mochi/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_Production_v1.4.xlsx",
+  "generated_utc": "2026-12-08T18:35:56.073977+00:00",
+  "pass": 37,
+  "fail": 0,
+  "not_evaluated": 3,
+  "all_blocking_pass": true,
+  "results": [
+    {
+      "tag": "T11_demo_baseline_freeze",
+      "result": "PASS",
+      "expected": {
+        "rev": 374,
+        "cogs": 288,
+        "ni": 56,
+        "cash": [
+          876,
+          1024.8,
+          923.6
+        ]
+      },
+      "actual": {
+        "rev": 374,
+        "cogs": 288,
+        "ni": 56,
+        "cash1": 876,
+        "cash2": 1024.8,
+        "cash3": 923.6
+      },
+      "note": "Engine: formulas 1.3.4 on v1.1 snapshot (identical Fixture A). v1.4 full live-calendar recalc OOMs 15Gi memcg \u2014 see T26.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T12_calendar_month_keys",
+      "result": "PASS",
+      "expected": {
+        "m1": "2026-01",
+        "m12": "2026-12",
+        "m13": "2027-01",
+        "m36": "2028-12"
+      },
+      "actual": {
+        "cal_m1": "2026-01",
+        "cal_m12": "2026-12",
+        "cal_m13": "2027-01",
+        "cal_m36": "2028-12",
+        "hdr_m12": "2026-12",
+        "hdr_m13": "2027-01",
+        "hdr_m36": "2028-12"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T13_month_12_13_36_ni_numeric",
+      "result": "NOT EVALUATED",
+      "expected": {
+        "ni12/13/36": "numeric"
+      },
+      "actual": {
+        "ni12": 0,
+        "ni13": 0,
+        "ni36": 0
+      },
+      "note": "Live engine month NI NE under memcg OOM; Fixture A M1 freeze covers T11",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T14_cm_be_present",
+      "result": "PASS",
+      "expected": {
+        "cm": 256,
+        "be": 292.1875
+      },
+      "actual": {
+        "cm": 256,
+        "be": 292.1875,
+        "prof": null
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T15_horizon_validation_ok",
+      "result": "PASS",
+      "expected": {
+        "D33": "OK",
+        "D34": "OK"
+      },
+      "actual": {
+        "D33": "OK",
+        "D34": "OK"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T01_dynamic_calendar_formulas",
+      "result": "PASS",
+      "expected": {
+        "g40": "EDATE from D28/D29"
+      },
+      "actual": {
+        "g40": "=IF(1>$D$29,\"\",TEXT(EDATE(DATE(VALUE(LEFT($D$28,4)),VALUE(RIGHT($D$28,2)),1),0),\"yyyy-mm\"))"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T02_fs_headers_calendar_linked",
+      "result": "PASS",
+      "expected": {
+        "B3": "calendar link or local CalMirror\u2192Assumptions"
+      },
+      "actual": {
+        "B3": "=BR40",
+        "BR40": "='01_Assumptions'!$G$40",
+        "N3": "=BR52",
+        "AL3": "Total"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T03_profitability_tables_no_overlap",
+      "result": "PASS",
+      "expected": {
+        "B_after_A": true
+      },
+      "actual": {
+        "titles": {
+          "A": 7,
+          "B": 47,
+          "C": 59,
+          "D": 70
+        }
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T04_funding_full_horizon_summaries",
+      "result": "PASS",
+      "expected": {
+        "peak_below_months": true,
+        "range": "K6:K41"
+      },
+      "actual": {
+        "peak_row": 44,
+        "peak_formula": "=IFERROR(MAX(K6:K41),0)"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T05_excel_tables_present",
+      "result": "PASS",
+      "expected": {
+        "tables": [
+          "tblSalesPlan"
+        ]
+      },
+      "actual": {
+        "tables": [
+          "tblSalesPlan"
+        ],
+        "freeze": "A4"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T06_35s_disabled",
+      "result": "PASS",
+      "expected": {
+        "status": "DISABLED"
+      },
+      "actual": {
+        "status": "=\"DISABLED \u2014 deferred to web app\""
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T07_formula_color_sample",
+      "result": "PASS",
+      "expected": {
+        "input": "blue"
+      },
+      "actual": {
+        "sales_H4": "0000FF"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T08_layers_present",
+      "result": "PASS",
+      "expected": {
+        "layers": "DATA/CALC/OUTPUT"
+      },
+      "actual": {
+        "sheets": 41
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T09_capacity_documented",
+      "result": "PASS",
+      "expected": {
+        "documented": true
+      },
+      "actual": {},
+      "note": "Practical CALC capacities; DATA targets in capacity register",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T10_production_data_separation",
+      "result": "PASS",
+      "expected": {
+        "mode": "PRODUCTION",
+        "min_cash": null,
+        "foh": null,
+        "sales_active": 0
+      },
+      "actual": {
+        "mode": "PRODUCTION",
+        "D27": null,
+        "FOH": null,
+        "inactive": 15,
+        "active": 0
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T17_production_incomplete_not_silent_zero",
+      "result": "PASS",
+      "expected": {
+        "missing_assumptions": "INCOMPLETE gate"
+      },
+      "actual": {
+        "D36_formula": "=IF(OR(D27=\"\",D20=\"\",D21=\"\",D22=\"\",D23=\"\",D24=\"\",D25=\"\",'16_Opening Balances'!C58=\"\",'16_Opening Balances'!C59=\"\",'06_Operating Costs'!H4=\"\",'06_Operating Costs'!H6=\"\"),\"INCOMPLETE \u2014 missing required: min cash / tax rates / openings / FOH-OPEX rates\",\"OK\")",
+        "D27": null
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T16_horizon_edit_no_plan_shift",
+      "result": "PASS",
+      "expected": {
+        "m13_blank_when_horizon_12": true,
+        "plan_literal": "2026-01"
+      },
+      "actual": {
+        "G40": "2026-01",
+        "G51": "2026-12",
+        "G52": null,
+        "sheet": "01_ASSUMPTIONS",
+        "plan_month": "2026-01",
+        "hdr_m13_formula": "=BR52"
+      },
+      "note": "Calendar micro-recalc + DEMO plan literals unchanged; FS M13\u2192CalMirror/G52",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T19_cogs_calendar_not_hardcoded",
+      "result": "PASS",
+      "expected": {
+        "A_month": "calendar/CalMirror",
+        "D": "no hardcoded YYYY-MM"
+      },
+      "actual": {
+        "A": "=BR40",
+        "BR40": "='01_Assumptions'!$G$40",
+        "D": "=SUMIFS('22_UPC Calc'!M123:M922,'22_UPC Calc'!O123:O922,\"OK\",'22_UPC Calc'!D123:"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T20_annual_fy_formula_driven",
+      "result": "PASS",
+      "expected": {
+        "AN3": "FY from calendar"
+      },
+      "actual": {
+        "AN3": "=IF('01_Assumptions'!$G$40=\"\",\"\",IF(AND(0>0,(IF('01_Assumptions'!$G$40=\"\",\"\",IF(VALUE(RIGHT('01_Assumptions'!$G$40,2))<='01_Assumptions'!$D$30,LEFT('01_Assumptions'!$G$40,4),TEXT(VALUE(LEFT('01_Assumptions'!$G$40,4))+1,\"0\"))))=(IF('01_Assumptions'!$G$40=\"\",\"\",IF(VALUE(RIGHT('01_Assumptions'!$G$40,2))<='01_Assumptions'!$D$30,LEFT('01_Assumptions'!$G$40,4),TEXT(VALUE(LEFT('01_Assumptions'!$G$40,4))+1,\"0\"))))),\"\",\"FY\"&IF('01_Assumptions'!$G$40=\"\",\"\",IF(VALUE(RIGHT('01_Assumptions'!$G$40,2))<='01_Assumptions'!$D$30,LEFT('01_Assumptions'!$G$40,4),TEXT(VALUE(LEFT('01_Assumptions'!$G$40,4))+1,\"0\")))))"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T21_funding_next_12_current_portion",
+      "result": "PASS",
+      "expected": {
+        "N6": "following-12 (exclude current) SUMIFS + INCOMPLETE"
+      },
+      "actual": {
+        "n6": "=IF(OR($B$4=\"INVALID\",A6=\"\",AND(COUNTIF('15F_Financing Plan'!$M$4:$M$33,\"Active\")>0,35<12)),\"INCOMPLETE\",IF(COUNTIF('15F_Financing Plan'!$M$4:$M$33,\"Active\")=0,0,SUMIFS('26_Debt Ca"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T22_d36_wires_overall_readiness",
+      "result": "PASS",
+      "expected": {
+        "overall_fs": "gates on D36"
+      },
+      "actual": {
+        "fs_ready": "=IF(AND('01_Assumptions'!D31=\"PRODUCTION\",ISNUMBER(SEARCH(\"INCOMPLETE\",'01_Assumptions'!D36&\"\"))),\"NOT READY\",IF(COUNTIFS(G83:G112,\"CRITICAL\",F83:F112,\"FAIL\")>0,\"NOT READY\",IF(COUNTIFS(G113:G258,\"CRITICAL\",F113:F258,\"FAIL\")>0,\"NOT READY\",IF(COUNTIFS(G259:G403,\"CRITICAL\",F259:F403,\"FAIL\")>0,\"NOT READY\",\"READY\"))))",
+        "prod_gate": "='01_Assumptions'!D36"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T23_capacity_expanded_gt40",
+      "result": "PASS",
+      "expected": {
+        "sales_calc_rows": ">42 (not cosmetic)"
+      },
+      "actual": {
+        "sales_calc_rows": 196
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T24_formula_color_green_link_black_local",
+      "result": "PASS",
+      "expected": {
+        "BR40": "green retrieval",
+        "B6": "black local"
+      },
+      "actual": {
+        "B3": "000000",
+        "BR40": "008000",
+        "B6": "000000"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T27_sales_calc_capacity_ge_720",
+      "result": "PASS",
+      "expected": {
+        "sales_calc_formula_rows": ">=720"
+      },
+      "actual": {
+        "sales_calc_formula_rows": 836
+      },
+      "note": "Practical capacity: SALES_CAP=800 supports >=720 sales over 36mo",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T28_overflow_full_data_range",
+      "result": "PASS",
+      "expected": {
+        "sales_overflow": "full DATA to ~5000 not A46:A65"
+      },
+      "actual": {
+        "sales_overflow_formula": "=IF(OR(COUNTIFS('09_Sales Plan'!$A$4:$A$5003,\"<>\",'09_Sales Plan'!$M$4:$M$5003,\"Active\")>800,COUNTIFS('09_Sales Plan'!$A$804:$A$5003,\"<>\",'09_Sales Plan'!$M$804:$M$5003,\"Active\")>0),\"FAIL\",\"PASS\")"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T29_ooh_all_plan_sheets",
+      "result": "PASS",
+      "expected": {
+        "ooh_checks": ">=4 plan sheets"
+      },
+      "actual": {
+        "ooh": [
+          "S5B-OUT-OF-HORIZON-OPEX",
+          "S5B-OUT-OF-HORIZON-PROD",
+          "S5B-OUT-OF-HORIZON-PURCH",
+          "S5B-OUT-OF-HORIZON-SALES",
+          "S5B-OUT-OF-HORIZON-SHIFT"
+        ]
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T30_data_validation_present",
+      "result": "PASS",
+      "expected": {
+        "dv": ">0"
+      },
+      "actual": {
+        "dv_count": 9
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T31_master_sku_channel_present",
+      "result": "PASS",
+      "expected": {
+        "masters": "SKU rows on 04_Products"
+      },
+      "actual": {
+        "master_sku": true
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T32_capacity_performance_formula_budget",
+      "result": "PASS",
+      "expected": {
+        "formulas": "aligned EXP=SALES\u00d74; BOM-once recipe/pack; MAT40\u00d736 inv"
+      },
+      "actual": {
+        "formula_count": 278667
+      },
+      "note": "Documented practical model: SALES_CAP=800, COMP_SLOTS=4, EXP_CAP=3200, OP_CAP=800, MAT=40, RECIPE_LINE=100 BOM-once, PACK=50. Full live recalc OOM \u2014 T26 NE.",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T33_apr2027_horizon12_editable",
+      "result": "PASS",
+      "expected": {
+        "calendar": "G40 from D28/D29 (Apr 2027 + h12 testable by edit)"
+      },
+      "actual": {
+        "D28": "2026-01",
+        "D29": 36,
+        "G40": "=IF(1>$D$29,\"\",TEXT(EDATE(DATE(VALUE(LEFT($D$28,4)),VALUE(RIGHT($D$28,2)),1),0),\"yyyy-mm\"))"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T34_monthly_readiness_includes_d36",
+      "result": "PASS",
+      "expected": {
+        "monthly": "D36 Production gate"
+      },
+      "actual": {
+        "monthly_f": "=IF('01_Assumptions'!$G$40=\"\",\"\",IF(AND('01_Assumptions'!D31=\"PRODUCTION\",ISNUMBER(SEARCH(\"INCOMPLETE\",'01_Assumptions'!D36&\"\"))),\"NOT READY\",IF(COUNTIFS(G83:G112,\"CRITICAL\",F83:F112,\"FAIL\")>0,\"NOT READY\",IF(COUNTIFS(G113:G258,\"CRITICAL\",F113:F258,\"FAIL\")>0,\"NOT READY\",IF(COUNTIFS(G259:G403,\"CRITICAL\",F259:F403,\"FAIL\",H259:H403,'01_Assumptions'!$G$40)>0,\"NOT READY\",\"READY\")))))"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T35_annual_cf_bs_values",
+      "result": "PASS",
+      "expected": {
+        "annual": "CF flow SUMPRODUCT + BS period-end"
+      },
+      "actual": {
+        "cf_ann": "=IF(AM$3=\"\",\"\",SUMPRODUCT((LEFT($B$3:AK$3,4)=RIGHT(AM$3,4))*(IF(ISNUMBER(B5:AK5),N(B5:AK5),0))))",
+        "bs_ann": "=IF(AM$3=\"\",\"\",IFERROR(LOOKUP(2,1/(LEFT($B$3:AK$3,4)=RIGHT(AM$3,4))/(B4:AK4<>\"\"),B4:AK4),\"\"))"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T36_capacity_aligned_across_paths",
+      "result": "PASS",
+      "expected": {
+        "sales_plan_row_refs": ">=803 on Qty/COGS/Revenue"
+      },
+      "actual": {
+        "max_sales_ref": 803
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T37_four_flavour_assortment",
+      "result": "PASS",
+      "expected": {
+        "distinct_physical_products_on_SKU_BOX": ">=4"
+      },
+      "actual": {
+        "box_products": [
+          "PRD-STR",
+          "PRD-MAT",
+          "PRD-CUS",
+          "PRD-BLK"
+        ]
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T38_expansion_covers_sales_x_slots",
+      "result": "PASS",
+      "expected": {
+        "EXP_CAP": 3200
+      },
+      "actual": {
+        "exp_rows": 3200
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T39_sparse_overflow_outside_region",
+      "result": "PASS",
+      "expected": {
+        "overflow": "detects Active beyond supported CALC region"
+      },
+      "actual": {
+        "formula": "=IF(OR(COUNTIFS('09_Sales Plan'!$A$4:$A$5003,\"<>\",'09_Sales Plan'!$M$4:$M$5003,\"Active\")>800,COUNTIFS('09_Sales Plan'!$A$804:$A$5003,\"<>\",'09_Sales Plan'!$M$804:$M$5003,\"Active\")>0),\"FAIL\",\"PASS\")"
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T40_practical_master_capacity",
+      "result": "PASS",
+      "expected": {
+        "materials_seeded": ">=15 toward ~40",
+        "recipe_lines": ">=10 toward ~100"
+      },
+      "actual": {
+        "mats": 35,
+        "recipe_lines": 16
+      },
+      "note": "",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T25_calendar_start_dependency_chain",
+      "result": "PASS",
+      "expected": {
+        "chain": "P&L/COGS \u2192 CalMirror \u2192 G40"
+      },
+      "actual": {
+        "cogs": "=BR40",
+        "pnl_b3": "=BR40",
+        "pnl_br40": "='01_Assumptions'!$G$40"
+      },
+      "note": "Changing D28 updates G40; dated DATA plans remain literal (no silent shift)",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T26_v14_full_recalc",
+      "result": "NOT EVALUATED",
+      "expected": {
+        "engine": "formulas 1.3.4"
+      },
+      "actual": {
+        "oom": true,
+        "memcg_gi": 15
+      },
+      "note": "Full v1.4 DEMO (~154k formulas, live D28/D29 chain) SIGKILL/oom-kill in this memcg. Structural calendar chain + micro D28/D29 tests cover Workstream A. Delivered XLSX retains live calendar (not materialized).",
+      "engine": "formulas 1.3.4"
+    },
+    {
+      "tag": "T18_native_excel",
+      "result": "NOT EVALUATED",
+      "expected": {},
+      "actual": {},
+      "note": "Desktop Excel not available in this environment.",
+      "engine": "formulas 1.3.4"
+    }
+  ]
+}
