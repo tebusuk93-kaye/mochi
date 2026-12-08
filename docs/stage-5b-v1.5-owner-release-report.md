@@ -6,6 +6,7 @@
 ## Tip
 
 - From v1.4 tested tip `69a56b7` / PR #20
+- Delivered commit (tested XLSX): 
 - Branch: `cursor/stage5b-v15-defect-fixes-0991`
 
 ## Deliverables
@@ -38,3 +39,13 @@ NE: T11–T15 live FS metrics, T26 full recalc (SIGKILL/OOM), T18 native Excel.
 ## Ask
 
 Owner Excel verification of baseline + 3-month consume tests, then approve for FINAL rename — or provide larger memcg / Excel runner.
+
+## Download
+
+- Branch: 
+- Tested XLSX commit: 
+- DEMO file: https://github.com/tebusuk93-kaye/mochi/blob/e2338bbe935e6798078b92c645e51cef421c142c/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_DEMO_v1.5.xlsx
+- DEMO raw: https://github.com/tebusuk93-kaye/mochi/raw/e2338bbe935e6798078b92c645e51cef421c142c/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_DEMO_v1.5.xlsx
+- Production file: https://github.com/tebusuk93-kaye/mochi/blob/e2338bbe935e6798078b92c645e51cef421c142c/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_Production_v1.5.xlsx
+- Production raw: https://github.com/tebusuk93-kaye/mochi/raw/e2338bbe935e6798078b92c645e51cef421c142c/reference-model/Atelier_Mochi_Reference_Model_V2_Stage5B_Production_v1.5.xlsx
+- Tests: 38 PASS / 0 FAIL / 7 NOT EVALUATED
