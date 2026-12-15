@@ -1,0 +1,604 @@
+{
+  "counts": {
+    "PASS": 111,
+    "FAIL": 0,
+    "NOT EVALUATED": 8
+  },
+  "results": [
+    {
+      "check": "S1 required sheets present, in order",
+      "status": "PASS",
+      "detail": "42 sheets"
+    },
+    {
+      "check": "S2 Category Master / Unit Conversion Master / Forecast Calendar / User Guide / Coverage Check exist; all five List* sheets are gone",
+      "status": "PASS",
+      "detail": "new=['User Guide', 'Category Master', 'Unit Conversion Master', 'Forecast Calendar', 'Coverage Check']; absent=['List Codes', 'List Units', 'List Months', 'List Recipe Inputs', 'List Packaging Targets']"
+    },
+    {
+      "check": "S2b List Recipe Inputs and List Packaging Targets are not replaced by any other dropdown-helper sheet",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "T1 ONE SHEET ONE TABLE: every sheet (hidden included) has exactly one populated region and one native Table",
+      "status": "PASS",
+      "detail": "42 sheets scanned, hidden=[]; violations=[]"
+    },
+    {
+      "check": "T2 native Table lies inside, and ends where, the logical region",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "T3 no hidden rows or columns",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "S3 Excel Tables: unique non-empty headers, no merged cells inside, unique table names",
+      "status": "PASS",
+      "detail": "42 tables; [] []"
+    },
+    {
+      "check": "S4 no INDIRECT/OFFSET/XLOOKUP/LET/LAMBDA/FILTER; no VBA (xlsx)",
+      "status": "PASS",
+      "detail": "3187 formulas"
+    },
+    {
+      "check": "S5 tab colour matches worksheet class (DATA / CALC / OUTPUT / SUPPORT / GUIDE)",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "S6 control named ranges (Ctl_*) defined and point at Assumptions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "S7 every cross-sheet reference points to an existing sheet",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "N1 Navigation lists every worksheet exactly once",
+      "status": "PASS",
+      "detail": "42 rows vs 42 sheets"
+    },
+    {
+      "check": "N2 register complete: class, table name, purpose, granularity, primary key, logical-table count (= scanned), working hyperlink",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "N3 every sheet has a back-link in B4",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "N4 register upstream dependencies equal dependencies re-derived from table references, Ctl_/Rng_/Cat_ names and dropdown sources",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "N5 ID Dictionary has the nine required fields for every entity/key family; authoritative masters exist; all nine entity prefixes covered",
+      "status": "PASS",
+      "detail": "20 rows; headers ok=True complete=True masters=True"
+    },
+    {
+      "check": "N6 User Guide (in the workbook) covers renaming, sorting, retiring, adding, dropdowns, units, forecast months, prices, colours, validation",
+      "status": "PASS",
+      "detail": "missing=[]"
+    },
+    {
+      "check": "I1 every master ID matches its entity prefix, upper-case/digits/hyphens, readable word (not a number), unique (recipes: unique per version key)",
+      "status": "PASS",
+      "detail": "37 IDs; []"
+    },
+    {
+      "check": "I2 required example IDs present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "I3 no legacy numeric IDs (MAT-001 style) and no typed line IDs anywhere",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "I4 no manually typed line/record ID columns (price record, plan line, recipe line, packaging line, SKU line)",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "I5 Labour Master carries LAB-BAKER 20.00 / 20% / loaded 24.00 and LAB-SALES 18.00 / 20% / loaded 21.60",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "L1 no 'Name [ID]' labels, no label / pick-list columns, no formula that builds or parses a bracketed label",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "L2 every ID dropdown draws from a master ID/key column (or Unit / Forecast Month), never from a name or compacted ID List column",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "L3 names are typed only on their own Master: every Name column elsewhere is a formula (retrieved by ID)",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "K1 every column of every data/calc/output/support table is classified into one of the seven classes and exists in the workbook",
+      "status": "PASS",
+      "detail": "429 columns; {'Manual business input': 53, 'Controlled dropdown input': 61, 'Cross-sheet retrieval': 159, 'Local calculation': 95, 'Automatically derived classification': 20, 'Validation result': 33, 'Static structural data': 8}; problems=[]"
+    },
+    {
+      "check": "K2 classification agrees with content: input columns hold no formulas, calc/derived/validation columns are all formulas, retrieval columns reference another sheet, dropdown columns carry a list",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "K3 packaging Application Stage and Consumption Driver are derived formulas from Target Type (no input, no dropdown)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "K4 other derivable fields are formulas, not inputs: material base unit & conversion, SKU type, loaded wage, all keys",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "K5 package content is entered only for package purchase units (kg/L/g purchase units carry none)",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "C1 colour audit: constants blue, formulas green/black, green = retrieval only",
+      "status": "PASS",
+      "detail": "blue constants=177, green formulas=1659, black formulas=1528; violations=[]"
+    },
+    {
+      "check": "R1 LibreOffice recalculation: no #-errors or Err: values anywhere",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R2 no unresolved lookups (NOT FOUND) in the delivered data",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R3 every Validation column reads OK except the intended states: the one missing-price material (MAT-BLACKSESAME) and the not-yet-effective Mochi skin v2 (its Recipe Unit Cost row NOT APPLICABLE and its 3 composition lines INACTIVE as of January 2026)",
+      "status": "PASS",
+      "detail": "[('Material Unit Cost', 16, 'INVALID'), ('Recipe Line Cost', 12, 'INACTIVE'), ('Recipe Line Cost', 13, 'INACTIVE'), ('Recipe Line Cost', 14, 'INACTIVE'), ('Recipe Unit Cost', 10, 'NOT APPLICABLE')]"
+    },
+    {
+      "check": "D1 every dropdown value in the workbook is a member of its source (named ID ranges, categories, units, months, type-dependent IF sources)",
+      "status": "PASS",
+      "detail": "378 values checked (20 through type-dependent IF sources); failures=[] unparsed=[]"
+    },
+    {
+      "check": "SR1 no fixed A1 range anywhere: no formula, dropdown source or defined name holds a cell range such as $B$9:$B$40",
+      "status": "PASS",
+      "detail": "3187 formulas scanned; hits=[]"
+    },
+    {
+      "check": "SR2 every Rng_* / Cat_* name is built from structured table-column references (grows and shrinks with the table)",
+      "status": "PASS",
+      "detail": "18 names; non-structured=[]"
+    },
+    {
+      "check": "SR3 uniform formula columns are declared as Table calculated columns (so Excel fills new rows)",
+      "status": "PASS",
+      "detail": "301 calculated columns declared in the file (Excel's actual auto-fill is NOT EVALUATED, see NE)"
+    },
+    {
+      "check": "SR4 no column header contains a character that needs escaping in structured references ( [ ] # ' )",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "SR5 data validation lists still resolve to the correct sheet when sorted/expanded: every list DV refers to a named range, an inline list or a type-dependent IF of named ranges",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "D3 dropdown sources live on masters, Category Master, Unit Conversion Master or the derived Forecast Calendar; never on a calc/output sheet other than the Calendar",
+      "status": "PASS",
+      "detail": "['Activity Master', 'Category Master', 'Forecast Calendar', 'Ingredients Master', 'Labour Master', 'Physical Product Master', 'Recipe Master', 'Recipe Version Register', 'Sales Channel Master', 'Selling SKU Master', 'Supplier Master', 'Supply Pool Master', 'Unit Conversion Master']"
+    },
+    {
+      "check": "D4 type-dependent dropdowns exist exactly for Recipe Composition (Input ID) and Packaging Composition (Target ID); no helper table is used",
+      "status": "PASS",
+      "detail": "[('Recipe Composition', 'H12:H33', 'IF($G12=\"Ingredient\",Rng_MaterialID,Rng_RecipeID)'), ('Packaging Composition', 'C10:C17', 'IF($B10=\"Physical Product\",Rng_ProductID,Rng_SKUID)')]"
+    },
+    {
+      "check": "D5 Forecast Calendar: 36 consecutive months from the forecast start, fiscal year = calendar year when FY starts in January, all active at horizon 36",
+      "status": "PASS",
+      "detail": "2026-01-01 00:00:00..2028-12-01 00:00:00"
+    },
+    {
+      "check": "E1 recalculated values match an independent Python computation (DM, UPC, quantities, absorbed 419.3915, unabsorbed FOH 99, COGS)",
+      "status": "PASS",
+      "detail": "19 figures; mismatches=[]"
+    },
+    {
+      "check": "E1b Total COGS Jan 2026 = 538.15 (538.1515); absorbed = 419.39; unabsorbed FOH = 99.00",
+      "status": "PASS",
+      "detail": "538.151511111111"
+    },
+    {
+      "check": "E2 missing price != confirmed zero (MAT-BLACKSESAME missing; MAT-WATER confirmed zero at cost 0)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "E3 effective-dated selection: the 2026 price applies at the as-of date, the older record does not",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "E4 company COGS reconciliation reads OK",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "V1 v6 results equal v4 results (Jan 2026 base) for materials, recipes (v1 versions), UPC, quantities, packaging and all twelve COGS lines",
+      "status": "PASS",
+      "detail": "100 figures compared; mismatches=[]; v4 Total COGS=538.151511111111 v6=538.151511111111"
+    },
+    {
+      "check": "M1 reporting month Feb 2026: no errors, equals v4 Feb result (386.8127), strawberry gross 30",
+      "status": "PASS",
+      "detail": "v6=386.812666666667 v4=386.812666666667 errors=[]"
+    },
+    {
+      "check": "M2 missing price propagates: MISSING PRICE > recipe INVALID > UPC INVALID > COGS NOT READY",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "M3 approved > requested flagged",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "M4 SKU composition (not a hard-coded multiplier) drives sold quantity",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "M5 sold above sellable flagged as SHORTAGE and blocks readiness",
+      "status": "PASS",
+      "detail": "SHORTAGE: SOLD > SELLABLE"
+    },
+    {
+      "check": "M6 supply pool auto-retrieved when the event has one pool; selection required (SELECT POOL) when several",
+      "status": "PASS",
+      "detail": "auto=POOL-OPENING-JAN; removed=['OK', 'OK', 'OK', 'OK', 'SELECT POOL']"
+    },
+    {
+      "check": "M7 as-of date change selects the older effective-dated price",
+      "status": "PASS",
+      "detail": "MAT-RICEFLOUR purchase price at 2025-06-01 = 19"
+    },
+    {
+      "check": "MR1 renaming EVERY master record (incl. Production baker) changes no cost, quantity, key or status; no old name survives anywhere downstream",
+      "status": "PASS",
+      "detail": "37 records renamed; total=538.151511111111; stale old-name cells=[]; value diffs=[]; errors=[]"
+    },
+    {
+      "check": "MR2 'Production baker' renamed once on Labour Master: the new name appears in Monthly Production Drivers and Monthly Cost Pools",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MD1 two records with the SAME display name are allowed and never confused: results identical (lookups use the ID)",
+      "status": "PASS",
+      "detail": "total=538.151511111111; diffs=[]"
+    },
+    {
+      "check": "DI1 duplicate material ID: both rows flagged DUPLICATE ID, costs INVALID, COGS NOT READY",
+      "status": "PASS",
+      "detail": "flags=['DUPLICATE ID', 'DUPLICATE ID', 'OK', 'OK'] ready=NOT READY"
+    },
+    {
+      "check": "DI2 duplicate labour ID: both rows flagged, payroll INVALID, COGS NOT READY",
+      "status": "PASS",
+      "detail": "['DUPLICATE ID', 'DUPLICATE ID', None] NOT READY"
+    },
+    {
+      "check": "DI3 case-insensitive duplicate and lower-case ID rejected (DUPLICATE ID / BAD ID FORMAT)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "DI4 bad ID format (wrong prefix, space) -> BAD ID FORMAT",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MS-reverse sorting (reverse) every master and transaction table leaves every result unchanged (all lookups are ID-keyed)",
+      "status": "PASS",
+      "detail": "total=538.151511111111; diffs=[]; errors=[]"
+    },
+    {
+      "check": "MS-shuffle sorting (shuffle) every master and transaction table leaves every result unchanged (all lookups are ID-keyed)",
+      "status": "PASS",
+      "detail": "total=538.151511111111; diffs=[]; errors=[]"
+    },
+    {
+      "check": "MA1 new ingredient + new component recipe added in spare rows with typed IDs: names retrieved, validation OK, costs flow (+0.06 strawberry/matcha, +0.018 sencha per piece)",
+      "status": "PASS",
+      "detail": "dDM strawberry=0.06000000000000005, matcha=0.06, sencha=0.017999999999999988; errors=[]"
+    },
+    {
+      "check": "MA2 new physical product + finished recipe + SKU + composition + packaging + plans added in spare rows: no errors, every new row OK, product appears in UPC and COGS sheets, COGS increases",
+      "status": "PASS",
+      "detail": "total 538.151511111111 -> 538.831511111111; ready=OK; errors=[]; pq=OK"
+    },
+    {
+      "check": "MT1 Input Type changed without changing Input ID: line flagged INPUT ID NOT FOUND FOR TYPE, recipe INVALID, COGS NOT READY; the type-dependent list no longer contains the ID (evaluated per row)",
+      "status": "PASS",
+      "detail": "dropdown mismatch rows=[('Recipe Composition', 'H22', 'MAT-STRAWBERRY', 'Rng_RecipeID')]"
+    },
+    {
+      "check": "MT2 Input Type AND Input ID changed together (ingredient -> component recipe): valid, retrieves the new name, cost changes, dropdown membership holds",
+      "status": "PASS",
+      "detail": "total=537.053911111111 dd=[]"
+    },
+    {
+      "check": "MT3 Packaging Target Type changed without the Target ID: flagged TARGET ID NOT VALID FOR TYPE; stage/driver switch automatically; COGS NOT READY",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MT4 Packaging Target Type and Target ID changed together (product -> SKU): stage derived Sale, driver Per selling unit sold, SKU-STRAWBERRY1 sale packaging = 30 x 0.08, no errors",
+      "status": "PASS",
+      "detail": "total=535.991511111111"
+    },
+    {
+      "check": "MX1 deactivating MAT-SUGAR: still-referenced recipe lines flagged INACTIVE INPUT; historical cost unchanged; the ID stays on the master and the lines; Validation flags INACTIVE INPUT (dropdowns list the full master)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MX2 deactivating a SKU / channel / activity still used by an active Sales Plan line is flagged (INACTIVE SKU / CHANNEL / ACTIVITY) and COGS reads NOT READY until resolved",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MX3 deactivating a product / supplier / labour role flags referencing rows (INACTIVE PRODUCT / SUPPLIER / LABOUR) without altering the numbers; no errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MX4 deactivating one recipe LINE removes its cost (inactive line is excluded) without errors",
+      "status": "PASS",
+      "detail": "538.151511111111 -> 537.417111111111"
+    },
+    {
+      "check": "MU1 recipe line 0.04 kg re-entered as 40 g: identical Quantity in Base Unit and unchanged cost (units convert through the Unit Conversion Master)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MU2 incompatible unit (g -> ml on a weight ingredient): flagged INVALID UNIT OR QTY, recipe INVALID, COGS NOT READY (never silently converted)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MU3 changing the kg conversion factor in the Unit Conversion Master re-costs kg-priced materials everywhere (single source of truth): rice flour cost per g doubles",
+      "status": "PASS",
+      "detail": "0.0045 -> 0.009"
+    },
+    {
+      "check": "MU4 a new unit (mg) added in the Unit Conversion Master appears in dropdowns and converts correctly (120000 mg = 120 g, unchanged cost)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MC1 forecast start moved to Feb 2026: calendar starts Feb 2026 (36 months), reporting month Jan 2026 is no longer an active period -> COGS NOT READY; no errors",
+      "status": "PASS",
+      "detail": "first=2026-02-01 00:00:00 ready=NOT READY"
+    },
+    {
+      "check": "MC2 forecast start AND reporting month both Feb 2026: COGS equals the Feb result (386.8127) and reads OK",
+      "status": "PASS",
+      "detail": "386.812666666667"
+    },
+    {
+      "check": "MC3 horizon 1 month: only the first period is active; Jan reporting still OK",
+      "status": "PASS",
+      "detail": "1 active"
+    },
+    {
+      "check": "MC4 fiscal year starting in April: Mar 2026 = FY2026, Apr 2026 = FY2027; no cost changes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "X1 scanner REJECTS the v2 workbook (stacked tables)",
+      "status": "PASS",
+      "detail": "15 v2 sheets violate"
+    },
+    {
+      "check": "X2 label detector REJECTS v3 (Name [ID] labels and pick-list columns) - negative control",
+      "status": "PASS",
+      "detail": "196 findings"
+    },
+    {
+      "check": "X3 legacy detector REJECTS v3 (List* sheets, numeric IDs) - negative control",
+      "status": "PASS",
+      "detail": "184 findings"
+    },
+    {
+      "check": "X4 scanner detects every synthetic multi-table violation (stacked, beside, hidden, veryHidden, second native, note-like block, embedded header)",
+      "status": "PASS",
+      "detail": "{\"stacked below with gap\": true, \"block beside table\": true, \"hidden sheet with two blocks\": true, \"veryHidden sheet with two blocks\": true, \"second native Table object\": true, \"note-like helper block below table\": true, \"header row abutting inside body\": true}"
+    },
+    {
+      "check": "X5 legacy detector flags a re-introduced List Recipe Inputs sheet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "X6 label detector flags a typed 'Name [ID]' value",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "X7 label detector flags a Pick-list Label column header",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "X8 scanner and detectors do not flag the unmodified v6 workbook (no false positives)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "DEMO1 deactivating LAB-BAKER does not place LAB-SALES (or any other labour ID) on the LAB-BAKER row; no Rank/ID List columns exist on Labour Master",
+      "status": "PASS",
+      "detail": "baker row values=['Production baker', 'LAB-BAKER', 20, 0.2, 24, 'Inactive', 'OK']"
+    },
+    {
+      "check": "DEMO2 renaming a recipe requires changing only the Recipe Master Name cell: every version row and composition parent name retrieve the new name; cost unchanged",
+      "status": "PASS",
+      "detail": "total=538.151511111111"
+    },
+    {
+      "check": "DEMO3 base model: each applicable recipe has exactly one applicable version; Mochi skin v1 APPLICABLE and v2 NOT APPLICABLE at Jan 2026 as-of",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "DEMO3b as-of 2026-07-15 selects Mochi skin v2 (not v1); strawberry/matcha direct materials follow the v2 sugar change",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "DEMO4 adding ingredient + price + recipe line in spare rows (within approved capacity) requires no CALC table edit: calc table refs unchanged, Coverage Check OK, costs flow, COGS OK",
+      "status": "PASS",
+      "detail": "ready=OK; calc_unchanged=True; dm=1.17508888888889"
+    },
+    {
+      "check": "DEMO5 Coverage Check detects unsupported records: master expanded beyond calc capacity -> CAPACITY EXCEEDED on Material Unit Cost, COGS NOT READY",
+      "status": "PASS",
+      "detail": "CAPACITY EXCEEDED; ready=NOT READY"
+    },
+    {
+      "check": "DEMO6 every worksheet has exactly one logical table (scanner on the delivered v6 workbook, hidden included)",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "DEMO6b no master carries Rank or ID List columns (compacted lists removed)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "DD1 defined names Rng_MaterialID / Rng_RecipeID / Rng_RecipeVersionKey / Rng_LabourID resolve to the master ID columns (full lists, including inactive)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "DD2 after LAB-BAKER is deactivated it remains in Rng_LabourID (direct master list) and Validation on referencing rows is the safeguard",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "DD3 inactive material still listed in Rng_MaterialID but composition lines that use it are flagged INACTIVE INPUT (secondary safeguard)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "RV_sheets Recipe Master (5 recipes) + Recipe Version Register (6 versions) + Recipe Composition exist; Master has no version/dates; Version has no editable Name/Type/Unit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "RV_overlap overlapping active versions of the same recipe in the same scenario -> OVERLAPPING VERSIONS, COGS NOT READY",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "NC1 Component containing Component Recipe -> NESTED COMPONENT NOT SUPPORTED; finished products INVALID; COGS NOT READY",
+      "status": "PASS",
+      "detail": "['OK', 'OK', 'NESTED COMPONENT NOT SUPPORTED']"
+    },
+    {
+      "check": "NC2 self-reference -> SELF-REFERENCE, COGS NOT READY",
+      "status": "PASS",
+      "detail": "['OK', 'OK', 'SELF-REFERENCE']"
+    },
+    {
+      "check": "CA Category Master rows OK; six user-selectable categories; no Packaging Stage / Consumption Driver / SKU Type category values",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MA_spare new finished recipe + product + SKU + plans in spare rows (no table expansion): no errors, Coverage OK, COGS increases and ready",
+      "status": "PASS",
+      "detail": "total 538.151511111111 -> 538.431511111111; ready=OK"
+    },
+    {
+      "check": "MS_v6 reverse-sorting masters and transactions leaves Total COGS unchanged",
+      "status": "PASS",
+      "detail": "538.151511111111"
+    },
+    {
+      "check": "PK1 SKU Type and packaging stage/driver stay derived: SKU-STRAWBERRY1 Single; PRD target = Production / SKU target = Sale",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "CAP approved production capacities are not raised (Ingredients Master 14, Recipe Version Register 8, Physical Product Master 6, etc.)",
+      "status": "PASS",
+      "detail": "{'Ingredients Master': 14, 'Recipe Master': 8, 'Recipe Version Register': 8, 'Physical Product Master': 6}"
+    },
+    {
+      "check": "NE1 Microsoft Excel desktop recalculation",
+      "status": "NOT EVALUATED",
+      "detail": "No Excel in this environment; LibreOffice 24.2 headless is the only engine. Structured references, the INDEX():INDEX() range construction used in defined names, COUNTIFS on [#This Row] and every other formula may behave differently in Excel."
+    },
+    {
+      "check": "NE2 Excel acceptance of the delivered .xlsx without a repair prompt",
+      "status": "NOT EVALUATED",
+      "detail": "Table calculatedColumnFormula and structured-reference defined names are written by openpyxl and read by LibreOffice; Excel was never used to open the file."
+    },
+    {
+      "check": "NE3 Excel table auto-expansion and calculated-column auto-fill",
+      "status": "NOT EVALUATED",
+      "detail": "Table growth was SIMULATED by rewriting the table range and copying the last row's formulas (the expand() helper). Excel's own auto-expansion when typing below the last row, and its fill of calculated columns, were not exercised."
+    },
+    {
+      "check": "NE4 Excel dropdown rendering for defined names built from INDEX():INDEX() over table columns",
+      "status": "NOT EVALUATED",
+      "detail": "Data-level membership is verified; whether Excel's dropdown arrow lists exactly those values and how it treats a one-cell list when a table is empty is not observable here."
+    },
+    {
+      "check": "NE5 Excel sort / filter buttons on the native Tables",
+      "status": "NOT EVALUATED",
+      "detail": "Sorting is simulated by rewriting row order and recalculating (MS and MB8 tests); the Excel sort button, and how it interacts with positional-mirror calculation sheets, was not exercised."
+    },
+    {
+      "check": "NE6 Excel behaviour of preallocated spare formula rows and Coverage Check overflow in desktop Excel",
+      "status": "NOT EVALUATED",
+      "detail": "Spare CALC rows and CAPACITY EXCEEDED detection are verified under LibreOffice; Excel table auto-expansion beyond capacity and desktop Coverage Check UX were not exercised. Capacities were not raised. Tables of 5,000+ rows were not measured."
+    },
+    {
+      "check": "NE7 Visual rendering, column widths, freeze panes, hyperlink click-through in Excel",
+      "status": "NOT EVALUATED",
+      "detail": "Only LibreOffice headless; no desktop rendering reviewed."
+    },
+    {
+      "check": "NE8 Business correctness of the illustrative DEMO data",
+      "status": "NOT EVALUATED",
+      "detail": "All wages, prices, hours and overhead pools remain assumptions awaiting owner confirmation."
+    }
+  ]
+}

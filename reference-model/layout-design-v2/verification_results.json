@@ -1,0 +1,97 @@
+[
+  {
+    "check": "S1 required sheets present in order",
+    "status": "PASS",
+    "detail": "['Start Here', 'ID Dictionary', 'Lists', 'Ingredients Master', 'Material Unit Cost', 'Recipe Register', 'Recipe Composition', 'Recipe Cost', 'Product and SKU Master', 'Trading and Events Master', 'Cost Drivers', 'Production Plan', 'Sales Plan', 'Unit Production Cost', 'COGS']"
+  },
+  {
+    "check": "S2 Excel Tables have unique non-empty headers",
+    "status": "PASS",
+    "detail": "30 tables; problems=[]"
+  },
+  {
+    "check": "S3 no merged cells inside any table",
+    "status": "PASS",
+    "detail": "[]"
+  },
+  {
+    "check": "S4 Data Validation rules present",
+    "status": "PASS",
+    "detail": "88 rules (60 dropdown lists)"
+  },
+  {
+    "check": "S5 no INDIRECT/OFFSET/XLOOKUP/dynamic-array functions",
+    "status": "PASS",
+    "detail": "2420 formulas; []"
+  },
+  {
+    "check": "C1 colour audit: constants blue, formulas green/black, green = retrieval only",
+    "status": "PASS",
+    "detail": "blue constants=164, green formulas=1289, black formulas=1131; violations=[]"
+  },
+  {
+    "check": "R1 LibreOffice recalculation: no #-errors or Err: values anywhere",
+    "status": "PASS",
+    "detail": "[]"
+  },
+  {
+    "check": "R2 no unresolved lookups (NOT FOUND)",
+    "status": "PASS",
+    "detail": "[]"
+  },
+  {
+    "check": "D1 every example dropdown value is a member of its dropdown source",
+    "status": "PASS",
+    "detail": "335 values checked; failures=[]"
+  },
+  {
+    "check": "E1 recalculated values match independent Python computation",
+    "status": "PASS",
+    "detail": "19 figures; mismatches=[]"
+  },
+  {
+    "check": "E2 missing price != confirmed zero",
+    "status": "PASS",
+    "detail": "MAT-008=MISSING PRICE; MAT-007=CONFIRMED ZERO"
+  },
+  {
+    "check": "E3 effective-dated selection: old price record not used",
+    "status": "PASS",
+    "detail": "MAT-001 uses PRC-001 not PRC-001-OLD"
+  },
+  {
+    "check": "E4 company COGS reconciliation reads OK",
+    "status": "PASS",
+    "detail": "OK"
+  },
+  {
+    "check": "M1 reporting month switched to Feb 2026 recalculates without errors",
+    "status": "PASS",
+    "detail": "errors=[] total COGS=386.812666666667 strawberry gross=30"
+  },
+  {
+    "check": "M2 missing price on used material propagates: MISSING PRICE > recipe INVALID > UPC INVALID > COGS NOT READY",
+    "status": "PASS",
+    "detail": "status=MISSING PRICE recipe=INVALID upc=INVALID cogs=NOT READY"
+  },
+  {
+    "check": "M3 approved > requested flagged",
+    "status": "PASS",
+    "detail": "APPROVED > REQUESTED"
+  },
+  {
+    "check": "M4 SKU composition (not a hardcoded x4) drives sold quantity",
+    "status": "PASS",
+    "detail": "strawberry sold = 54 (expect 54)"
+  },
+  {
+    "check": "M5 sold above sellable is flagged as shortage and blocks COGS readiness",
+    "status": "PASS",
+    "detail": "t1 validation=SHORTAGE: SOLD > SELLABLE; cogs=NOT READY"
+  },
+  {
+    "check": "M6 supply pool auto-retrieved when unique, requires selection when ambiguous",
+    "status": "PASS",
+    "detail": "auto=POOL-001; with pick=OK; pick removed=SELECT POOL"
+  }
+]
