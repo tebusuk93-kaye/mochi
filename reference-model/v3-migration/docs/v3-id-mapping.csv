@@ -1,0 +1,290 @@
+Entity,V2 ID,V3 ID or replacement,V3 sheet,Status
+Assumption,ASM-001,ASM-001,Assumptions,RETAINED
+Assumption,ASM-002,ASM-002,Assumptions,RETAINED
+Assumption,ASM-003,ASM-003,Assumptions,RETAINED
+Assumption,ASM-004,ASM-004,Assumptions,RETAINED
+Assumption,ASM-005,ASM-005,Assumptions,RETAINED
+Assumption,ASM-006,ASM-006,Assumptions,RETAINED
+Assumption,ASM-011,ASM-011,Assumptions,RETAINED
+Assumption,,ASM-ENTITY,Assumptions,NEW
+Assumption,ASM-TAX-INCOME,ASM-TAX-INCOME,Assumptions,RETAINED
+Assumption,ASM-TAX-REMIT,ASM-TAX-REMIT,Assumptions,RETAINED
+Assumption,ASM-TAX-INCOME-PAY-LAG,ASM-TAX-INCOME-PAY-LAG,Assumptions,RETAINED
+Assumption,ASM-TAX-BASIS,ASM-TAX-BASIS,Assumptions,RETAINED
+Assumption,ASM-MIN-CASH,ASM-MIN-CASH,Assumptions,RETAINED
+Assumption,ASM-FORECAST-START,ASM-FORECAST-START,Assumptions,RETAINED
+Assumption,ASM-HORIZON,ASM-HORIZON,Assumptions,RETAINED
+Assumption,ASM-FYE,ASM-FYE,Assumptions,RETAINED
+Assumption,,ASM-ANALYSIS-FROM,Assumptions,NEW
+Assumption,,ASM-ANALYSIS-TO,Assumptions,NEW
+Payment terms,,PT-CASH,Payment Terms Master,NEW
+Payment terms,,PT-NET1,Payment Terms Master,NEW
+Payment terms,,PT-SUP0,Payment Terms Master,NEW
+Payment terms,,PT-CARD,Payment Terms Master,NEW
+Tax treatment,TAX-DEMO-0,TAX-DEMO-0,Tax Treatment Master,RETAINED
+Tax treatment,TAX-DEMO-13,TAX-DEMO-13,Tax Treatment Master,RETAINED
+Tax treatment,TAX-INACTIVE,TAX-INACTIVE,Tax Treatment Master,RETAINED
+Supplier,SUP-DEMO,SUP-DEMO,Supplier Master,RETAINED
+Sales channel,CH-RETAIL,CH-RETAIL,Sales Channel Master,RETAINED
+Sales channel,CH-WHOLESALE,CH-WHOLESALE,Sales Channel Master,RETAINED
+Customer,CUST-WALKIN,CUST-WALKIN,Customer Master,RETAINED
+Customer,CUST-BOX,CUST-BOX,Customer Master,RETAINED
+Material,MAT-GF,MAT-GF,Ingredients Master,RETAINED
+Material,MAT-ST,MAT-ST,Ingredients Master,RETAINED
+Material,MAT-FILL,MAT-FILL,Ingredients Master,RETAINED
+Material,MAT-FRUIT,MAT-FRUIT,Ingredients Master,RETAINED
+Material,MAT-MATCHA,MAT-MATCHA,Ingredients Master,RETAINED
+Material,MAT-MFILL,MAT-MFILL,Ingredients Master,RETAINED
+Material,MAT-MSK,MAT-MSK,Ingredients Master,RETAINED
+Material,MAT-WRAP,MAT-WRAP,Ingredients Master,RETAINED
+Material,MAT-BOX,MAT-BOX,Ingredients Master,RETAINED
+Material,MAT-TEA,MAT-TEA,Ingredients Master,RETAINED
+Material,MAT-CUP,MAT-CUP,Ingredients Master,RETAINED
+Material,MAT-CUS,MAT-CUS,Ingredients Master,RETAINED
+Material,MAT-BLK,MAT-BLK,Ingredients Master,RETAINED
+Material,MAT-CSK,MAT-CSK,Ingredients Master,RETAINED
+Material,MAT-BSK,MAT-BSK,Ingredients Master,RETAINED
+Supplier price record,PRC-GF,PRC-GF,Supplier Price Master,RETAINED
+Supplier price record,PRC-GF-OLD,PRC-GF-OLD,Supplier Price Master,RETAINED
+Supplier price record,PRC-ST,PRC-ST,Supplier Price Master,RETAINED
+Supplier price record,PRC-FILL,PRC-FILL,Supplier Price Master,RETAINED
+Supplier price record,PRC-FRUIT,PRC-FRUIT,Supplier Price Master,RETAINED
+Supplier price record,PRC-MATCHA,PRC-MATCHA,Supplier Price Master,RETAINED
+Supplier price record,PRC-MFILL,PRC-MFILL,Supplier Price Master,RETAINED
+Supplier price record,PRC-MSK,PRC-MSK,Supplier Price Master,RETAINED
+Supplier price record,PRC-WRAP,PRC-WRAP,Supplier Price Master,RETAINED
+Supplier price record,PRC-BOX,PRC-BOX,Supplier Price Master,RETAINED
+Supplier price record,PRC-TEA,PRC-TEA,Supplier Price Master,RETAINED
+Supplier price record,PRC-CUP,PRC-CUP,Supplier Price Master,RETAINED
+Supplier price record,PRC-CUS,PRC-CUS,Supplier Price Master,RETAINED
+Supplier price record,PRC-BLK,PRC-BLK,Supplier Price Master,RETAINED
+Supplier price record,PRC-CSK,PRC-CSK,Supplier Price Master,RETAINED
+Supplier price record,PRC-BSK,PRC-BSK,Supplier Price Master,RETAINED
+Recipe,RCP-SKIN-DEMO,RCP-SKIN-DEMO,Recipe Master,RETAINED
+Recipe,RCP-STR-FIN,RCP-STR-FIN,Recipe Master,RETAINED
+Recipe,RCP-STR-BATCH,RCP-STR-BATCH,Recipe Master,RETAINED
+Recipe,RCP-MAT-FIN,RCP-MAT-FIN,Recipe Master,RETAINED
+Recipe,RCP-TEA,RCP-TEA,Recipe Master,RETAINED
+Recipe,RCP-CUS-FIN,RCP-CUS-FIN,Recipe Master,RETAINED
+Recipe,RCP-BLK-FIN,RCP-BLK-FIN,Recipe Master,RETAINED
+Recipe version,,RCP-SKIN-DEMO-v1,Recipe Version Register,NEW (derived from V2 Recipe ID)
+Recipe version,,RCP-STR-FIN-v1,Recipe Version Register,NEW (derived from V2 Recipe ID)
+Recipe version,,RCP-STR-BATCH-v1,Recipe Version Register,NEW (derived from V2 Recipe ID)
+Recipe version,,RCP-MAT-FIN-v1,Recipe Version Register,NEW (derived from V2 Recipe ID)
+Recipe version,,RCP-TEA-v1,Recipe Version Register,NEW (derived from V2 Recipe ID)
+Recipe version,,RCP-CUS-FIN-v1,Recipe Version Register,NEW (derived from V2 Recipe ID)
+Recipe version,,RCP-BLK-FIN-v1,Recipe Version Register,NEW (derived from V2 Recipe ID)
+Recipe line,RL-001,RL-001,Recipe Composition,RETAINED
+Recipe line,RL-002,RL-002,Recipe Composition,RETAINED
+Recipe line,RL-003,RL-003,Recipe Composition,RETAINED
+Recipe line,RL-004,RL-004,Recipe Composition,RETAINED
+Recipe line,RL-005,RL-005,Recipe Composition,RETAINED
+Recipe line,RL-006,RL-006,Recipe Composition,RETAINED
+Recipe line,RL-007,RL-007,Recipe Composition,RETAINED
+Recipe line,RL-008,RL-008,Recipe Composition,RETAINED
+Recipe line,RL-009,RL-009,Recipe Composition,RETAINED
+Recipe line,RL-010,RL-010,Recipe Composition,RETAINED
+Recipe line,RL-011,RL-011,Recipe Composition,RETAINED
+Recipe line,RL-012,RL-012,Recipe Composition,RETAINED
+Recipe line,RL-013,RL-013,Recipe Composition,RETAINED
+Recipe line,RL-014,RL-014,Recipe Composition,RETAINED
+Recipe line,RL-015,RL-015,Recipe Composition,RETAINED
+Recipe line,RL-016,RL-016,Recipe Composition,RETAINED
+Labour role,LAB-PROD,LAB-PROD,Labour Master,RETAINED
+Wage record,WAGE-PROD-1,WAGE-PROD-1,Wage History,RETAINED
+Standard labour activity,ACT-SKIN,ACT-SKIN,Standard Labour Activities,RETAINED
+Standard labour activity,ACT-ASM,ACT-ASM,Standard Labour Activities,RETAINED
+Recipe labour map,RAM-001,RAM-001,Recipe Labour Mapping,RETAINED
+Recipe labour map,RAM-002,RAM-002,Recipe Labour Mapping,RETAINED
+Recipe labour map,RAM-003,RAM-003,Recipe Labour Mapping,RETAINED
+Recipe labour map,RAM-004,RAM-004,Recipe Labour Mapping,RETAINED
+Recipe labour map,RAM-005,RAM-005,Recipe Labour Mapping,RETAINED
+Cost pool,POOL-DAIFUKU,POOL-DAIFUKU,Cost Pool Master,RETAINED
+Cost pool,POOL-NONE,POOL-NONE,Cost Pool Master,RETAINED
+Operating cost,COST-FOH-KIT,COST-FOH-KIT,Operating Cost Master,RETAINED
+Operating cost,COST-VOH-VAR,COST-VOH-VAR,Operating Cost Master,RETAINED
+Operating cost,COST-OPEX,COST-OPEX,Operating Cost Master,RETAINED
+Physical product,PRD-STR,PRD-STR,Physical Product Master,RETAINED
+Physical product,PRD-STR-BATCH,PRD-STR-BATCH,Physical Product Master,RETAINED
+Physical product,PRD-MAT,PRD-MAT,Physical Product Master,RETAINED
+Physical product,PRD-TEA,PRD-TEA,Physical Product Master,RETAINED
+Physical product,PRD-CUS,PRD-CUS,Physical Product Master,RETAINED
+Physical product,PRD-BLK,PRD-BLK,Physical Product Master,RETAINED
+Selling SKU,SKU-STR,SKU-STR,Selling SKU Master,RETAINED
+Selling SKU,SKU-MAT,SKU-MAT,Selling SKU Master,RETAINED
+Selling SKU,SKU-BOX,SKU-BOX,Selling SKU Master,RETAINED
+Selling SKU,SKU-TEA,SKU-TEA,Selling SKU Master,RETAINED
+Selling SKU,SKU-SET,SKU-SET,Selling SKU Master,RETAINED
+SKU composition line,SC-001,SC-001,SKU Composition,RETAINED
+SKU composition line,SC-002,SC-002,SKU Composition,RETAINED
+SKU composition line,SC-003,SC-003,SKU Composition,RETAINED
+SKU composition line,SC-004,SC-004,SKU Composition,RETAINED
+SKU composition line,SC-005,SC-005,SKU Composition,RETAINED
+SKU composition line,SC-006,SC-006,SKU Composition,RETAINED
+SKU composition line,SC-007,SC-007,SKU Composition,RETAINED
+SKU composition line,SC-008,SC-008,SKU Composition,RETAINED
+SKU composition line,SC-009,SC-009,SKU Composition,RETAINED
+Channel price record,CP-STR-RET,CP-STR-RET,Channel Price Master,RETAINED
+Channel price record,CP-MAT-RET,CP-MAT-RET,Channel Price Master,RETAINED
+Channel price record,CP-BOX-WH,CP-BOX-WH,Channel Price Master,RETAINED
+Channel price record,CP-TEA-RET,CP-TEA-RET,Channel Price Master,RETAINED
+Channel price record,CP-SET-RET,CP-SET-RET,Channel Price Master,RETAINED
+Channel price record,CP-STR-RET-U,CP-STR-RET-U,Channel Price Master,RETAINED
+Channel price record,CP-MAT-RET-U,CP-MAT-RET-U,Channel Price Master,RETAINED
+Channel price record,CP-BOX-WH-U,CP-BOX-WH-U,Channel Price Master,RETAINED
+Channel price record,CP-TEA-RET-U,CP-TEA-RET-U,Channel Price Master,RETAINED
+Channel price record,CP-SET-RET-U,CP-SET-RET-U,Channel Price Master,RETAINED
+Channel price record,CP-STR-RET-D,CP-STR-RET-D,Channel Price Master,RETAINED
+Channel price record,CP-MAT-RET-D,CP-MAT-RET-D,Channel Price Master,RETAINED
+Channel price record,CP-BOX-WH-D,CP-BOX-WH-D,Channel Price Master,RETAINED
+Channel price record,CP-TEA-RET-D,CP-TEA-RET-D,Channel Price Master,RETAINED
+Channel price record,CP-SET-RET-D,CP-SET-RET-D,Channel Price Master,RETAINED
+Packaging line,PK-001,PK-001,Packaging Composition,RETAINED
+Packaging line,PK-002,PK-002,Packaging Composition,RETAINED
+Packaging line,PK-003,PK-003,Packaging Composition,RETAINED
+Packaging line,PK-004,PK-004,Packaging Composition,RETAINED
+Packaging line,PK-005,PK-005,Packaging Composition,RETAINED
+Packaging line,PK-006,PK-006,Packaging Composition,RETAINED
+Activity,ACT-M1,ACT-M1,Activity Master,RETAINED
+Activity,ACT-M2,ACT-M2,Activity Master,RETAINED
+Activity,ACT-M3,ACT-M3,Activity Master,RETAINED
+Activity,ACT-M4,ACT-M4,Activity Master,RETAINED
+Supply pool,POOL-M1,POOL-M1,Supply Pool Master,RETAINED
+Supply pool,POOL-M2,POOL-M2,Supply Pool Master,RETAINED
+Supply pool,POOL-M3,POOL-M3,Supply Pool Master,RETAINED
+Supply pool,POOL-M4,POOL-M4,Supply Pool Master,RETAINED
+Production session,SES-001,SES-001,Production Session Master,RETAINED
+Production session,SES-002,SES-002,Production Session Master,RETAINED
+Production session,SES-003,SES-003,Production Session Master,RETAINED
+Production session,SES-004,SES-004,Production Session Master,RETAINED
+Production session,SES-005,SES-005,Production Session Master,RETAINED
+Production session,SES-M4-01,SES-M4-01,Production Session Master,RETAINED
+Production session,SES-M4-02,SES-M4-02,Production Session Master,RETAINED
+Operational key,OK-001,OK-001,Operational Keys,RETAINED
+Operational key,OK-002,OK-002,Operational Keys,RETAINED
+Operational key,OK-003,OK-003,Operational Keys,RETAINED
+Operational key,OK-008,OK-008,Operational Keys,RETAINED
+Operational key,OK-009,OK-009,Operational Keys,RETAINED
+Operational key,OK-004,OK-004,Operational Keys,RETAINED
+Operational key,OK-005,OK-005,Operational Keys,RETAINED
+Operational key,OK-006,OK-006,Operational Keys,RETAINED
+Operational key,OK-007,OK-007,Operational Keys,RETAINED
+Operational key,OK-M4-01,OK-M4-01,Operational Keys,RETAINED
+Operational key,OK-M4-02,OK-M4-02,Operational Keys,RETAINED
+Operational key,OK-U01,OK-U01,Operational Keys,RETAINED
+Operational key,OK-U02,OK-U02,Operational Keys,RETAINED
+Operational key,OK-U03,OK-U03,Operational Keys,RETAINED
+Operational key,OK-D01,OK-D01,Operational Keys,RETAINED
+Operational key,OK-D02,OK-D02,Operational Keys,RETAINED
+Operational key,OK-D03,OK-D03,Operational Keys,RETAINED
+Sales line,SP-001,SP-001,Sales Plan,RETAINED
+Sales line,SP-002,SP-002,Sales Plan,RETAINED
+Sales line,SP-003,SP-003,Sales Plan,RETAINED
+Sales line,SP-004,SP-004,Sales Plan,RETAINED
+Sales line,SP-005,SP-005,Sales Plan,RETAINED
+Sales line,SP-U01,SP-U01,Sales Plan,RETAINED
+Sales line,SP-U02,SP-U02,Sales Plan,RETAINED
+Sales line,SP-U03,SP-U03,Sales Plan,RETAINED
+Sales line,SP-U04,SP-U04,Sales Plan,RETAINED
+Sales line,SP-U05,SP-U05,Sales Plan,RETAINED
+Sales line,SP-D01,SP-D01,Sales Plan,RETAINED
+Sales line,SP-D02,SP-D02,Sales Plan,RETAINED
+Sales line,SP-D03,SP-D03,Sales Plan,RETAINED
+Sales line,SP-D04,SP-D04,Sales Plan,RETAINED
+Sales line,SP-D05,SP-D05,Sales Plan,RETAINED
+Sales line,SP-M4-01,SP-M4-01,Sales Plan,RETAINED
+Sales line,SP-M4-02,SP-M4-02,Sales Plan,RETAINED
+Production line,PP-001,PP-001,Production Plan,RETAINED
+Production line,PP-002,PP-002,Production Plan,RETAINED
+Production line,PP-003,PP-003,Production Plan,RETAINED
+Production line,PP-004,PP-004,Production Plan,RETAINED
+Production line,PP-005,PP-005,Production Plan,RETAINED
+Production line,PP-M4-01,PP-M4-01,Production Plan,RETAINED
+Production line,PP-M4-02,PP-M4-02,Production Plan,RETAINED
+Shift,SH-001,SH-001,Shift Plan,RETAINED
+Shift,SH-002,SH-002,Shift Plan,RETAINED
+Shift,SH-003,SH-003,Shift Plan,RETAINED
+Shift,SH-004,SH-004,Shift Plan,RETAINED
+Shift,SH-005,SH-005,Shift Plan,RETAINED
+Shift,SH-M4-01,SH-M4-01,Shift Plan,RETAINED
+Shift,SH-M4-02,SH-M4-02,Shift Plan,RETAINED
+Shift,SH-U01,SH-U01,Shift Plan,RETAINED
+Shift,SH-U02,SH-U02,Shift Plan,RETAINED
+Shift,SH-U03,SH-U03,Shift Plan,RETAINED
+Shift,SH-D01,SH-D01,Shift Plan,RETAINED
+Shift,SH-D02,SH-D02,Shift Plan,RETAINED
+Shift,SH-D03,SH-D03,Shift Plan,RETAINED
+Purchase,PU-001,PU-001,Purchase Plan,RETAINED
+Purchase,PU-002,PU-002,Purchase Plan,RETAINED
+Purchase,PU-003,PU-003,Purchase Plan,RETAINED
+Purchase,PU-004,PU-004,Purchase Plan,RETAINED
+Purchase,PU-005,PU-005,Purchase Plan,RETAINED
+Purchase,PU-006,PU-006,Purchase Plan,RETAINED
+Purchase,PU-007,PU-007,Purchase Plan,RETAINED
+Purchase,PU-008,PU-008,Purchase Plan,RETAINED
+Purchase,PU-009,PU-009,Purchase Plan,RETAINED
+Purchase,PU-010,PU-010,Purchase Plan,RETAINED
+Purchase,PU-011,PU-011,Purchase Plan,RETAINED
+Purchase,PU-012,PU-012,Purchase Plan,RETAINED
+Purchase,PU-013,PU-013,Purchase Plan,RETAINED
+Purchase,PU-014,PU-014,Purchase Plan,RETAINED
+Purchase,PU-015,PU-015,Purchase Plan,RETAINED
+Purchase,PU-U01,PU-U01,Purchase Plan,RETAINED
+Purchase,PU-U02,PU-U02,Purchase Plan,RETAINED
+Purchase,PU-U03,PU-U03,Purchase Plan,RETAINED
+Purchase,PU-U04,PU-U04,Purchase Plan,RETAINED
+Purchase,PU-U05,PU-U05,Purchase Plan,RETAINED
+Purchase,PU-U06,PU-U06,Purchase Plan,RETAINED
+Purchase,PU-U07,PU-U07,Purchase Plan,RETAINED
+Purchase,PU-U08,PU-U08,Purchase Plan,RETAINED
+Purchase,PU-U09,PU-U09,Purchase Plan,RETAINED
+Purchase,PU-U10,PU-U10,Purchase Plan,RETAINED
+Purchase,PU-U11,PU-U11,Purchase Plan,RETAINED
+Purchase,PU-M4-01,PU-M4-01,Purchase Plan,RETAINED
+Purchase,PU-M4-02,PU-M4-02,Purchase Plan,RETAINED
+Purchase,PU-M4-03,PU-M4-03,Purchase Plan,RETAINED
+Purchase,PU-M4-04,PU-M4-04,Purchase Plan,RETAINED
+Purchase,PU-M4-05,PU-M4-05,Purchase Plan,RETAINED
+Purchase,PU-M4-06,PU-M4-06,Purchase Plan,RETAINED
+Purchase,PU-M4-07,PU-M4-07,Purchase Plan,RETAINED
+Purchase,PU-M4-08,PU-M4-08,Purchase Plan,RETAINED
+OPEX plan line,OX-001,OX-001,OPEX Plan,RETAINED
+OPEX plan line,OX-002,OX-002,OPEX Plan,RETAINED
+OPEX plan line,OX-003,OX-003,OPEX Plan,RETAINED
+OPEX plan line,OX-U01,OX-U01,OPEX Plan,RETAINED
+OPEX plan line,OX-U02,OX-U02,OPEX Plan,RETAINED
+OPEX plan line,OX-U03,OX-U03,OPEX Plan,RETAINED
+OPEX plan line,OX-D01,OX-D01,OPEX Plan,RETAINED
+OPEX plan line,OX-D02,OX-D02,OPEX Plan,RETAINED
+OPEX plan line,OX-D03,OX-D03,OPEX Plan,RETAINED
+Asset,AST-001,AST-001,CAPEX Plan,RETAINED
+Asset,AST-DN1,AST-DN1,CAPEX Plan,RETAINED
+Loan,LN-001,LN-001,Loan Terms,RETAINED
+Loan,LN-D01,LN-D01,Loan Terms,RETAINED
+Opening account,OA-CASH,OA-CASH,Opening Balances,RETAINED
+Opening account,OA-AR,OA-AR,Opening Balances,RETAINED
+Opening account,,OA-PAR,Opening Balances,NEW
+Opening account,OA-INV,OA-INV,Opening Balances,RETAINED
+Opening account,OA-FA,OA-FA,Opening Balances,RETAINED
+Opening account,OA-AD,OA-AD,Opening Balances,RETAINED
+Opening account,OA-AP,OA-AP,Opening Balances,RETAINED
+Opening account,OA-TAX,OA-TAX,Opening Balances,RETAINED
+Opening account,,OA-ITAX,Opening Balances,NEW
+Opening account,OA-DEBT,OA-DEBT,Opening Balances,RETAINED
+Opening account,OA-EQUITY,OA-EQUITY,Opening Balances,RETAINED
+Opening account,OA-RE,OA-RE,Opening Balances,RETAINED
+Product cost pool map,PCM-001,PRD-STR Cost Pool ID = POOL-DAIFUKU,Physical Product Master,RETIRED
+Product cost pool map,PCM-002,PRD-STR-BATCH Cost Pool ID = POOL-DAIFUKU,Physical Product Master,RETIRED
+Product cost pool map,PCM-003,PRD-MAT Cost Pool ID = POOL-DAIFUKU,Physical Product Master,RETIRED
+Product cost pool map,PCM-004,PRD-TEA Cost Pool ID = POOL-NONE,Physical Product Master,RETIRED
+Assumption,ASM-007,Coverage Check capacity,Coverage Check,RETIRED
+Assumption,ASM-008,Coverage Check capacity,Coverage Check,RETIRED
+Assumption,ASM-009,Coverage Check capacity,Coverage Check,RETIRED
+Assumption,ASM-010,Coverage Check capacity,Coverage Check,RETIRED
+Assumption,ASM-012,Coverage Check capacity,Coverage Check,RETIRED
+Assumption,ASM-TAX-SALES,TAX-DEMO-0,Tax Treatment Master,RETIRED
+Assumption,ASM-TAX-PURCH,TAX-DEMO-0,Tax Treatment Master,RETIRED
+Assumption,ASM-TAX-PURCH-REC,TAX-DEMO-0,Tax Treatment Master,RETIRED
+Assumption,ASM-BUILD-MODE,CTL-MODE,Resolved Assumptions,RETIRED
+Assumption,ASM-BURDEN-CONFIRM,ASM-005 Status,Assumptions,RETIRED
+Assumption,ASM-YIELD-CONFIRM,ASM-006 Status,Assumptions,RETIRED
