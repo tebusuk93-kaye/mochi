@@ -1,0 +1,84 @@
+{
+ "v1.0": {
+  "DEMO": {
+   "size_mb": 8.3,
+   "formulas": 674780,
+   "sheets": 130,
+   "multi_criteria": 54644,
+   "sumif": 44074,
+   "whole_column_formulas": 43,
+   "open_s": 5.37,
+   "full_recalc_s": 1.48,
+   "errors": 0,
+   "input_change_s": 0.16,
+   "input_change_effect": [
+    288.0,
+    308.0
+   ],
+   "scenario_change_s": 1.61,
+   "scenario_change_effect": 50.0,
+   "save_s": 8.67,
+   "reopen_s": 4.95,
+   "reopen_errors": 0,
+   "reopen_state": [
+    "READY",
+    "Downside",
+    50.0
+   ],
+   "reopen_names": 75,
+   "roundtrip_differences": 0,
+   "roundtrip_sample": []
+  },
+  "PRODUCTION": {
+   "size_mb": 8.26,
+   "formulas": 674746,
+   "sheets": 129,
+   "multi_criteria": 54644,
+   "sumif": 44070,
+   "whole_column_formulas": 43,
+   "open_s": 5.31,
+   "full_recalc_s": 0.72
+  }
+ },
+ "v1.1": {
+  "DEMO": {
+   "size_mb": 7.81,
+   "formulas": 575993,
+   "sheets": 132,
+   "multi_criteria": 44062,
+   "sumif": 59624,
+   "whole_column_formulas": 47,
+   "open_s": 5.67,
+   "full_recalc_s": 1.24,
+   "errors": 0,
+   "input_change_s": 0.17,
+   "input_change_effect": [
+    288.0,
+    308.0
+   ],
+   "scenario_change_s": 2.68,
+   "scenario_change_effect": 50.0,
+   "save_s": 8.91,
+   "reopen_s": 5.32,
+   "reopen_errors": 0,
+   "reopen_state": [
+    "READY",
+    "Downside",
+    50.0
+   ],
+   "reopen_names": 78,
+   "roundtrip_differences": 0,
+   "roundtrip_sample": []
+  },
+  "PRODUCTION": {
+   "size_mb": 7.76,
+   "formulas": 575959,
+   "sheets": 131,
+   "multi_criteria": 44062,
+   "sumif": 59620,
+   "whole_column_formulas": 47,
+   "open_s": 5.7,
+   "full_recalc_s": 0.75
+  }
+ }
+}

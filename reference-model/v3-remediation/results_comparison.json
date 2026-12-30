@@ -1,0 +1,160 @@
+{
+ "compared": 57987,
+ "differences": 841,
+ "reasons": {
+  "New illustrative Downside override": 1,
+  "New illustrative investment case": 114,
+  "Internal reference-price ordering code rescaled; same record chosen": 10,
+  "Zero date shown blank when there is no production": 498,
+  "Line count shows the actual number of recipe lines in idle months": 213,
+  "Derived opening accounts left blank": 5
+ },
+ "by_column": {
+  "ovr.v": 1,
+  "scn.own": 1,
+  "scn.base": 1,
+  "ssku.ro_": 5,
+  "cpc.now": 5,
+  "rdm.d1": 249,
+  "rdm.d2": 249,
+  "rdm.nl": 213,
+  "obc.base": 5,
+  "inv_a.cnt": 36,
+  "inv_a.cf": 2,
+  "inv_a.cum": 36,
+  "inv_a.init": 1,
+  "inv_a.pay": 1,
+  "inv_a.irr": 1,
+  "inv_a.pb": 35
+ },
+ "moved": {
+  "First Funding Gap Month": [
+   "None",
+   "None"
+  ],
+  "Lowest Cash": [
+   806.9999999999999,
+   806.9999999999999
+  ],
+  "Peak Funding Gap": [
+   0.0,
+   0.0
+  ]
+ },
+ "independent": {
+  "Revenue": [
+   374,
+   374.0
+  ],
+  "COGS": [
+   408.0,
+   408.0
+  ],
+  "Net income": [
+   -193.0,
+   -193.0
+  ],
+  "Closing cash": [
+   807.0,
+   806.9999999999999
+  ]
+ },
+ "sample": [
+  {
+   "sheet": "ovr",
+   "cell": "1.v",
+   "v10": null,
+   "v11": 600.0
+  },
+  {
+   "sheet": "scn",
+   "cell": "Investment Cash Flows.own",
+   "v10": 0.0,
+   "v11": 2.0
+  },
+  {
+   "sheet": "scn",
+   "cell": "Investment Cash Flows.base",
+   "v10": 0.0,
+   "v11": 2.0
+  },
+  {
+   "sheet": "ssku",
+   "cell": "SKU-STRAWBERRY-SINGLE.ro_",
+   "v10": 1001.0,
+   "v11": 10001.0
+  },
+  {
+   "sheet": "cpc",
+   "cell": "CP-STRAWBERRY-RETAIL.now",
+   "v10": 1001.0,
+   "v11": 10001.0
+  },
+  {
+   "sheet": "rdm",
+   "cell": "RCP-GYUHI-v1.d1",
+   "v10": 0.0,
+   "v11": null
+  },
+  {
+   "sheet": "rdm",
+   "cell": "RCP-GYUHI-v1.d2",
+   "v10": 0.0,
+   "v11": null
+  },
+  {
+   "sheet": "rdm",
+   "cell": "RCP-GYUHI-v1.nl",
+   "v10": 1.0,
+   "v11": 2.0
+  },
+  {
+   "sheet": "obc",
+   "cell": "OA-INV.base",
+   "v10": 0.0,
+   "v11": null
+  },
+  {
+   "sheet": "inv_a",
+   "cell": "1.cnt",
+   "v10": 0.0,
+   "v11": 2.0
+  },
+  {
+   "sheet": "inv_a",
+   "cell": "1.cf",
+   "v10": 0.0,
+   "v11": -300.0
+  },
+  {
+   "sheet": "inv_a",
+   "cell": "1.cum",
+   "v10": 0.0,
+   "v11": -300.0
+  },
+  {
+   "sheet": "inv_a",
+   "cell": "1.init",
+   "v10": -0.0,
+   "v11": 300.0
+  },
+  {
+   "sheet": "inv_a",
+   "cell": "1.pay",
+   "v10": "NOT EVALUATED",
+   "v11": 2.0
+  },
+  {
+   "sheet": "inv_a",
+   "cell": "1.irr",
+   "v10": "NOT EVALUATED",
+   "v11": 0.48212648965463467
+  },
+  {
+   "sheet": "inv_a",
+   "cell": "2.pb",
+   "v10": 0.0,
+   "v11": 2.0
+  }
+ ]
+}
