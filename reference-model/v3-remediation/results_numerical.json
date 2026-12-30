@@ -1,0 +1,6370 @@
+[
+ {
+  "id": "N01",
+  "group": "Original regression",
+  "desc": "Unmodified DEMO workbook against spec section 11",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 rev",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 cogs",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 gp",
+    "expected": 86,
+    "actual": 86.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 ox",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 ebit",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 ebitda",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 ni",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 oc",
+    "expected": 1000,
+    "actual": 1000.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 cfo",
+    "expected": -124,
+    "actual": -124.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 ncc",
+    "expected": -124,
+    "actual": -124.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 cash",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 ar",
+    "expected": 180,
+    "actual": 180.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 ta",
+    "expected": 1056,
+    "actual": 1056.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 tl",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 eq",
+    "expected": 1000,
+    "actual": 1000.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 re",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 te",
+    "expected": 1056,
+    "actual": 1056.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 uf",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 sc",
+    "expected": 229.822222,
+    "actual": 229.82222222222222,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 dc",
+    "expected": 41.177778,
+    "actual": 41.17777777777778,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 sp",
+    "expected": 7,
+    "actual": 7.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 rev",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 cogs",
+    "expected": 60,
+    "actual": 60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 uf",
+    "expected": 60,
+    "actual": 60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 gp",
+    "expected": -60,
+    "actual": -60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 ox",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 dep",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 ebit",
+    "expected": -100,
+    "actual": -100.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 ebitda",
+    "expected": -90,
+    "actual": -90.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 int",
+    "expected": 1.2,
+    "actual": 1.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 ni",
+    "expected": -101.2,
+    "actual": -101.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 oc",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 cfo",
+    "expected": 88.8,
+    "actual": 88.8,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 cfi",
+    "expected": -60,
+    "actual": -60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 cff",
+    "expected": 120,
+    "actual": 120.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 ncc",
+    "expected": 148.8,
+    "actual": 148.8,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 cash",
+    "expected": 1024.8,
+    "actual": 1024.8,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 ar",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 nfa",
+    "expected": 50,
+    "actual": 50.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 ta",
+    "expected": 1074.8,
+    "actual": 1074.8,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 tl",
+    "expected": 120,
+    "actual": 120.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 eq",
+    "expected": 1000,
+    "actual": 1000.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 re",
+    "expected": -45.2,
+    "actual": -45.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 te",
+    "expected": 954.8,
+    "actual": 954.8,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 tle",
+    "expected": 1074.8,
+    "actual": 1074.8,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 cash",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 collections",
+    "expected": 194,
+    "actual": 194.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 incurred",
+    "expected": 281,
+    "actual": 281.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 payroll",
+    "expected": 110,
+    "actual": 110.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 closing inventory",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 sq",
+    "expected": 54,
+    "actual": 54.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 dq",
+    "expected": 6,
+    "actual": 6.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 sold",
+    "expected": 44,
+    "actual": 44.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 disp",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 dm",
+    "expected": 60,
+    "actual": 60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 dl",
+    "expected": 60,
+    "actual": 60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 voh",
+    "expected": 12,
+    "actual": 12.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 foh",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 pk",
+    "expected": 5.4,
+    "actual": 5.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 al",
+    "expected": 167.4,
+    "actual": 167.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 u",
+    "expected": 3.1,
+    "actual": 3.1,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 sq",
+    "expected": 36,
+    "actual": 36.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 dq",
+    "expected": 4,
+    "actual": 4.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 sold",
+    "expected": 32,
+    "actual": 32.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 disp",
+    "expected": 4,
+    "actual": 4.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 dm",
+    "expected": 20,
+    "actual": 20.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 dl",
+    "expected": 40,
+    "actual": 40.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 voh",
+    "expected": 8,
+    "actual": 8.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 foh",
+    "expected": 20,
+    "actual": 20.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 pk",
+    "expected": 3.6,
+    "actual": 3.6,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 al",
+    "expected": 91.6,
+    "actual": 91.6,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 u",
+    "expected": 2.5444444444444443,
+    "actual": 2.5444444444444443,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 sq",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 dq",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 sold",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 disp",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 dm",
+    "expected": 2,
+    "actual": 2.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 dl",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 voh",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 foh",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 pk",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 al",
+    "expected": 12,
+    "actual": 12.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-003 u",
+    "expected": 1.2,
+    "actual": 1.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "FOH rate",
+    "expected": 0.5,
+    "actual": 0.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "FOH allocated",
+    "expected": 50,
+    "actual": 50.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Component unit cost",
+    "expected": 0.15,
+    "actual": 0.15,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "One batch = ten units",
+    "expected": 1.5,
+    "actual": 1.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "DEMO Regression all pass",
+    "expected": 17,
+    "actual": 17,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Channel profitability = EBIT",
+    "expected": -124.0,
+    "actual": -124.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Gross margin ratio",
+    "expected": 0.22994652406417113,
+    "actual": 0.22994652406417113,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Zero-sales margin N/A",
+    "expected": "N/A",
+    "actual": "N/A",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Ratio numerator",
+    "expected": 86,
+    "actual": 86.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Ratio denominator",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Reference price",
+    "expected": 5,
+    "actual": 5.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "FOH in sold cost",
+    "expected": 42.22222222222222,
+    "actual": 42.22222222222222,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Bridge sale packaging",
+    "expected": 7,
+    "actual": 7.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Net margin",
+    "expected": 0.1497326203208556,
+    "actual": 0.1497326203208556,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.5
+ },
+ {
+  "id": "N02",
+  "group": "ID and rename",
+  "desc": "Rename every master record",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M3",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "New name flows through",
+    "expected": "Renamed MAT-SHIRATAMAKO",
+    "actual": "Renamed MAT-SHIRATAMAKO",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "P&L channel label",
+    "expected": "Renamed CH-RETAIL",
+    "actual": "Renamed CH-RETAIL",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.5
+ },
+ {
+  "id": "N03",
+  "group": "Sorting and sparse rows",
+  "desc": "Reverse every input table and insert blank rows",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M3",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.4
+ },
+ {
+  "id": "N04",
+  "group": "Duplicate ID and invalid FK",
+  "desc": "Duplicate sales ID, unknown material, unknown scenario, negative quantity",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-DATA",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-SCN",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Duplicate",
+    "expected": "DUPLICATE ID",
+    "actual": "DUPLICATE ID",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Invalid FK",
+    "expected": "INVALID MATERIAL ID",
+    "actual": "INVALID MATERIAL ID",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Negative",
+    "expected": "INVALID AMOUNT",
+    "actual": "INVALID AMOUNT",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Operations blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.9
+ },
+ {
+  "id": "N05",
+  "group": "Recipe versions and effective dates",
+  "desc": "Tea recipe v2, new tea price and new selling price from February",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 version",
+    "expected": "RCP-TEA-v1",
+    "actual": "RCP-TEA-v1",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 version",
+    "expected": "RCP-TEA-v2",
+    "actual": "RCP-TEA-v2",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 revenue",
+    "expected": 40,
+    "actual": 40.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 DM",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 DL",
+    "expected": 15,
+    "actual": 15.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.1
+ },
+ {
+  "id": "N06",
+  "group": "Unit conversion",
+  "desc": "Buy in kg, stock in g, consume in g; buy tea by the dozen",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cost per g",
+    "expected": 0.025,
+    "actual": 0.025,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "kg to g line",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Receipt g",
+    "expected": 600,
+    "actual": 600.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Dozen receipt",
+    "expected": 12,
+    "actual": 12.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS unchanged",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Inventory left",
+    "expected": 0.4,
+    "actual": 0.40000000000000013,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.6
+ },
+ {
+  "id": "N07",
+  "group": "Four-flavour assortment",
+  "desc": "Activate the four-flavour box mutation",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Components",
+    "expected": 4,
+    "actual": 4.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Expanded products",
+    "expected": 4,
+    "actual": 4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-001 sold",
+    "expected": 34,
+    "actual": 34.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-002 sold",
+    "expected": 22,
+    "actual": 22.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-008 sold",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OK-009 sold",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Above capacity FOH rate",
+    "expected": 0.46153846153846156,
+    "actual": 0.46153846153846156,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Box cost",
+    "expected": 110.35601577909269,
+    "actual": 110.35601577909269,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Custard DM",
+    "expected": 9.75,
+    "actual": 9.75,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 345.35,
+    "actual": 345.34999999999997,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.0
+ },
+ {
+  "id": "N08",
+  "group": "Capacity boundaries",
+  "desc": "Fill sales 800, production 400, shifts 400, purchases 400, keys 800, OPEX 200, materials 40, recipe lines 100, packaging 50",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Sales row 800",
+    "expected": "SP-F799",
+    "actual": "SP-F799",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Expansion of row 800",
+    "expected": "SP-F799",
+    "actual": "SP-F799",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Production row 400",
+    "expected": "PP-F399",
+    "actual": "PP-F399",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Key row 800",
+    "expected": "Base|2028-12|SPOOL-M36|PRD-6",
+    "actual": "Base|2028-12|SPOOL-M36|PRD-6",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Material 40 month 36",
+    "expected": "MAT-39",
+    "actual": "MAT-39",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Recipe line 100",
+    "expected": 796,
+    "actual": 796.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Packaging line 50",
+    "expected": "PK-F49",
+    "actual": "PK-F49",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 2123,
+    "actual": 2123.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Payroll",
+    "expected": 497,
+    "actual": 497.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Tea receipts",
+    "expected": 1105,
+    "actual": 1105.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OPEX",
+    "expected": 221,
+    "actual": 221.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 73031.2,
+    "actual": 73031.20000000001,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 14.3
+ },
+ {
+  "id": "N09",
+  "group": "Capacity boundaries",
+  "desc": "Entries directly below a table and on the last worksheet row; fifth product in one SKU",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-COV",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overflow",
+    "expected": "CAPACITY EXCEEDED",
+    "actual": "CAPACITY EXCEEDED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overflow on row 1048576",
+    "expected": "CAPACITY EXCEEDED",
+    "actual": "CAPACITY EXCEEDED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Fifth product",
+    "expected": "TOO MANY COMPONENTS",
+    "actual": "TOO MANY COMPONENTS",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.9
+ },
+ {
+  "id": "N10",
+  "group": "Shared session payroll",
+  "desc": "One 5-hour shift shared by strawberry and matcha",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M3",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Strawberry share",
+    "expected": 60,
+    "actual": 60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Matcha share",
+    "expected": 40,
+    "actual": 40.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Total payroll",
+    "expected": 110,
+    "actual": 110.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.0
+ },
+ {
+  "id": "N11",
+  "group": "Pool disposal",
+  "desc": "Second supply pool in the same month disposes its own surplus",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Pool 1 disposal",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Pool 2 disposal",
+    "expected": 9,
+    "actual": 9.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Pool 2 disposal cost",
+    "expected": 17.9,
+    "actual": 17.9,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.3
+ },
+ {
+  "id": "N12",
+  "group": "Pool shortage",
+  "desc": "Sales in an empty pool cannot use another pool's surplus",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-QTY",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Shortage in pool 2",
+    "expected": 5,
+    "actual": 5.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Surplus in pool 1",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.0
+ },
+ {
+  "id": "N13",
+  "group": "Multi-month weighted average",
+  "desc": "Activate April and carry inventory at mixed prices",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 rate",
+    "expected": 0.25,
+    "actual": 0.25,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 inventory",
+    "expected": 5,
+    "actual": 5.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 opening",
+    "expected": 20,
+    "actual": 20.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 weighted rate",
+    "expected": 0.5,
+    "actual": 0.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 closing value",
+    "expected": 8,
+    "actual": 8.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 strawberry DM",
+    "expected": 25,
+    "actual": 25.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 disposal",
+    "expected": 2,
+    "actual": 2.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 revenue",
+    "expected": 74,
+    "actual": 74.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 COGS",
+    "expected": 70.8,
+    "actual": 70.8,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.8
+ },
+ {
+  "id": "N14",
+  "group": "Scenario inheritance",
+  "desc": "Upside: own OPEX and sales, inherited production, record-level overrides",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Production inherits",
+    "expected": "INHERITS BASE",
+    "actual": "INHERITS BASE",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OPEX own",
+    "expected": "OWN PLAN",
+    "actual": "OWN PLAN",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overridden price",
+    "expected": 6,
+    "actual": 6.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Inherited price",
+    "expected": 4,
+    "actual": 4.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 394,
+    "actual": 394.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Payroll",
+    "expected": 60.5,
+    "actual": 60.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OPEX",
+    "expected": 20,
+    "actual": 20.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.0
+ },
+ {
+  "id": "N15",
+  "group": "Scenario inheritance",
+  "desc": "Upside overrides leave Base unchanged",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M3",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.9
+ },
+ {
+  "id": "N16",
+  "group": "Scenario inheritance",
+  "desc": "Downside with its own asset and loan",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OPEX",
+    "expected": 50,
+    "actual": 50.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Depreciation",
+    "expected": 5,
+    "actual": 5.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Debt",
+    "expected": 150,
+    "actual": 150.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.5
+ },
+ {
+  "id": "N17",
+  "group": "Months 12, 13, 36 and annual reconciliation",
+  "desc": "Activity in months 12, 13 and 36",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M12 revenue",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M12 COGS",
+    "expected": 14.0,
+    "actual": 14.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M13 revenue",
+    "expected": 60,
+    "actual": 60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M13 COGS",
+    "expected": 18.0,
+    "actual": 18.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M36 revenue",
+    "expected": 90,
+    "actual": 90.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M36 COGS",
+    "expected": 22.0,
+    "actual": 22.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y1 revenue",
+    "expected": 404,
+    "actual": 404.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y2 revenue",
+    "expected": 60,
+    "actual": 60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y3 revenue",
+    "expected": 90,
+    "actual": 90.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y1 ni",
+    "expected": -176.70000000000002,
+    "actual": -176.70000000000002,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y2 ni",
+    "expected": 41.699999999999996,
+    "actual": 41.699999999999996,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y3 ni",
+    "expected": 68.0,
+    "actual": 68.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Total ni",
+    "expected": -67.00000000000001,
+    "actual": -67.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y1 cogs",
+    "expected": 422.0,
+    "actual": 422.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y2 cogs",
+    "expected": 18.0,
+    "actual": 18.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y3 cogs",
+    "expected": 22.0,
+    "actual": 22.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Total cogs",
+    "expected": 462.0,
+    "actual": 462.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y1 cfo",
+    "expected": -116.7,
+    "actual": -116.7,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y2 cfo",
+    "expected": 41.699999999999996,
+    "actual": 41.699999999999996,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y3 cfo",
+    "expected": 68.0,
+    "actual": 68.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Total cfo",
+    "expected": -7.00000000000001,
+    "actual": -7.000000000000014,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y1 cff",
+    "expected": 19.999999999999996,
+    "actual": 19.999999999999996,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y2 cff",
+    "expected": -19.999999999999996,
+    "actual": -19.999999999999996,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y3 cff",
+    "expected": 0.0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Total cff",
+    "expected": 0.0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y1 closing cash",
+    "expected": 843.3,
+    "actual": 843.3,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y2 opening cash",
+    "expected": 843.3,
+    "actual": 843.3,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Total assets",
+    "expected": 932.9999999999999,
+    "actual": 932.9999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Annual margin",
+    "expected": 0.16606498194945848,
+    "actual": 0.16606498194945848,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Summary cash",
+    "expected": 932.9999999999999,
+    "actual": 932.9999999999999,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.7
+ },
+ {
+  "id": "N18",
+  "group": "Start and duration",
+  "desc": "Start one month earlier (pre-opening), 13 months, June year end",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Pre-opening revenue",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Pre-opening cash",
+    "expected": 1000,
+    "actual": 1000.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 cash",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M14 blank",
+    "expected": "",
+    "actual": "",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y1 months",
+    "expected": 7,
+    "actual": 7.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Y2 label",
+    "expected": "FY2027",
+    "actual": "FY2027",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Total cash = M13",
+    "expected": 827.3,
+    "actual": 827.3,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Total NI",
+    "expected": -192.70000000000002,
+    "actual": -192.70000000000002,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.6
+ },
+ {
+  "id": "N19",
+  "group": "Start and duration",
+  "desc": "Two-month horizon totals from spec 11.5",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 348,
+    "actual": 348.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": -45.2,
+    "actual": -45.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash",
+    "expected": 1024.8,
+    "actual": 1024.8,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.4
+ },
+ {
+  "id": "N20",
+  "group": "Start and duration",
+  "desc": "Plan rows outside a shortened horizon are rejected",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Outside horizon",
+    "expected": "OUTSIDE HORIZON",
+    "actual": "OUTSIDE HORIZON",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.7
+ },
+ {
+  "id": "N21",
+  "group": "Historical references",
+  "desc": "Deactivate material, recipe, product, role and SKU after their use",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M3",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Standard readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Not offered",
+    "expected": "No",
+    "actual": "No",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "pu historical",
+    "expected": "HISTORICAL",
+    "actual": "HISTORICAL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "pc historical",
+    "expected": "HISTORICAL",
+    "actual": "HISTORICAL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "pay historical",
+    "expected": "HISTORICAL",
+    "actual": "HISTORICAL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "rev historical",
+    "expected": "HISTORICAL",
+    "actual": "HISTORICAL",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.7
+ },
+ {
+  "id": "N22",
+  "group": "Historical references",
+  "desc": "Use on or after deactivation is rejected",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "MATERIAL DEACTIVATED",
+    "expected": "MATERIAL DEACTIVATED",
+    "actual": "MATERIAL DEACTIVATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "RECIPE DEACTIVATED",
+    "expected": "RECIPE DEACTIVATED",
+    "actual": "RECIPE DEACTIVATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "PRODUCT DEACTIVATED",
+    "expected": "PRODUCT DEACTIVATED",
+    "actual": "PRODUCT DEACTIVATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "ROLE DEACTIVATED",
+    "expected": "ROLE DEACTIVATED",
+    "actual": "ROLE DEACTIVATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "SKU DEACTIVATED",
+    "expected": "SKU DEACTIVATED",
+    "actual": "SKU DEACTIVATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Consumption rejected",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.1
+ },
+ {
+  "id": "N23",
+  "group": "Coverage",
+  "desc": "Same number of keys, wrong grain on one derived key",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-COV",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Sales coverage",
+    "expected": 2,
+    "actual": 2.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.8
+ },
+ {
+  "id": "N24",
+  "group": "Coverage",
+  "desc": "Tampered calculation row with the right ID but wrong month",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Mismatch",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.8
+ },
+ {
+  "id": "N25",
+  "group": "Spec 12.3",
+  "desc": "Add $20 strawberry payroll",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Incurred",
+    "expected": 301,
+    "actual": 301.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 308,
+    "actual": 308.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 36,
+    "actual": 36.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash",
+    "expected": 856,
+    "actual": 856.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Equity",
+    "expected": 1036,
+    "actual": 1036.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Fixture assertion fails without affecting readiness",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.8
+ },
+ {
+  "id": "N26",
+  "group": "Spec 12.3",
+  "desc": "Fixed overhead 72",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Allocated",
+    "expected": 60,
+    "actual": 60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Unallocated",
+    "expected": 12,
+    "actual": 12.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 300,
+    "actual": 300.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.5
+ },
+ {
+  "id": "N27",
+  "group": "Spec 12.3",
+  "desc": "Yield 70% causes shortage",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Sellable",
+    "expected": 42,
+    "actual": 42.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Shortage",
+    "expected": 2,
+    "actual": 2.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Validated revenue",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 13.2
+ },
+ {
+  "id": "N28",
+  "group": "Spec 12.3",
+  "desc": "Yield 70% with reduced approved sales",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 364,
+    "actual": 364.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Unfulfilled",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.4
+ },
+ {
+  "id": "N29",
+  "group": "Spec 12.3",
+  "desc": "Collect wholesale in month 1",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "AR",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 1056,
+    "actual": 1056.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M2",
+    "expected": 1024.8,
+    "actual": 1024.8,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.1
+ },
+ {
+  "id": "N30",
+  "group": "Component recipes",
+  "desc": "Double component batch output; change ingredient; scale a recipe",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Unit cost",
+    "expected": 0.075,
+    "actual": 0.075,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Ten units",
+    "expected": 0.75,
+    "actual": 0.75,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "One batch",
+    "expected": 1.5,
+    "actual": 1.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Scaled recipe",
+    "expected": 0.8,
+    "actual": 0.7999999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Yield applied once",
+    "expected": 0.4,
+    "actual": 0.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-INV",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.7
+ },
+ {
+  "id": "N31",
+  "group": "Invalid inputs",
+  "desc": "Missing price, incompatible unit, circular component, missing composition, overlap",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "MISSING PURCHASE PRICE",
+    "expected": "MISSING PURCHASE PRICE",
+    "actual": "MISSING PURCHASE PRICE",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "INVALID LINE OR UNIT",
+    "expected": "INVALID LINE OR UNIT",
+    "actual": "INVALID LINE OR UNIT",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "INVALID INPUT LINE",
+    "expected": "INVALID INPUT LINE",
+    "actual": "INVALID INPUT LINE",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NO COMPOSITION",
+    "expected": "NO COMPOSITION",
+    "actual": "NO COMPOSITION",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "PACKAGING SETUP MISMATCH",
+    "expected": "PACKAGING SETUP MISMATCH",
+    "actual": "PACKAGING SETUP MISMATCH",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OVERLAPPING RECORDS",
+    "expected": "OVERLAPPING RECORDS",
+    "actual": "OVERLAPPING RECORDS",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Forecast line fails",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.2
+ },
+ {
+  "id": "N32",
+  "group": "Invalid inputs",
+  "desc": "Zero yield and confirmed zero price",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Zero yield",
+    "expected": "INVALID YIELD",
+    "actual": "INVALID YIELD",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Confirmed zero",
+    "expected": "CONFIRMED ZERO",
+    "actual": "CONFIRMED ZERO",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Activity dates",
+    "expected": "OUTSIDE ACTIVITY DATES",
+    "actual": "OUTSIDE ACTIVITY DATES",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.4
+ },
+ {
+  "id": "N33",
+  "group": "Operations mutations",
+  "desc": "Price, session overhead, capacity, abnormal loss, made to order, new SKU",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Standard DM",
+    "expected": 1.1,
+    "actual": 1.0999999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Forecast DM",
+    "expected": 66,
+    "actual": 66.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "VOH",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "FOH rate",
+    "expected": 0.3,
+    "actual": 0.3,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Abnormal",
+    "expected": 8.4,
+    "actual": 8.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Made to order",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "New SKU revenue",
+    "expected": 20,
+    "actual": 20.000000000000004,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Output tax",
+    "expected": 2.6,
+    "actual": 2.6000000000000005,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Fees",
+    "expected": 0.7649999999999999,
+    "actual": 0.7650000000000001,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 303.6,
+    "actual": 303.6,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.4
+ },
+ {
+  "id": "N34",
+  "group": "Finance mutations",
+  "desc": "Tax, AP lag, processor lag, CAPEX, loans, owner funding, opening balances",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Processor receivable",
+    "expected": 113,
+    "actual": 113.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "AP",
+    "expected": 131.6,
+    "actual": 131.6,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Sales tax payable",
+    "expected": 11.2,
+    "actual": 11.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS incl. non-recoverable tax",
+    "expected": 289.8,
+    "actual": 289.8,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "EBT",
+    "expected": 39.874999999999986,
+    "actual": 39.874999999999986,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Income tax",
+    "expected": 7.974999999999998,
+    "actual": 7.974999999999998,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Tax payable",
+    "expected": 17.974999999999998,
+    "actual": 17.974999999999998,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CAPEX payable",
+    "expected": 60,
+    "actual": 60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No depreciation before service",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Gain",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Long-term debt",
+    "expected": 100,
+    "actual": 100.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Fee expense",
+    "expected": 6,
+    "actual": 6.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Level principal",
+    "expected": 9.461854641400993,
+    "actual": 9.461854641401018,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Equity",
+    "expected": 1200,
+    "actual": 1200.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Funding gap",
+    "expected": 930.325,
+    "actual": 930.325,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-CASH",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.4
+ },
+ {
+  "id": "N35",
+  "group": "Zero activity",
+  "desc": "Zero production with payroll; negative cash",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Unallocated payroll",
+    "expected": 110,
+    "actual": 110.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 170,
+    "actual": 170.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash",
+    "expected": -298,
+    "actual": -298.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.5
+ },
+ {
+  "id": "N36",
+  "group": "Derived operational keys",
+  "desc": "Keys come from own sales and inherited production, including demand without supply",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Distinct keys",
+    "expected": 5,
+    "actual": 5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Inherited supply key",
+    "expected": "Upside|2026-01|SPOOL-20260101|PRD-STRAWBERRY",
+    "actual": "Upside|2026-01|SPOOL-20260101|PRD-STRAWBERRY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Demand-only key",
+    "expected": 4,
+    "actual": 4.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-COV",
+    "expected": "PASS",
+    "actual": "PASS",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 stays ready",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 stays ready",
+    "expected": 953.5999999999999,
+    "actual": 953.5999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Year 1 blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Year 2 ready",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.3
+ },
+ {
+  "id": "N37",
+  "group": "Derived operational keys",
+  "desc": "More than 800 derived keys",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Keys beyond 800",
+    "expected": 5,
+    "actual": 5.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Status",
+    "expected": "CAPACITY EXCEEDED",
+    "actual": "CAPACITY EXCEEDED",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.0
+ },
+ {
+  "id": "N38",
+  "group": "Daily dates",
+  "desc": "Mid-month price, wage, recipe and tax changes; settlement in days",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Early price",
+    "expected": 3,
+    "actual": 3.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Late price",
+    "expected": 4,
+    "actual": 4.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Late wage",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Late version",
+    "expected": "RCP-TEA-v2",
+    "actual": "RCP-TEA-v2",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Late purchase price",
+    "expected": 0.5,
+    "actual": 0.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Changed tax rate",
+    "expected": 4,
+    "actual": 4.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Collection in February",
+    "expected": 2,
+    "actual": 2.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Payment in March",
+    "expected": 3,
+    "actual": 3.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.4
+ },
+ {
+  "id": "N39",
+  "group": "Working capital",
+  "desc": "Accrued payroll and expenses, prepayments, deposits, expense and CAPEX tax, net fees",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS with overhead tax",
+    "expected": 291,
+    "actual": 291.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Accrued payroll",
+    "expected": 130,
+    "actual": 130.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Accrued expenses",
+    "expected": 126,
+    "actual": 126.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Prepaid",
+    "expected": 113,
+    "actual": 113.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Fees on net",
+    "expected": 3.5,
+    "actual": 3.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Net processor receivable",
+    "expected": 96.5,
+    "actual": 96.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Deferred revenue M2",
+    "expected": 15,
+    "actual": 15.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Released M3",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CAPEX capitalized",
+    "expected": 63,
+    "actual": 63.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CAPEX payable",
+    "expected": 63,
+    "actual": 63.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 OPEX",
+    "expected": 130,
+    "actual": 130.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.5
+ },
+ {
+  "id": "N40",
+  "group": "Tax",
+  "desc": "Fiscal-year income tax with adjustments, losses and a rate change",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 tax after loss limit",
+    "expected": 10.0,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 reversal",
+    "expected": -10,
+    "actual": -10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 carryforward",
+    "expected": 152.4,
+    "actual": 152.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 losses used",
+    "expected": 152.4,
+    "actual": 152.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 tax at new rate",
+    "expected": 59.12499999999999,
+    "actual": 59.12499999999999,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.5
+ },
+ {
+  "id": "N41",
+  "group": "Tax",
+  "desc": "V2 monthly income tax basis and an unregistered business",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No output tax",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Purchase tax is a cost",
+    "expected": 292.68,
+    "actual": 292.68,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 tax",
+    "expected": 10.264000000000001,
+    "actual": 10.264,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 tax on positive month",
+    "expected": 20,
+    "actual": 20.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.6
+ },
+ {
+  "id": "N42",
+  "group": "Financing",
+  "desc": "Deferred and scheduled interest, opening accrued interest",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 accrued",
+    "expected": 3.5,
+    "actual": 3.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Scheduled interest",
+    "expected": 7,
+    "actual": 7.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 paid",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 paid",
+    "expected": 1.2,
+    "actual": 1.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Paid at maturity",
+    "expected": 11.5,
+    "actual": 11.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Debt service",
+    "expected": 11.2,
+    "actual": 11.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Maturity exposure",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.4
+ },
+ {
+  "id": "N43",
+  "group": "Standard cost and overrides",
+  "desc": "Normal session drivers, standard depreciation, per-version labour, overhead and opening overrides",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Standard VOH",
+    "expected": 0.6000000000000001,
+    "actual": 0.6000000000000001,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Standard FOH",
+    "expected": 0.4,
+    "actual": 0.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 FOH replaced",
+    "expected": 48,
+    "actual": 48.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 FOH back to Base",
+    "expected": 72,
+    "actual": 72.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Plan line follows replacement",
+    "expected": 20,
+    "actual": 20.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Replaced recurring OPEX",
+    "expected": 25,
+    "actual": 25.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "v1 labour",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "v2 labour",
+    "expected": 3,
+    "actual": 3.0000000000000004,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Opening cash",
+    "expected": 2000,
+    "actual": 2000.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Opening inventory",
+    "expected": 4,
+    "actual": 4.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.5
+ },
+ {
+  "id": "N44",
+  "group": "Analysis",
+  "desc": "Unallocated shared cost and investment appraisal",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Nothing allocated",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Allocated plus unallocated = EBIT",
+    "expected": -124.0,
+    "actual": -124.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NPV",
+    "expected": 129.1515989601046,
+    "actual": 129.1515989601046,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Payback",
+    "expected": 11,
+    "actual": 11.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "IRR",
+    "expected": 0.41299831250016683,
+    "actual": 0.4129989841496158,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Sell-through",
+    "expected": 0.86,
+    "actual": 0.86,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 12.2
+ },
+ {
+  "id": "N45",
+  "group": "Financing and working capital",
+  "desc": "Quarterly loan payments, opening invoices, write-off, CAPEX purchase date, replaced OPEX",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No principal between payments",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Quarterly principal",
+    "expected": 28.68324542316985,
+    "actual": 28.68324542316992,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Accrued between payments",
+    "expected": 2.4,
+    "actual": 2.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Quarterly interest paid",
+    "expected": 3.6,
+    "actual": 3.5999999999999996,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Half-yearly principal",
+    "expected": 120,
+    "actual": 120.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Half-yearly interest",
+    "expected": 7.2,
+    "actual": 7.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CAPEX paid from purchase date",
+    "expected": -60,
+    "actual": -60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Replaced OPEX",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Opening AR",
+    "expected": 85,
+    "actual": 85.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Write-off expense",
+    "expected": 15,
+    "actual": 15.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "AR after write-off",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "AR cleared",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Collection net of write-off",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "AP cleared",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Beyond horizon",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.8
+ },
+ {
+  "id": "P01",
+  "group": "Production readiness",
+  "desc": "Unmodified Production template",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-ASM",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-OPEN",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Missing burden",
+    "expected": "MISSING INPUT",
+    "actual": "MISSING INPUT",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Missing tax",
+    "expected": "MISSING INPUT",
+    "actual": "MISSING INPUT",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 8.7
+ },
+ {
+  "id": "P02",
+  "group": "Production readiness",
+  "desc": "Confirmed zeros and no sales",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 11.0
+ },
+ {
+  "id": "P03",
+  "group": "Production readiness",
+  "desc": "Fixture entered into Production gives identical results",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M3",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.5
+ },
+ {
+  "id": "P04",
+  "group": "Production readiness",
+  "desc": "Blank minimum cash, unconfirmed yield, DEMO record",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-DEMO",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Blank",
+    "expected": "MISSING INPUT",
+    "actual": "MISSING INPUT",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-OPEN",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Unconfirmed",
+    "expected": "NOT CONFIRMED",
+    "actual": "NOT CONFIRMED",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 8.8
+ },
+ {
+  "id": "R01",
+  "group": "v1.1 remediation",
+  "desc": "Rename: every reference shows the new name; shared names stay distinct by ID",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M3",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "References checked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every shown name matches its master",
+    "expected": [],
+    "actual": [],
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Shared name flagged",
+    "expected": "SHARED NAME - USE ID",
+    "actual": "SHARED NAME - USE ID",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Shared names keep separate costs",
+    "expected": [
+     0.5,
+     0.25
+    ],
+    "actual": [
+     0.5,
+     0.25
+    ],
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Unnamed session described",
+    "expected": "Session Jan 2026 - New CPOOL-DAIFUKU",
+    "actual": "Session Jan 2026 - New CPOOL-DAIFUKU",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Empty rows stay empty",
+    "expected": [],
+    "actual": [],
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.4
+ },
+ {
+  "id": "R02",
+  "group": "v1.1 remediation",
+  "desc": "Sort masters, assumptions, opening balances and categories",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Statements unchanged",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Reference price unchanged",
+    "expected": 3.0,
+    "actual": 3.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Category dropdown unchanged",
+    "expected": [
+     "Beverage",
+     "Filling",
+     "Fruit",
+     "Matcha",
+     "Mochi",
+     "Packaging",
+     "Skin"
+    ],
+    "actual": [
+     "Beverage",
+     "Filling",
+     "Fruit",
+     "Matcha",
+     "Mochi",
+     "Packaging",
+     "Skin"
+    ],
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Scenario dropdown",
+    "expected": [
+     "Base",
+     "Downside",
+     "Upside"
+    ],
+    "actual": [
+     "Base",
+     "Downside",
+     "Upside"
+    ],
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Names unchanged",
+    "expected": [],
+    "actual": [],
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 18.1
+ },
+ {
+  "id": "R03",
+  "group": "v1.1 remediation",
+  "desc": "Sort transactions",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Statements unchanged",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 19.6
+ },
+ {
+  "id": "R04",
+  "group": "v1.1 remediation",
+  "desc": "Record after an empty row reaches dropdowns and calculations",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Channel in dropdown",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Category in dropdown",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Name",
+    "expected": "Online",
+    "actual": "Online",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 8,
+    "actual": 8.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Total revenue",
+    "expected": 382,
+    "actual": 382.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.5
+ },
+ {
+  "id": "R05",
+  "group": "v1.1 remediation",
+  "desc": "Duplicate ID and wrong prefix",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-DATA",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Duplicate ignoring case",
+    "expected": "DUPLICATE ID",
+    "actual": "DUPLICATE ID",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Wrong prefix",
+    "expected": "ID MUST START WITH CPOOL-",
+    "actual": "ID MUST START WITH CPOOL-",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Version ID",
+    "expected": "ID MUST BE RECIPE ID-VERSION",
+    "actual": "ID MUST BE RECIPE ID-VERSION",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.5
+ },
+ {
+  "id": "R06",
+  "group": "v1.1 remediation",
+  "desc": "Invalid references",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-DATA",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "SKU",
+    "expected": "INVALID SELLING SKU ID",
+    "actual": "INVALID SELLING SKU ID",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Shown",
+    "expected": "NOT FOUND",
+    "actual": "NOT FOUND",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Target type",
+    "expected": "INVALID TARGET ID",
+    "actual": "INVALID TARGET ID",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Session",
+    "expected": "INVALID PRODUCTION SESSION ID",
+    "actual": "INVALID PRODUCTION SESSION ID",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 8.2
+ },
+ {
+  "id": "R07",
+  "group": "v1.1 remediation",
+  "desc": "Use after the deactivation date is rejected",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "SKU",
+    "expected": "SKU DEACTIVATED",
+    "actual": "SKU DEACTIVATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Role",
+    "expected": "ROLE DEACTIVATED",
+    "actual": "ROLE DEACTIVATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "January stays valid",
+    "expected": "OK",
+    "actual": "OK",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.6
+ },
+ {
+  "id": "R08",
+  "group": "v1.1 remediation",
+  "desc": "History before the deactivation date stays valid",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M3",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "SKU",
+    "expected": "HISTORICAL",
+    "actual": "HISTORICAL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Product",
+    "expected": "HISTORICAL",
+    "actual": "HISTORICAL",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.4
+ },
+ {
+  "id": "R09",
+  "group": "v1.1 remediation",
+  "desc": "Incomplete unselected scenario does not block and stays visible",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M3",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-DATA",
+    "expected": "PASS",
+    "actual": "PASS",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-TBD",
+    "expected": "PASS",
+    "actual": "PASS",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-OTHER",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Standard cost ready",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Row message visible",
+    "expected": "MISSING APPROVED QTY",
+    "actual": "MISSING APPROVED QTY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Diagnostic count",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Scenario Resolution",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 8.6
+ },
+ {
+  "id": "R10",
+  "group": "v1.1 remediation",
+  "desc": "The same errors block once that scenario is selected",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-DATA",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-TBD",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-OTHER",
+    "expected": "PASS",
+    "actual": "PASS",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.9
+ },
+ {
+  "id": "R11",
+  "group": "v1.1 remediation",
+  "desc": "Inherited Base errors and unassignable rows block; replaced Base errors do not",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-OTHER",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-DATA",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Inherited error blocks",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Row without status blocks",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 18.0
+ },
+ {
+  "id": "R12",
+  "group": "v1.1 remediation",
+  "desc": "Switching scenario updates outputs",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Base OPEX",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Summary",
+    "expected": "Downside",
+    "actual": "Downside",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OPEX",
+    "expected": 50,
+    "actual": 50.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Net income",
+    "expected": 36,
+    "actual": 36.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash",
+    "expected": 856,
+    "actual": 856.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Debt",
+    "expected": 150,
+    "actual": 150.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 16.7
+ },
+ {
+  "id": "R13",
+  "group": "v1.1 remediation",
+  "desc": "Blank forecast start gives no artificial dates",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-ASM",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No dates",
+    "expected": [],
+    "actual": [],
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Month dropdown empty",
+    "expected": [],
+    "actual": [],
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Period label blank",
+    "expected": "",
+    "actual": "",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Summary",
+    "expected": "MISSING INPUT",
+    "actual": "MISSING INPUT",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No year 2000",
+    "expected": [],
+    "actual": [],
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 9.9
+ },
+ {
+  "id": "R14",
+  "group": "v1.1 remediation",
+  "desc": "Blank required data leaves outputs and checks unevaluated",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-CASH",
+    "expected": "NOT EVALUATED",
+    "actual": "NOT EVALUATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-FP",
+    "expected": "NOT EVALUATED",
+    "actual": "NOT EVALUATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-MCOGS",
+    "expected": "NOT EVALUATED",
+    "actual": "NOT EVALUATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-REV",
+    "expected": "NOT EVALUATED",
+    "actual": "NOT EVALUATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-STD-MUC",
+    "expected": "NOT EVALUATED",
+    "actual": "NOT EVALUATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Missing price is not zero",
+    "expected": "",
+    "actual": "",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Price status",
+    "expected": "MISSING INPUT",
+    "actual": "MISSING INPUT",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Funding",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Standard cost",
+    "expected": "NOT EVALUATED",
+    "actual": "NOT EVALUATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Draft revenue",
+    "expected": "NOT EVALUATED",
+    "actual": "NOT EVALUATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NPV",
+    "expected": "NOT EVALUATED",
+    "actual": "NOT EVALUATED",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 11.6
+ },
+ {
+  "id": "R15",
+  "group": "v1.1 remediation",
+  "desc": "Funding check is not evaluated when one month fails",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-CASH",
+    "expected": "NOT EVALUATED",
+    "actual": "NOT EVALUATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-QTY",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 8.5
+ },
+ {
+  "id": "R16",
+  "group": "v1.1 remediation",
+  "desc": "An empty plan is incomplete until zero activity is confirmed",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-PLAN",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-FP",
+    "expected": "NOT EVALUATED",
+    "actual": "NOT EVALUATED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Standard cost still ready",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue is zero",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Fixed overhead remains",
+    "expected": 60,
+    "actual": 60.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Month label",
+    "expected": "CONFIRMED ZERO ACTIVITY",
+    "actual": "CONFIRMED ZERO ACTIVITY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-PLAN",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 24.3
+ },
+ {
+  "id": "R17",
+  "group": "v1.1 remediation",
+  "desc": "Confirmed zero price and zero-activity months inside a plan",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 374,
+    "actual": 374.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 288,
+    "actual": 288.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NI",
+    "expected": 56,
+    "actual": 56.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M1",
+    "expected": 876,
+    "actual": 876.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash M3",
+    "expected": 923.6,
+    "actual": 923.5999999999999,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Zero price",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Status",
+    "expected": "CONFIRMED ZERO",
+    "actual": "CONFIRMED ZERO",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Empty month",
+    "expected": "NO ACTIVITY PLANNED",
+    "actual": "NO ACTIVITY PLANNED",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Empty month ready",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Empty month revenue",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 11.6
+ },
+ {
+  "id": "R18",
+  "group": "v1.1 remediation",
+  "desc": "Final supported row of each plan flows to calculations and outputs",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Sales calc",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Production calc",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Payroll calc",
+    "expected": 10,
+    "actual": 10.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Purchase calc",
+    "expected": 2,
+    "actual": 2.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "OPEX calc",
+    "expected": 7,
+    "actual": 7.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Revenue",
+    "expected": 30,
+    "actual": 30.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS",
+    "expected": 14,
+    "actual": 14.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Net income",
+    "expected": 9,
+    "actual": 9.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 8.5
+ },
+ {
+  "id": "R19",
+  "group": "v1.1 remediation",
+  "desc": "Records beyond capacity are counted as records and fail",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-COV",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Sales Plan",
+    "expected": 2,
+    "actual": 2.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Category Master",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Opening Balances",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Assumptions",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Purchase Plan",
+    "expected": 1,
+    "actual": 1.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Shift Plan",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 10.2
+ },
+ {
+  "id": "R20",
+  "group": "v1.1 remediation",
+  "desc": "Balance sheet and cash flow reconcile independently in every month",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+  "engine": "LibreOffice 24.2 full recalculation",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Assets = liabilities + equity",
+    "expected": 0,
+    "actual": 1.4210854715202004e-13,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash roll-forward",
+    "expected": 0,
+    "actual": 1.1368683772161603e-13,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Opening = prior closing",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Retained earnings roll-forward",
+    "expected": 0,
+    "actual": 1.1379786002407855e-14,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cash flow starts from net income",
+    "expected": 0,
+    "actual": 0.0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 8.2
+ }
+]

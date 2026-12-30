@@ -1,0 +1,328 @@
+{
+ "tests": [
+  {
+   "id": "S01",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Exactly one native table per sheet, no content outside it, no hidden rows or columns",
+   "status": "PASS",
+   "detail": "132 sheets"
+  },
+  {
+   "id": "S02",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "No hidden sheets",
+   "status": "PASS",
+   "detail": "0 hidden"
+  },
+  {
+   "id": "S03",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Class label, group header, unit and header on every sheet and column",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S04",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Font colours #0000FF, #008000, #000000 in exported styles",
+   "status": "PASS",
+   "detail": "#0000FF: 52650, #008000: 183132, #000000: 412524"
+  },
+  {
+   "id": "S05",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Input cells exist only on DATA sheets and hold no formulas",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S06",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Every retrieval and calculation cell holds a formula",
+   "status": "PASS",
+   "detail": "575993 formulas"
+  },
+  {
+   "id": "S07",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "No INDIRECT, OFFSET, volatile functions, broken references, macros or external links; formulas within Excel length",
+   "status": "PASS",
+   "detail": "longest formula 3627 characters"
+  },
+  {
+   "id": "S08",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Cross-sheet ranges cover the full capacity of their source",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S09",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Dropdowns use table references; no COUNTA ranges",
+   "status": "PASS",
+   "detail": "207 list validations, 28 table-based names"
+  },
+  {
+   "id": "S10",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Same-row calculations read only columns to their left",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S11",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Mandated capacities met, none below V2, every calculation path matches its source",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S12",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Regression assertions exist only in DEMO and feed nothing",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S15",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Green is used only for direct retrieval from another sheet; aggregation is black",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S17",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Every reference on DATA sheets has a dropdown and a retrieved name immediately to its right",
+   "status": "PASS",
+   "detail": "66 reference columns"
+  },
+  {
+   "id": "S18",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Distinct prefixes, conforming IDs and a complete ID Dictionary",
+   "status": "PASS",
+   "detail": "42 families"
+  },
+  {
+   "id": "S19",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Assumptions, opening balances and scenarios are read by ID, categories through their list; defined names look up by ID",
+   "status": "PASS",
+   "detail": "47 ID-based names, 2632 structured references inspected"
+  },
+  {
+   "id": "S20",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Six tab groups in order with their colours; guide sections; product path avoids calculation sheets",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S21",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Readable column names and collapsible technical columns",
+   "status": "PASS",
+   "detail": "339 technical columns"
+  },
+  {
+   "id": "S22",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "No whole-column scans except the guarded overflow count on Coverage Check",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S23",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Every DATA sheet is monitored for records beyond capacity",
+   "status": "PASS",
+   "detail": "46 sheets"
+  },
+  {
+   "id": "S16",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.1.xlsx",
+   "desc": "Every formula carries its recalculated result and formulas are unchanged by caching",
+   "status": "PASS",
+   "detail": "575993 cached results"
+  },
+  {
+   "id": "S01",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Exactly one native table per sheet, no content outside it, no hidden rows or columns",
+   "status": "PASS",
+   "detail": "131 sheets"
+  },
+  {
+   "id": "S02",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "No hidden sheets",
+   "status": "PASS",
+   "detail": "0 hidden"
+  },
+  {
+   "id": "S03",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Class label, group header, unit and header on every sheet and column",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S04",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Font colours #0000FF, #008000, #000000 in exported styles",
+   "status": "PASS",
+   "detail": "#0000FF: 52650, #008000: 183119, #000000: 412444"
+  },
+  {
+   "id": "S05",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Input cells exist only on DATA sheets and hold no formulas",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S06",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Every retrieval and calculation cell holds a formula",
+   "status": "PASS",
+   "detail": "575959 formulas"
+  },
+  {
+   "id": "S07",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "No INDIRECT, OFFSET, volatile functions, broken references, macros or external links; formulas within Excel length",
+   "status": "PASS",
+   "detail": "longest formula 3627 characters"
+  },
+  {
+   "id": "S08",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Cross-sheet ranges cover the full capacity of their source",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S09",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Dropdowns use table references; no COUNTA ranges",
+   "status": "PASS",
+   "detail": "207 list validations, 28 table-based names"
+  },
+  {
+   "id": "S10",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Same-row calculations read only columns to their left",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S11",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Mandated capacities met, none below V2, every calculation path matches its source",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S12",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Regression assertions exist only in DEMO and feed nothing",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S13",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Production holds no records or business assumptions",
+   "status": "PASS",
+   "detail": "Only units, generic categories and structural defaults"
+  },
+  {
+   "id": "S15",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Green is used only for direct retrieval from another sheet; aggregation is black",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S17",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Every reference on DATA sheets has a dropdown and a retrieved name immediately to its right",
+   "status": "PASS",
+   "detail": "66 reference columns"
+  },
+  {
+   "id": "S18",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Distinct prefixes, conforming IDs and a complete ID Dictionary",
+   "status": "PASS",
+   "detail": "42 families"
+  },
+  {
+   "id": "S19",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Assumptions, opening balances and scenarios are read by ID, categories through their list; defined names look up by ID",
+   "status": "PASS",
+   "detail": "47 ID-based names, 2632 structured references inspected"
+  },
+  {
+   "id": "S20",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Six tab groups in order with their colours; guide sections; product path avoids calculation sheets",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S21",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Readable column names and collapsible technical columns",
+   "status": "PASS",
+   "detail": "339 technical columns"
+  },
+  {
+   "id": "S22",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "No whole-column scans except the guarded overflow count on Coverage Check",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S23",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Every DATA sheet is monitored for records beyond capacity",
+   "status": "PASS",
+   "detail": "46 sheets"
+  },
+  {
+   "id": "S16",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "Every formula carries its recalculated result and formulas are unchanged by caching",
+   "status": "PASS",
+   "detail": "575959 cached results"
+  },
+  {
+   "id": "S14",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.1.xlsx",
+   "desc": "DEMO and Production share identical formulas on every common sheet",
+   "status": "PASS",
+   "detail": "131 common sheets"
+  }
+ ],
+ "stats": {
+  "DEMO": {
+   "formulas": 575993,
+   "green": 183132,
+   "black": 412524,
+   "multi_criteria": 44762,
+   "sheets": 132
+  },
+  "PRODUCTION": {
+   "formulas": 575959,
+   "green": 183119,
+   "black": 412444,
+   "multi_criteria": 44762,
+   "sheets": 131
+  }
+ }
+}

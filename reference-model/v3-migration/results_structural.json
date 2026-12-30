@@ -1,0 +1,299 @@
+{
+ "tests": [
+  {
+   "id": "S01",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Exactly one native table per sheet, no content outside it, no hidden rows or columns",
+   "status": "PASS",
+   "detail": "130 sheets"
+  },
+  {
+   "id": "S02",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "No hidden sheets",
+   "status": "PASS",
+   "detail": "0 hidden"
+  },
+  {
+   "id": "S03",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Class label, group header, unit and header on every sheet and column",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S04",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Font colours #0000FF, #008000, #000000 in exported styles",
+   "status": "PASS",
+   "detail": "#0000FF: 52237, #008000: 404144, #000000: 288719"
+  },
+  {
+   "id": "S05",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Input cells exist only on DATA sheets and hold no formulas",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S06",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Every retrieval and calculation cell holds a formula",
+   "status": "PASS",
+   "detail": "674780 formulas"
+  },
+  {
+   "id": "S07",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "No INDIRECT, OFFSET, volatile functions, macros or external links; formulas within Excel length",
+   "status": "PASS",
+   "detail": "longest formula 2074 characters"
+  },
+  {
+   "id": "S08",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Cross-sheet ranges cover the full capacity of their source",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S09",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Dropdowns use table references; no COUNTA ranges",
+   "status": "PASS",
+   "detail": "203 list validations, 27 table-based names"
+  },
+  {
+   "id": "S10",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Same-row calculations read only columns to their left",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S11",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Mandated capacities met, none below V2, every calculation path matches its source",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S12",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Regression assertions exist only in DEMO and feed nothing",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S15",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "No calculation column mixes cross-sheet references with local arithmetic",
+   "status": "PASS",
+   "detail": "284 columns separated; validation columns on 74 sheets are the documented exception"
+  },
+  {
+   "id": "S16",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+   "desc": "Every formula carries its recalculated result and formulas are unchanged by caching",
+   "status": "PASS",
+   "detail": "674780 cached results"
+  },
+  {
+   "id": "S01",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Exactly one native table per sheet, no content outside it, no hidden rows or columns",
+   "status": "PASS",
+   "detail": "129 sheets"
+  },
+  {
+   "id": "S02",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "No hidden sheets",
+   "status": "PASS",
+   "detail": "0 hidden"
+  },
+  {
+   "id": "S03",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Class label, group header, unit and header on every sheet and column",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S04",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Font colours #0000FF, #008000, #000000 in exported styles",
+   "status": "PASS",
+   "detail": "#0000FF: 52237, #008000: 404127, #000000: 288645"
+  },
+  {
+   "id": "S05",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Input cells exist only on DATA sheets and hold no formulas",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S06",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Every retrieval and calculation cell holds a formula",
+   "status": "PASS",
+   "detail": "674746 formulas"
+  },
+  {
+   "id": "S07",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "No INDIRECT, OFFSET, volatile functions, macros or external links; formulas within Excel length",
+   "status": "PASS",
+   "detail": "longest formula 2074 characters"
+  },
+  {
+   "id": "S08",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Cross-sheet ranges cover the full capacity of their source",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S09",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Dropdowns use table references; no COUNTA ranges",
+   "status": "PASS",
+   "detail": "203 list validations, 27 table-based names"
+  },
+  {
+   "id": "S10",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Same-row calculations read only columns to their left",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S11",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Mandated capacities met, none below V2, every calculation path matches its source",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S12",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Regression assertions exist only in DEMO and feed nothing",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S13",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Production holds no records or business assumptions",
+   "status": "PASS",
+   "detail": "Only units, generic categories and structural defaults"
+  },
+  {
+   "id": "S15",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "No calculation column mixes cross-sheet references with local arithmetic",
+   "status": "PASS",
+   "detail": "284 columns separated; validation columns on 74 sheets are the documented exception"
+  },
+  {
+   "id": "S16",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "Every formula carries its recalculated result and formulas are unchanged by caching",
+   "status": "PASS",
+   "detail": "674746 cached results"
+  },
+  {
+   "id": "S14",
+   "workbook": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx",
+   "desc": "DEMO and Production share identical formulas on every common sheet",
+   "status": "PASS",
+   "detail": "129 common sheets"
+  }
+ ],
+ "mixed": [],
+ "green_local": [
+  "Inventory Calc: Material ID (retrieved)",
+  "Inventory Calc: Material ID (retrieved) 2",
+  "Debt Calc: Opening Accrued Interest (retrieved)",
+  "Analysis Base Calc: Revenue (retrieved)",
+  "Analysis Base Calc: Revenue (retrieved) 2"
+ ],
+ "split": 284,
+ "validation_exceptions": [
+  "Activity Profitability",
+  "Asset Calc",
+  "Assumption Overrides",
+  "CAPEX Plan",
+  "Channel Price Calc",
+  "Channel Price Master",
+  "Channel Profitability",
+  "Company Profitability",
+  "Component Cost Calc",
+  "Customer Master",
+  "Forecast UPC",
+  "Ingredients Master",
+  "Investment Cash Flow Calc",
+  "Loan Calc",
+  "Loan Schedule",
+  "Loan Schedule Calc",
+  "Material Disposal Calc",
+  "Material Disposal Plan",
+  "Material Requirements",
+  "Material Unit Cost",
+  "Monthly Readiness",
+  "OPEX Calc",
+  "OPEX Plan",
+  "Opening Balance Calc",
+  "Opening Balance Overrides",
+  "Opening Inventory",
+  "Opening Inventory Calc",
+  "Opening Invoice Calc",
+  "Operating Cost Calc",
+  "Operating Cost Master",
+  "Owner Financing Calc",
+  "Packaging Composition",
+  "Packaging Line Calc",
+  "Packaging Requirements",
+  "Payroll Calc",
+  "Physical Product Master",
+  "Price Applicability Calc",
+  "Product COGS Calc",
+  "Product Quantity Calc",
+  "Production Calc",
+  "Production Plan",
+  "Production Session Master",
+  "Purchase Calc",
+  "Purchase Plan",
+  "Recipe Composition",
+  "Recipe Labour Mapping",
+  "Recipe Line Calc",
+  "Recipe Unit Cost",
+  "Recipe Version Calc",
+  "Recipe Version Register",
+  "Resolved Assumptions",
+  "Revenue Calc",
+  "SKU Composition",
+  "SKU Composition Calc",
+  "SKU Profitability",
+  "Sales COGS Calc",
+  "Sales Channel Master",
+  "Sales Plan",
+  "Selling SKU Master",
+  "Shift Plan",
+  "Standard Labour Activities",
+  "Standard Labour Calc",
+  "Standard Overhead Rates",
+  "Standard SKU Cost",
+  "Standard UPC",
+  "Supplier Master",
+  "Supplier Price Master",
+  "Supply Pool Master",
+  "Tax Adjustment Calc",
+  "Tax Rate Change Calc",
+  "Tax Rate Changes",
+  "Wage Applicability Calc",
+  "Wage History",
+  "Write-off Calc"
+ ]
+}
