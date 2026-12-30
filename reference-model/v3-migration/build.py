@@ -3,6 +3,7 @@ import re, sys
 from pathlib import Path
 from outputs import *
 import fixture
+from split import split_all
 
 ROOT = Path(__file__).resolve().parent
 NAMES = {"DEMO": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx", "PRODUCTION": "Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx"}
@@ -13,9 +14,9 @@ IDS = [("Assumption", "ASM-", "asm", "Assumption ID"), ("Payment terms", "PT-", 
        ("Wage record", "WAGE-", "wage", ""), ("Standard labour activity", "ACT-", "sa", ""), ("Recipe labour map", "RAM-", "ram", ""), ("Cost pool", "POOL-", "cpool", ""),
        ("Operating cost", "COST-", "oc", ""), ("Physical product", "PRD-", "prd", ""), ("Selling SKU", "SKU-", "sku", ""), ("SKU composition line", "SC-", "sc", ""),
        ("Channel price record", "CP-", "cprice", ""), ("Packaging line", "PK-", "pk", ""), ("Activity", "ACT-", "act", ""), ("Supply pool", "POOL-", "pool", ""),
-       ("Production session", "SES-", "ses", ""), ("Operational key", "OK-", "opk", ""), ("Sales line", "SP-", "sales", ""), ("Production line", "PP-", "prod", ""),
+       ("Production session", "SES-", "ses", ""), ("Sales line", "SP-", "sales", ""), ("Production line", "PP-", "prod", ""),
        ("Shift", "SH-", "shift", ""), ("Purchase", "PU-", "purch", ""), ("Material disposal", "DSP-", "disp", ""), ("OPEX plan line", "OX-", "oxp", ""),
-       ("Asset", "AST-", "asset", ""), ("Loan", "LN-", "loan", ""), ("Loan schedule line", "LS-", "sched", ""), ("Owner transaction", "OF-", "own", ""), ("Opening account", "OA-", "ob", "")]
+       ("Asset", "AST-", "asset", ""), ("Loan", "LN-", "loan", ""), ("Loan schedule line", "LS-", "sched", ""), ("Owner transaction", "OF-", "own", ""), ("Opening account", "OA-", "ob", ""), ("Tax rate change", "TRC-", "txc", ""), ("Tax adjustment", "TA-", "tadj", ""), ("Investment cash flow", "ICF-", "icf", ""), ("Opening balance override", "OBO-", "obo", ""), ("Opening invoice", "OI-", "oic_d", ""), ("Write-off", "WO-", "wo", "")]
 
 GUIDE = [
     ("Colours", "Blue text is an input. Green text is retrieved from another sheet. Black text is calculated on the same sheet."),
@@ -24,15 +25,22 @@ GUIDE = [
     ("Adding records", "Type into any empty row of a DATA sheet. Calculation sheets fill in automatically up to their capacity."),
     ("Removing records", "Set Status to Inactive or clear the row's inputs. Do not delete rows or columns."),
     ("Deactivating a master", "Set Status to Inactive and enter the first month it may no longer be used in Inactive From. Earlier months stay valid. Later use is rejected."),
-    ("Scenarios", "Choose the Active Scenario on Assumptions. For each plan, rows tagged with that scenario replace all Base rows; with no such rows the plan inherits Base. Prices, wages and recipe versions override one record at a time."),
-    ("Effective dates", "Prices, wages and recipe versions apply by month. Leave Effective To blank for an open end. Overlapping records for the same item and scenario are rejected."),
-    ("Operational keys", "Add one Operational Key for every month, supply pool and product that has sales or production."),
+    ("Scenarios", "Choose the Active Scenario on Assumptions. For each plan, rows tagged with that scenario replace all Base rows; with no such rows the plan inherits Base. Prices, wages and recipe versions override one record at a time. An operating cost can replace one Base cost through Replaces Cost ID."),
+    ("Effective dates", "Prices, wages, recipe versions and tax rate changes apply by day. Each transaction uses its own date, else the date of a daily supply pool, else the first of the month. Leave Effective To blank for an open end. Overlapping records for the same item and scenario are rejected."),
+    ("Operational keys", "Operational keys are created automatically from the sales and production rows in scope. Up to 800 combinations of month, supply pool and product are supported."),
     ("Shared shifts", "Give a shift a Production Session ID and leave the product blank to share its cost across that session's products in proportion to gross output."),
     ("Products and SKUs", "A physical product is made. A selling SKU is sold and contains up to four physical products."),
     ("Standard and forecast cost", "Standard cost uses list prices, standard labour and normal capacity. Forecast cost uses actual planned purchases, shifts and volumes."),
-    ("Shortages", "If approved sales exceed supply in a pool, or materials run short, outputs show NOT READY. Adjust the plan; the model never cuts sales or invents purchases."),
+    ("Shortages", "If approved sales exceed supply in a pool, or materials run short, that month shows NOT READY and the overall model is NOT READY. Adjust the plan; the model never cuts sales or invents purchases."),
+    ("Payment timing", "Payment terms settle after a number of months, or after a number of days when Settlement Days is filled in. Advance Payment Months prepays an expense. Deposit Share collects part of a sale early."),
+    ("Expense terms and tax", "An operating cost or asset with no Payment Terms ID is paid in the same month, and one with no Tax Treatment ID carries no tax."),
+    ("Income tax", "Choose tax on each profitable month, or tax on fiscal year-to-date income after losses carried forward. Enter adjustments on Income Tax Adjustments."),
+    ("Loans", "Payment Interval Months sets how often principal and interest are paid; blank means monthly. Term and grace months must be multiples of the interval. Interest accrues every month and is paid on payment months. Use the Custom method, with no interval, for other schedules."),
+    ("Opening invoices", "Opening receivables and payables can be entered as one amount on Opening Balances or invoice by invoice on Opening Invoices, but not both for the same account."),
+    ("Break-even", "Variable cost is materials, variable overhead, packaging, disposal, variable OPEX and processing fees. Abnormal loss is treated as variable; payroll and fixed overhead are fixed. Break-even is N/A when the contribution margin is not positive."),
+    ("Readiness", "A failure in one month blocks that month and any annual total that includes it. Failures that affect the whole model block every month."),
     ("Troubleshooting", "Open Model Checks, follow the link on a failed check and filter its Validation column."),
-    ("Capacity", "Each sheet has a fixed number of rows. Entries below the last row are detected and block the outputs."),
+    ("Capacity", "Each sheet has a fixed number of rows. An entry anywhere below the last row is detected and blocks the outputs."),
     ("Limits", "This is a management forecast. Tax, financing and accounting treatments need review by an accountant before external use."),
 ]
 STEPS = [("Set the forecast period and global assumptions", "asm"), ("Enter payment terms", "terms"), ("Enter tax treatments", "tax"), ("Add suppliers", "sup"),
@@ -40,7 +48,7 @@ STEPS = [("Set the forecast period and global assumptions", "asm"), ("Enter paym
          ("Add recipe versions", "rv"), ("Enter recipe inputs", "rl"), ("Add labour roles", "lab"), ("Enter wages", "wage"), ("Define cost pools", "cpool"),
          ("Enter overhead and operating costs", "oc"), ("Define physical products", "prd"), ("Define selling SKUs", "sku"), ("Fill in SKU contents", "sc"),
          ("Set selling prices", "cprice"), ("Add packaging", "pk"), ("Add activities", "act"), ("Add supply pools", "pool"), ("Add production sessions", "ses"),
-         ("Register operational keys", "opk"), ("Plan sales", "sales"), ("Plan production", "prod"), ("Plan shifts", "shift"), ("Plan purchases", "purch"),
+         ("Plan sales", "sales"), ("Plan production", "prod"), ("Plan shifts", "shift"), ("Plan purchases", "purch"),
          ("Enter opening balances", "ob"), ("Review checks", "chk"), ("Read the income statement", "pl"), ("Read the cash flow", "cf"), ("Read the balance sheet", "bs")]
 
 
@@ -61,7 +69,7 @@ def regression(m):
          ("Receivables M1", "{fp.ar#0}", 180), ("Manufacturing cost M1", "{mcogs.inc#0}", 281), ("Sold cost M1", "{mcogs.sc#0}", 229.822222), ("Disposal M1", "{mcogs.dc#0}", 41.177778),
          ("Payroll M1", "{mcogs.pay#0}", 110), ("Component cost per unit", 'SUMIF({cc.id},"RCP-SKIN-DEMO-v1",{cc.um})', .15),
          ("Strawberry standard DM", 'SUMIF({ruc.id},"RCP-STR-FIN-v1",{ruc.um})', 1), ("Strawberry standard DL", 'SUMIF({ruc.id},"RCP-STR-FIN-v1",{ruc.ul})', 1.2),
-         ("Strawberry forecast UPC", 'SUMIF({fupc.id},"OK-001",{fupc.u})', 3.1)]
+         ("Strawberry forecast UPC", 'SUMIF({fupc.id},"Base|2026-01|POOL-M1|PRD-STR",{fupc.u})', 3.1)]
     b = B(m, "reg", "DEMO Regression", "OUTPUT", "DEMO only. Compares results with the original fixture. It never affects readiness.", "One assertion", "Assertion ID", len(R))
     b.s("id", "Assertion ID", "ID").s("d", "Assertion", w=30).grp("Comparison").s("e", "Expected", "CAD").l("a", "Actual", None, "CAD").c("val", "Status", 'IF(ABS({a}-{e})<=0.01,"PASS","FAIL")', "status")
     b.done().rows = [dict(id=f"REG-{i+1:02d}", d=d, e=e, a="=" + a) for i, (d, a, e) in enumerate(R)]
@@ -81,11 +89,12 @@ def model(mode):
             assert set(r) <= set(T.col), (k, set(r) - set(T.col))
         T.rows = rows
     prod = {"Currency": "CAD", "Scen": "Base", "Class": "FORECAST", "Costing": "Periodic Weighted Average", "Hor": 36}
-    m.T["asm"].rows = [dict(id=a, cat=c, name=lab, u=u, v=d if mode == "DEMO" else prod.get(k),
-                            st=("DEMO" if mode == "DEMO" else "CONFIRMED" if k in prod else None if kind == "odate" else "TBD")) for a, k, c, lab, u, kind, o, d in ASM]
+    m.T["asm"].rows = [dict(id=a, cat=c, name=lab, typ="date" if u in ("date", "month") else "text" if u == "text" else "number", u=u, v=d if mode == "DEMO" else prod.get(k),
+                            st=("DEMO" if mode == "DEMO" else "CONFIRMED" if k in prod else None if kind in ("odate", "oratio") else "TBD")) for a, k, c, lab, u, kind, o, d in ASM]
     if mode == "DEMO":
         for r in m.T["ob"].rows:
             r.setdefault("v", 1000 if r["id"] in ("OA-CASH", "OA-EQUITY") else 0)
+    split_all(m)
     # resolve dependencies once
     for T in m.T.values():
         for i in range(T.cap if T.cap <= 60 else 2):

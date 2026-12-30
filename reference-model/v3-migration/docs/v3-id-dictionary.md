@@ -12,31 +12,30 @@
 | Entity | Prefix | Field | Created on | Referenced on |
 |---|---|---|---|---|
 | Assumption | ASM- | Assumption ID | Assumptions | Assumption Overrides |
-| Payment terms | PT- | Payment Terms ID | Payment Terms Master | Supplier Master, Sales Channel Master, Customer Master, Sales Plan, Purchase Plan |
-| Tax treatment | TAX- | Tax Treatment ID | Tax Treatment Master | Ingredients Master, Selling SKU Master, Channel Price Master, Sales Plan |
+| Payment terms | PT- | Payment Terms ID | Payment Terms Master | Supplier Master, Sales Channel Master, Customer Master, Operating Cost Master, Sales Plan, Purchase Plan, OPEX Plan, CAPEX Plan |
+| Tax treatment | TAX- | Tax Treatment ID | Tax Treatment Master | Ingredients Master, Operating Cost Master, Selling SKU Master, Channel Price Master, Sales Plan, Purchase Plan, OPEX Plan, CAPEX Plan |
 | Supplier | SUP- | Supplier ID | Supplier Master | Ingredients Master, Supplier Price Master, Purchase Plan |
 | Sales channel | CH- | Channel ID | Sales Channel Master | Customer Master, Channel Price Master, Sales Plan, OPEX Plan |
 | Customer | CUST- | Customer ID | Customer Master | Sales Plan |
 | Material | MAT- | Material ID | Ingredients Master | Supplier Price Master, Recipe Composition, Packaging Composition, Purchase Plan, Material Disposal Plan, Opening Inventory |
 | Supplier price record | PRC- | Price Record ID | Supplier Price Master | Calculation sheets |
 | Recipe | RCP- | Recipe ID | Recipe Master | Recipe Version Register, Recipe Composition, Recipe Labour Mapping, Physical Product Master |
-| Recipe version | RCP-...-vN | Recipe Version ID | Recipe Version Register | Recipe Composition |
+| Recipe version | RCP-...-vN | Recipe Version ID | Recipe Version Register | Recipe Composition, Recipe Labour Mapping |
 | Recipe line | RL- | Recipe Line ID | Recipe Composition | Calculation sheets |
 | Labour role | LAB- | Labour Role ID | Labour Master | Wage History, Standard Labour Activities, Shift Plan |
 | Wage record | WAGE- | Wage Record ID | Wage History | Calculation sheets |
 | Standard labour activity | ACT- | Standard Activity ID | Standard Labour Activities | Recipe Labour Mapping |
 | Recipe labour map | RAM- | Map ID | Recipe Labour Mapping | Calculation sheets |
 | Cost pool | POOL- | Cost Pool ID | Cost Pool Master | Operating Cost Master, Physical Product Master, Production Session Master, CAPEX Plan |
-| Operating cost | COST- | Operating Cost ID | Operating Cost Master | OPEX Plan |
-| Physical product | PRD- | Physical Product ID | Physical Product Master | SKU Composition, Packaging Composition, Operational Keys, Production Plan, Shift Plan |
+| Operating cost | COST- | Operating Cost ID | Operating Cost Master | Operating Cost Master, OPEX Plan |
+| Physical product | PRD- | Physical Product ID | Physical Product Master | SKU Composition, Packaging Composition, Production Plan, Shift Plan |
 | Selling SKU | SKU- | Selling SKU ID | Selling SKU Master | SKU Composition, Channel Price Master, Packaging Composition, Sales Plan |
 | SKU composition line | SC- | Composition ID | SKU Composition | Calculation sheets |
 | Channel price record | CP- | Channel Price ID | Channel Price Master | Calculation sheets |
 | Packaging line | PK- | Packaging Composition ID | Packaging Composition | Calculation sheets |
 | Activity | ACT- | Activity ID | Activity Master | Supply Pool Master, Sales Plan, Production Plan, Shift Plan, OPEX Plan |
-| Supply pool | POOL- | Supply Pool ID | Supply Pool Master | Operational Keys, Sales Plan, Production Plan, Shift Plan |
+| Supply pool | POOL- | Supply Pool ID | Supply Pool Master | Sales Plan, Production Plan, Shift Plan |
 | Production session | SES- | Production Session ID | Production Session Master | Production Plan, Shift Plan |
-| Operational key | OK- | Operational Key ID | Operational Keys | Calculation sheets |
 | Sales line | SP- | Sales Plan ID | Sales Plan | Calculation sheets |
 | Production line | PP- | Production Plan ID | Production Plan | Calculation sheets |
 | Shift | SH- | Shift Plan ID | Shift Plan | Calculation sheets |
@@ -47,12 +46,19 @@
 | Loan | LN- | Loan ID | Loan Terms | Loan Schedule |
 | Loan schedule line | LS- | Schedule ID | Loan Schedule | Calculation sheets |
 | Owner transaction | OF- | Owner Financing ID | Owner Financing | Calculation sheets |
-| Opening account | OA- | Account ID | Opening Balances | Calculation sheets |
+| Opening account | OA- | Account ID | Opening Balances | Opening Balance Overrides |
+| Tax rate change | TRC- | Rate Change ID | Tax Rate Changes | Calculation sheets |
+| Tax adjustment | TA- | Tax Adjustment ID | Income Tax Adjustments | Calculation sheets |
+| Investment cash flow | ICF- | Cash Flow ID | Investment Cash Flows | Calculation sheets |
+| Opening balance override | OBO- | Override ID | Opening Balance Overrides | Calculation sheets |
+| Opening invoice | OI- | Opening Invoice ID | Opening Invoices | Calculation sheets |
+| Write-off | WO- | Write-off ID | Receivable Write-offs | Calculation sheets |
 
 ## Composite keys
 
 | Key | Form | Used on |
 |---|---|---|
+| Operational Key ID | Scenario, YYYY-MM, Supply Pool ID, Physical Product ID | Product Quantity Calc, Forecast UPC, Product COGS Calc |
 | Operational grain | month index, Supply Pool ID, Physical Product ID | Product Quantity Calc |
 | Price key | Material ID + Supplier ID, or Selling SKU ID + Channel ID | Price applicability and channel price sheets |
 | Inventory grain | material row + month index | Inventory Calc |
@@ -60,7 +66,7 @@
 
 ## V2 to V3 mapping
 
-No retained V2 ID was renamed. RETAINED: 258, NEW: 9, NEW (derived from V2 Recipe ID): 7, RETIRED: 15. The full list is in `v3-id-mapping.csv`.
+No retained V2 ID was renamed. V2 operational key IDs are replaced by derived IDs, which exist only when a sales or production row uses that combination. RETAINED: 241, NEW: 21, NEW (derived from V2 Recipe ID): 7, RETIRED: 15, DERIVED: 17. The full list is in `v3-id-mapping.csv`.
 
 | V2 ID | V3 replacement | Sheet |
 |---|---|---|

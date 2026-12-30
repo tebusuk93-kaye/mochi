@@ -2,10 +2,10 @@ from calc_fin import *
 from core import R0
 
 OPS_T = ["rev", "exp", "pc", "qty", "pu", "dc", "rdm", "mrq", "inv", "pay", "oh", "mcogs"]
-FIN_T = ["ac", "oxc", "lc", "lsc", "debt", "ownc"]
+FIN_T = ["ac", "oxc", "rox", "lc", "lsc", "debt", "ownc", "tajc", "icfc", "oidc", "woc", "wc", "tx"]
 STD_T = ["pa", "muc", "wa", "sl", "rvc", "rlc", "cc", "ruc", "occ", "soh", "pkc", "supc", "scc", "ssku", "cpc"]
 # structural failures that also block the forecast
-STRUCT_T = ["pa", "wa", "rvc", "occ", "soh", "cpc"]
+STRUCT_T = ["txc_c", "pa", "wa", "rvc", "occ", "soh", "cpc"]
 
 
 def build_checks(m):
@@ -25,6 +25,8 @@ def build_checks(m):
             cond = f'({{{k}.st}}="Active")*({{{k}.scen}}=Scn_{k})'
         elif t.key in ("pa", "wa", "rvc", "cpc", "occ"):
             cond = f'({{{k}.st}}="Active")*((({{{k}.scen}}="Base")+({{{k}.scen}}=Ctl_Scen))>0)'
+        elif t.key == "oic":
+            cond = '({oinv.id}<>"")*({oinv.scen}=Ctl_OInv)'
         elif t.key == "lsc":
             continue
         elif t.key in ("muc", "supc", "ssku", "soh"):
@@ -36,14 +38,14 @@ def build_checks(m):
             pass
         diff = "+".join(f"({{{k}.{c}}}<>{{{t.key}.{c}}})" for c in fields)
         cov.append((f"COV-{len(cov)+1:02d}", S.sheet, t.sheet, " + ".join(S.col[c].hdr for c in fields), k, f"=SUMPRODUCT({cond}*((({diff}))>0))"))
-    extra = [("Sales Quantity Expansion", "Product Quantity Calc", "Scenario + Month + Supply Pool + Product", "exp", '=COUNTIFS({exp.okr},0)'),
-             ("Production Calc", "Product Quantity Calc", "Scenario + Month + Supply Pool + Product", "pc", '=COUNTIFS({pc.okr},0)'),
+    extra = [("Sales Quantity Expansion", "Product Quantity Calc", "Scenario + Month + Supply Pool + Product", "exp", '=COUNTIFS({exp.okr},0)+SUMPRODUCT(({exp.g}<>{exp.kg})*({exp.okr}>0))'),
+             ("Production Calc", "Product Quantity Calc", "Scenario + Month + Supply Pool + Product", "pc", '=COUNTIFS({pc.okr},0)+SUMPRODUCT(({pc.g}<>{pc.kg})*({pc.okr}>0))'),
              ("Product Quantity Calc", "Forecast UPC", "Operational Key ID + Month + Supply Pool + Product", "qty", '=SUMPRODUCT((({qty.id}<>{fupc.id})+({qty.i}<>{fupc.i})+({qty.pool}<>{fupc.pool})+({qty.prd}<>{fupc.prd})>0)*1)'),
              ("Forecast UPC", "Product COGS Calc", "Operational Key ID + Month + Supply Pool + Product", "fupc", '=SUMPRODUCT((({pcogs.id}<>{fupc.id})+({pcogs.i}<>{fupc.i})+({pcogs.pool}<>{fupc.pool})+({pcogs.prd}<>{fupc.prd})>0)*1)'),
              ("Revenue Calc", "Sales Margin Calc", "Sales Plan ID + Month + SKU", "rev", '=SUMPRODUCT((({rev.id}<>{sm.id})+({rev.i}<>{sm.i})+({rev.sku}<>{sm.sku})>0)*1)')]
     for a, c, g, k, f in extra:
         cov.append((f"COV-{len(cov)+1:02d}", a, c, g, k, f))
-    for k in ("terms", "tax", "sup", "chn", "cust", "rm", "lab", "sa", "act", "pool", "ses", "oinv", "sched", "ovr"):
+    for k in ("terms", "tax", "sup", "chn", "cust", "rm", "lab", "sa", "act", "pool", "ses", "sched", "ovr", "obo"):
         cov.append((f"COV-{len(cov)+1:02d}", m.T[k].sheet, "(read directly)", m.T[k].pk, k, 0))
     b = calc(m, "cov", "Coverage Check", "Confirms that every in-scope record reaches its calculation with the same identity and granularity.", "One coverage relationship", "Coverage ID", len(cov))
     b.s("id", "Coverage ID", "ID").s("src", "Source Sheet", w=26, link=True).s("dst", "Calculation Sheet", w=26, link=True).s("g", "Identity Compared", w=50)
@@ -53,8 +55,11 @@ def build_checks(m):
     for cid, a, c, g, k, f in cov:
         S = m.T[k]
         e = R0 + S.cap
-        over = f"=COUNTA('{S.sheet}'!$B${e}:${S.cols[-1].L}${e+200})" if S.cls == "DATA" else 0
-        T.rows.append({"id": cid, "src": a, "dst": c, "g": g, "cap": S.cap, "over": over, "mm": f})
+        over = f"=COUNTA('{S.sheet}'!$B${e}:${S.cols[-1].L}$1048576)" if S.cls == "DATA" else 0
+        capn = S.cap
+        if k == "exp":
+            over, capn = f"=MAX(0,{{pc.run#{cap('prod')-1}}}+{{exp.run#{cap('sales')*S4-1}}}-{cap('opk')})", cap("opk")
+        T.rows.append({"id": cid, "src": a, "dst": c, "g": g, "cap": capn, "over": over, "mm": f})
         if f == 0:
             T.cells[(len(T.rows) - 1, "mm")] = ("S", "int")
         if over == 0:
@@ -69,11 +74,11 @@ def build_checks(m):
     add("CHK-COV", "Coverage", "Every record is covered at the same identity and granularity", "Global", "SUM({cov.bad})", "cov", "Resolve the failing Coverage Check rows")
     add("CHK-DATA", "Input", "No duplicate IDs, invalid references or missing inputs", "Global", "+".join(f"SUM({{{k}.bad}})" for k in data), "mat", "Filter Validation on DATA sheets")
     add("CHK-SCN", "Input", "Every plan row uses a known scenario", "Global", "+".join(f'SUMPRODUCT(({{{k}.id}}<>"")*(COUNTIFS({{cat.cat}},"Scenario",{{cat.v}},{{{k}.scen}})=0))' for k, _ in FAMILIES), "scn", "Use a scenario from Category Master")
-    add("CHK-DEMO", "Input", "No DEMO-labelled records in a production workbook", "Global", 'IF(Ctl_Mode="DEMO",0,' + "+".join(f'COUNTIF({{{k}.ds}},"DEMO")' for k in ("mat", "rm", "lab", "prd", "sku", "tax")) + ")", "mat", "Replace DEMO records")
-    add("CHK-TBD", "Input", "No master records left with Data Status TBD", "Global", "+".join(f'COUNTIF({{{k}.ds}},"TBD")' for k in ("mat", "rm", "lab", "prd", "sku", "tax")), "mat", "Confirm or estimate the flagged records")
+    add("CHK-DEMO", "Input", "No DEMO-labelled records in a production workbook", "Global", 'IF(Ctl_Mode="DEMO",0,' + "+".join(f'COUNTIF({{{k}.ds}},"DEMO")' for k in DS_ALL) + ")", "mat", "Replace DEMO records")
+    add("CHK-TBD", "Input", "No master records left with Data Status TBD", "Global", "+".join(f'COUNTIF({{{k}.ds}},"TBD")' for k in DS_ALL), "mat", "Confirm or estimate the flagged records")
     for k in STRUCT_T:
         add(f"CHK-{k.upper()}", "Input", f"{m.T[k].sheet}: no failures", "Global", f"SUM({{{k}.bad}})", k, "Fix the flagged rows")
-    add("CHK-OPEN", "Financial", "Opening balances complete and balanced", "Finance", "SUM({obc.bad})+IF(ABS(SUM({obc.sv}))>0.01,1,0)", "obc", "Correct Opening Balances")
+    add("CHK-OPEN", "Financial", "Opening balances complete and balanced", "Finance", "SUM({obc.bad})+SUM({oic.bad})+IF(ABS(SUM({obc.sv}))>0.01,1,0)", "obc", "Correct Opening Balances")
     for k in OPS_T:
         add(f"CHK-{k.upper()}", "Operations", f"{m.T[k].sheet}: no failures", "Operations", f"SUM({{{k}.bad}})", k, "Fix the flagged rows")
     for k in ("prq",):
@@ -86,20 +91,28 @@ def build_checks(m):
     add("CHK-CASH", "Funding", "Closing cash stays at or above the minimum desired cash", "Advisory", "COUNTIF({fund.gap},\">0.005\")", "fund", "Review Funding Analysis", "WARNING")
     add("CHK-EST", "Input", "No estimated assumptions", "Advisory", 'COUNTIF({asm.st},"ESTIMATED")', "asm", "Confirm estimates", "WARNING")
     add("CHK-DAILY", "Operations", "Daily feasibility verified for every supply pool", "Advisory", 'COUNTIFS({pool.gran},"Month (approximation)",{pool.st},"Active")', "pool", "Use daily pools for daily verification", "INFORMATIONAL")
-    add("CHK-BRIDGE", "Reconciliation", "Channel, activity and SKU revenue reconcile to company revenue", "Operations",
-        "+".join(f"IF(ABS(SUM({{{k}.raw}})-SUM({{sm.rev}}))>0.01,1,0)" for k in ("chp", "acp", "skp")), "chp", "Inspect profitability sheets")
+    add("CHK-BRIDGE", "Reconciliation", "Channel, activity and SKU revenue and direct cost reconcile to company totals", "Operations",
+        "+".join(f"IF(ABS(SUM({{{k}.raw}})-SUM({{sm.rev}}))>0.01,1,0)+IF(ABS(SUM({{{k}.rawd}})-SUM({{sm.dc}}))>0.01,1,0)" for k in ("chp", "acp", "skp")), "chp", "Inspect profitability sheets")
 
-    b = monthly(m, "mr", "Monthly Readiness", "Failures by month and the readiness gates used by every output.")
-    b.grp("Failures").l("g", "Global Failures", 'SUMIF({chk.dom},"Global",{chk.nf})', "count")
-    b.l("of", "Operations Failures", "+".join(ms(k, "bad") for k in OPS_T + ["prq"]), "count").l("ff", "Finance Failures", "+".join(ms(k, "bad") for k in ("oxc", "lsc", "debt", "ownc", "fp")), "count")
-    b.grp("Gates").c("ops", "Operations Ready", 'IF(SUMIF({chk.dom},"Global",{chk.nf})+SUMIF({chk.dom},"Operations",{chk.nf})=0,1,0)', "0/1").c("fin", "Finance Ready", 'IF(AND({ops}=1,SUMIF({chk.dom},"Finance",{chk.nf})=0),1,0)', "0/1")
-    b.c("std", "Standard Cost Ready", 'IF(SUMIF({chk.dom},"Global",{chk.nf})+SUMIF({chk.dom},"Standard",{chk.nf})=0,1,0)', "0/1")
-    b.c("val", "Month Status", 'IF({i}>Ctl_Hor,"N/A",IF({of}+{ff}+{g}>0,"FAIL",IF({fin}=1,"READY","BLOCKED")))', "status").done()
-    m.names.update(Rdy_Ops=("mr", "ops", 0), Rdy_Fin=("mr", "fin", 0), Rdy_Std=("mr", "std", 0))
+    b = monthly(m, "mr", "Monthly Readiness", "Readiness of each month. Failures in a month block that month; failures with no month in the horizon block every month.")
+    dom = lambda d: f'SUMIF({{chk.dom}},"{d}",{{chk.nf}})'
+    b.grp("Failures").l("g", "Global Failures", dom("Global"), "count")
+    b.l("of", "Operations Failures", "+".join(ms(k, "bad") for k in OPS_T + ["prq"]), "count").l("ff", "Finance Failures", "+".join(ms(k, "bad") for k in FIN_T if "i" in m.T[k].col) + "+" + ms("fp", "bad"), "count")
+    b.l("oa", "All Operations Failures", dom("Operations"), "count").l("fa", "All Finance Failures", dom("Finance"), "count").l("sa", "Standard Cost Failures", dom("Standard"), "count")
+    b.c("ou", "Unassigned Operations Failures", '{oa}-SUMIF({i*},"<="&Ctl_Hor,{of*})', "count").c("fu", "Unassigned Finance Failures", '{fa}-SUMIF({i*},"<="&Ctl_Hor,{ff*})', "count")
+    b.grp("Gates").c("ops", "Operations Ready", "IF({g}+{of}+{ou}=0,1,0)", "0/1").c("fin", "Finance Ready", "IF(AND({ops}=1,{ff}+{fu}=0),1,0)", "0/1")
+    b.c("std", "Standard Cost Ready", "IF({g}+{sa}=0,1,0)", "0/1")
+    b.c("aops", "Overall Operations Ready", "IF({g}+{oa}=0,1,0)", "0/1").c("afin", "Overall Finance Ready", "IF(AND({aops}=1,{fa}=0),1,0)", "0/1")
+    b.c("val", "Month Status", 'IF({i}>Ctl_Hor,"N/A",IF({of}+{ff}>0,"FAIL",IF({fin}=1,"READY","BLOCKED")))', "status").done()
+    m.names.update(Rdy_Ops=("mr", "aops", 0), Rdy_Fin=("mr", "afin", 0), Rdy_Std=("mr", "std", 0))
 
     b = B(m, "chk", "Model Checks", "OUTPUT", "Live integrity checks. No fixture expectations are tested here.", "One check", "Check ID", len(C))
     b.s("id", "Check ID", "ID", w=16).s("cat", "Category").s("d", "Description", w=60).s("dom", "Domain").s("sev", "Severity")
     b.grp("Result").l("f", "Failures", None, "count").c("nf", "Counted Failures", "IF(ISNUMBER({f}),{f},1)", "count")
+    b.s("tol", "Tolerance", w=14)
+    TOL = {"CHK-OPEN": "0.01 CAD", "CHK-MCOGS": "0.01 CAD", "CHK-FP": "0.01 CAD", "CHK-BRIDGE": "0.01 CAD", "CHK-LC": "0.01 CAD", "CHK-DEBT": "0.01 CAD", "CHK-CASH": "0.005 CAD"}
+    for c in C:
+        c["tol"] = TOL.get(c["id"], "0 failures")
     b.c("val", "Status", 'IF({nf}=0,"PASS",IF({sev}="INFORMATIONAL","NOT EVALUATED","FAIL"))', "status").grp("Guidance").s("src", "Source", w=26, link=True).s("fix", "Recommended Correction", w=36)
     b.done().rows = C
 
@@ -108,7 +121,7 @@ def G(x, g="Rdy_Fin"):
     return f'IF({g}=1,{x},"NOT READY")'
 
 
-PL = [("rev", "Total Revenue", "pt", "rev"), ("sdm", "Sold Direct Materials", "mcogs", "sdm"), ("sdl", "Sold Direct Labour", "mcogs", "sdl"), ("soh", "Sold Manufacturing Overhead", "mcogs", "soh"),
+PL = [("orev", "Opening Deferred Revenue Earned", "mcogs", "orev"), ("rev", "Total Revenue", "pt", "rev"), ("sdm", "Sold Direct Materials", "mcogs", "sdm"), ("sdl", "Sold Direct Labour", "mcogs", "sdl"), ("soh", "Sold Manufacturing Overhead", "mcogs", "soh"),
       ("spk", "Sold Production Packaging", "mcogs", "spk"), ("sc", "Sold Manufacturing Cost", "mcogs", "sc"), ("dc", "Unsold Disposal", "mcogs", "dc"), ("ab", "Abnormal Loss", "mcogs", "ab"),
       ("uf", "Unallocated Fixed Overhead", "mcogs", "uf"), ("up", "Unallocated Payroll", "mcogs", "up"), ("ub", "Unabsorbed Manufacturing Cost", "mcogs", "ub"), ("sp", "Sale Packaging", "mcogs", "sp"),
       ("mdsp", "Material Disposal", "mcogs", "mdsp"), ("cogs", "Total COGS", "pt", "cogs"), ("gp", "Gross Profit", "pt", "gp"), ("gm", "Gross Margin", None, ("gp", "rev")),
@@ -120,9 +133,9 @@ PL = [("rev", "Total Revenue", "pt", "rev"), ("sdm", "Sold Direct Materials", "m
 
 def build_out(m):
     FP = m.T["fp"]
-    cfk = ["oc", "ni", "da", "am", "gla", "dar", "dpar", "dinv", "dap", "dtax", "cfo", "capex", "proc", "cfi", "dr", "prin", "dfee", "con", "dis", "cff", "ncc", "cash"]
+    cfk = ["oc", "ni", "da", "am", "gla", "dar", "dpar", "dinv", "dpre", "dap", "dapy", "dacc", "dint", "ddfr", "dtax", "cfo", "capex", "proc", "cfi", "dr", "prin", "dfee", "con", "dis", "cff", "ncc", "cash"]
     CF = [(k, FP.col[k].hdr, "fp", k) for k in cfk]
-    bsk = ["cash", "ar", "par", "rinv", "pkinv", "ca", "gfa", "ad", "nfa", "df", "ta", "ap", "cpay", "st", "itp", "cur", "cl", "ltd", "tl", "eq", "re", "te", "tle", "diff"]
+    bsk = ["cash", "ar", "par", "rinv", "pkinv", "pre", "ca", "gfa", "ad", "nfa", "df", "ta", "ap", "apy", "acc", "ip", "dfr", "cpay", "st", "itp", "cur", "cl", "ltd", "tl", "eq", "re", "te", "tle", "diff"]
     BS = [(k, "Cash" if k == "cash" else FP.col[k].hdr, "fp", k) for k in bsk]
 
     def stmt(key, name, lines, mode):
@@ -161,46 +174,47 @@ def build_out(m):
                     T.cells[(i, p)] = ("C", "pct")
                 else:
                     x = f'IF({{chn.id#{c}}}="",0,SUMIFS({{rev.rev}},{{rev.chn}},{{chn.id#{c}}},{{rev.i}},{j+1}))' if t == "ch" else f"{{{t}.{c}#{j}}}"
-                    r[p] = f'=IF({{{p}#0}}="","",{G(x)})'
+                    r[p] = f'=IF({{{p}#0}}="","",{G(x, "{mr.fin#%d}" % j)})'
             T.rows.append(r)
         # annual
-        b = B(m, key + "a", name + " Annual", "OUTPUT", f"Annual {name.lower()}. Flows are summed; balances use the period end.", "One line item; fiscal years across", "Line Item", len(rows) + 1)
+        b = B(m, key + "a", name + " Annual", "OUTPUT", f"Annual {name.lower()}. Flows are summed; balances use the period end.", "One line item; fiscal years across", "Line Item", len(rows) + 4)
         b.grp("Statement").s("sec", "Section", w=16).l("li", "Line Item", None, w=32).s("u", "Unit")
         b.grp("Fiscal Years")
         cols = ["y1", "y2", "y3", "y4", "all"]
         for c in cols:
             b.c(c, "Full Horizon" if c == "all" else f"Year {c[1]}", None, "CAD", w=14)
-        A = b.done(); A.freeze = 4; A.pos = {k: v + 1 for k, v in pos.items()}
-        h1, h2 = {"sec": "", "li": "Fiscal Year", "u": ""}, {"sec": "", "li": "Months Included", "u": "months"}
-        A.cells[(0, "li")] = A.cells[(1, "li")] = ("S", None)
-        rng = {}
+        A = b.done(); A.freeze = 4; A.pos = {k: v + 4 for k, v in pos.items()}
+        H5 = [{"sec": "", "li": li, "u": u} for li, u in (("Fiscal Year", ""), ("Months Included", "months"), ("First Month Index", "index"), ("Last Month Index", "index"), ("Months Ready", "months"))]
+        for q in range(5):
+            A.cells[(q, "li")] = ("S", None)
+            for c in cols:
+                A.cells[(q, c)] = ("C", "int") if q == 1 else ("L", None if q == 0 else "int")
         for n, c in enumerate(cols, 1):
             if c == "all":
                 lo, hi = "1", "MIN(36,N(Ctl_Hor))"
-                h1[c] = '="Total"'
+                H5[0][c] = '="Total"'; A.cells[(0, c)] = ("C", None); A.cells[(2, c)] = ("C", "int")
             else:
-                lo = f'MATCH({n},{{cal.fyn}},0)'
-                hi = f'MIN(MIN(36,N(Ctl_Hor)),{lo}+COUNTIF({{cal.fyn}},{n})-1)'
-                h1[c] = f'=IF(COUNTIFS({{cal.fyn}},{n},{{cal.on}},1)=0,"","FY"&INDEX({{cal.fy}},{lo}))'
-            h2[c] = f'=IF({{{c}#0}}="","",{hi}-({lo})+1)'
-            A.cells[(1, c)] = ("C", "int")
-            rng[c] = (lo, hi)
-        A.rows = [h1, h2]
+                lo = f'IFERROR(MATCH({n},{{cal.fyn}},0),1)'
+                hi = f'MAX({lo},MIN(MIN(36,N(Ctl_Hor)),{lo}+COUNTIF({{cal.fyn}},{n})-1))'
+                H5[0][c] = f'=IF(COUNTIFS({{cal.fyn}},{n},{{cal.on}},1)=0,"","FY"&INDEX({{cal.fy}},{lo}))'
+            L_, H_ = f"{{{c}#2}}", f"{{{c}#3}}"
+            H5[1][c] = f'=IF({{{c}#0}}="","",{H_}-{L_}+1)'
+            H5[2][c], H5[3][c] = "=" + lo, "=" + hi
+            H5[4][c] = f'=SUMIFS({{mr.fin}},{{mr.i}},">="&{L_},{{mr.i}},"<="&{H_})'
+        A.rows = H5
         for i, (k, h, t, c) in enumerate(rows[1:], 1):
             r = {"sec": T.rows[i]["sec"], "li": f"={{{key}.li#{i}}}", "u": T.rows[i]["u"]}
             R = f"{{{key}.p0#{i}}}:{{{key}.p35#{i}}}"
             for c2 in cols:
-                lo, hi = rng[c2]
+                lo, hi = f"{{{c2}#2}}", f"{{{c2}#3}}"
                 if t is None:
-                    a, d = (f"{{{c2}#{pos[x]+1}}}" for x in c)
+                    a, d = (f"{{{c2}#{pos[x]+4}}}" for x in c)
                     x = f'IF(NOT(ISNUMBER({d})),"NOT READY",IF({d}=0,"N/A",{a}/{d}))'
-                    A.cells[(i + 1, c2)] = ("C", "pct")
-                elif mode == "bal" or (key == "cf" and k == "cash"):
-                    x = f"INDEX({R},1,{hi})"
-                elif key == "cf" and k == "oc":
-                    x = f"INDEX({R},1,{lo})"
+                    A.cells[(i + 4, c2)] = ("C", "pct")
                 else:
-                    x = G(f"SUM(INDEX({R},1,{lo}):INDEX({R},1,{hi}))")
+                    x = f"INDEX({R},1,{hi})" if mode == "bal" or (key == "cf" and k == "cash") else f"INDEX({R},1,{lo})" if key == "cf" and k == "oc" else f"SUM(INDEX({R},1,{lo}):INDEX({R},1,{hi}))"
+                    x = f'IF({{{c2}#4}}={{{c2}#1}},{x},"NOT READY")'
+                    A.cells[(i + 4, c2)] = ("L", "CAD")
                 r[c2] = f'=IF({{{c2}#0}}="","",{x})'
             A.rows.append(r)
         return T
@@ -212,42 +226,42 @@ def build_out(m):
     # ---------------- company profitability
     b = monthly(m, "cop", "Company Profitability", "Monthly contribution margin and break-even. Payroll and fixed overhead are treated as fixed.")
     b.a = b.a[:2] + ("OUTPUT",) + b.a[3:]
-    o = lambda k, h, x, u="CAD": b.l(k, h, f'IF({{i}}>Ctl_Hor,"",{G(x)})', u)
-    oc = lambda k, h, x, u="CAD": b.c(k, h, (lambda i, x=x: f'IF({{i}}>Ctl_Hor,"",{G(x(i))})') if callable(x) else f'IF({{i}}>Ctl_Hor,"",{G(x)})', u)
-    b.grp("Gross Profit"); o("rev", "Validated Revenue", "{mcogs.rev@0}"); o("cogs", "Total COGS", "{mcogs.cogs@0}"); o("dc", "Disposal Cost", "{mcogs.dc@0}"); o("sp", "Sale Packaging", "{mcogs.sp@0}")
-    o("dir", "Direct Cost", "{mcogs.sc@0}+{mcogs.sp@0}"); o("gp", "Gross Profit", "{pt.gp@0}"); oc("gm", "Gross Margin", 'IF({rev}=0,"N/A",{gp}/{rev})', "%")
-    b.grp("Contribution"); o("fee", "Processing Fees", "{mox.fee@0}"); o("var", "Variable Cost", "{mcogs.var@0}+{mox.var@0}"); oc("cm", "Contribution Margin", "{rev}-{var}"); oc("cmr", "Contribution Margin Ratio", 'IF({rev}=0,"N/A",{cm}/{rev})', "%")
-    b.grp("Fixed Costs"); o("fpay", "Fixed Payroll", "{mcogs.pay@0}"); o("ffoh", "Fixed Manufacturing Overhead", "{mcogs.fix@0}-{mcogs.pay@0}"); o("fox", "Fixed OPEX", "{mox.ox@0}-{mox.var@0}")
-    oc("fix", "Fixed Cost Base", "{fpay}+{ffoh}+{fox}"); oc("be", "Break-even Revenue", 'IF(N({cmr})<=0,"N/A",{fix}/{cmr})'); o("ebit", "EBIT", "{pt.ebit@0}")
+    o = lambda k, h, x, u="CAD": b.l(k, h, f'IF({{i}}>Ctl_Hor,"",{G(x, "{mr.fin@0}")})', u)
+    oc = lambda k, h, x, u="CAD": b.c(k, h, (lambda i, x=x: f'IF({{i}}>Ctl_Hor,"",{G(x(i), "{mr.fin@0}")})') if callable(x) else f'IF({{i}}>Ctl_Hor,"",{G(x, "{mr.fin@0}")})', u)
+    b.grp("Gross Profit").l("drev", "Draft Revenue", 'IF({i}>Ctl_Hor,"",{mcogs.rev@0})', "CAD"); o("rev", "Validated Revenue", "{mcogs.rev@0}"); oc("grw", "Revenue Growth", roll('"N/A"', 'IF(N({rev@-1})=0,"N/A",{rev}/{rev@-1}-1)'), "%"); o("cogs", "Total COGS", "{mcogs.cogs@0}"); o("dc", "Disposal Cost", "{mcogs.dc@0}"); o("sp", "Sale Packaging", "{mcogs.sp@0}")
+    o("dir", "Direct Cost", "{anl.dir@0}"); o("gp", "Gross Profit", "{pt.gp@0}"); oc("gm", "Gross Margin", 'IF({rev}=0,"N/A",{gp}/{rev})', "%")
+    b.grp("Contribution"); o("fee", "Processing Fees", "{mox.fee@0}"); o("var", "Variable Cost", "{anl.var@0}"); oc("cm", "Contribution Margin", "{rev}-{var}"); oc("cmr", "Contribution Margin Ratio", 'IF({rev}=0,"N/A",{cm}/{rev})', "%")
+    b.grp("Fixed Costs"); o("fpay", "Fixed Payroll", "{mcogs.pay@0}"); o("ffoh", "Fixed Manufacturing Overhead", "{anl.ffoh@0}"); o("fox", "Fixed OPEX", "{anl.fox@0}")
+    oc("fix", "Fixed Cost Base", "{fpay}+{ffoh}+{fox}"); oc("be", "Break-even Revenue", 'IF(N({cmr})<=0,"N/A",{fix}/{cmr})'); o("ebitda", "EBITDA", "{pt.ebitda@0}"); o("ebit", "EBIT", "{pt.ebit@0}"); o("ni", "Net Income", "{fp.ni@0}"); oc("nm", "Net Margin", 'IF({rev}=0,"N/A",{ni}/{rev})', "%")
     oc("rc", "Reconciliation Difference", "{cm}-{fix}-{pt.dep@0}-{ebit}")
-    b.grp("Validation").c("val", "Status", 'IF({i}>Ctl_Hor,"N/A",IF(Rdy_Fin=0,"NOT READY",IF(ABS({rc})>0.01,"FAIL","OK")))', "status").done()
+    b.grp("Validation").c("val", "Status", 'IF({i}>Ctl_Hor,"N/A",IF({mr.fin@0}=0,"NOT READY",IF(ABS({rc})>0.01,"FAIL","OK")))', "status").done()
 
     # ---------------- dimensional profitability
     W = (("i", '">="&Ctl_AF'), ("i", '"<="&Ctl_AT'))
     tot_rev = sumifs("sm", "rev", *W)
-    shared = f"({sumifs('mcogs','cogs',*W)}-{sumifs('sm','var',*W)}-{sumifs('sm','sp',*W)}+{sumifs('mox','ox',*W)}-{sumifs('mox','fee',*W)})"
 
     def dim(key, sheet, src, dimk, extra_fixed=None):
         S = m.T[src]
-        b = B(m, key, sheet, "OUTPUT", "Profitability for the analysis window on Assumptions. Shared fixed costs are allocated by revenue share.", S.gran, S.pk, S.cap, src=src)
+        b = B(m, key, sheet, "OUTPUT", "Profitability for the analysis window on Assumptions. Shared fixed costs follow the allocation method on Assumptions.", S.gran, S.pk, S.cap, src=src)
         b.l("id", S.col["id"].hdr, f'IF({{{src}.id@0}}="","",{{{src}.id@0}})', "ID"); b.gate = "id"
         b.l("name", S.col["name"].hdr, f'{{{src}.name@0}}&""')
         s = lambda c: sumifs("sm", c, (dimk, "{id}"), *W)
         o = lambda k, h, x, u="CAD": b.l(k, h, G(x), u)
         oc = lambda k, h, x, u="CAD": b.c(k, h, G(x), u)
         if key == "skp":
-            b.grp("Standard").l("std", "Standard SKU Cost", 'IF({ssku.bad@0}=0,{ssku.t@0},"INCOMPLETE")', "CAD/SKU")
+            b.grp("Standard").l("std", "Standard SKU Cost", 'IF({ssku.bad@0}=0,{ssku.t@0},"INCOMPLETE")', "CAD/SKU").l("rpr", "Reference Channel Price", "{ssku.rpr@0}", "CAD/SKU")
         b.grp("Forecast"); o("q", "Sales Qty", s("aq"), "SKUs"); o("rev", "Revenue", s("rev")); o("sc", "Sold Manufacturing Cost", s("sc")); o("sp", "Sale Packaging", s("sp")); o("dc", "Direct Cost", s("dc"))
         oc("gp", "Gross Profit", "{rev}-{dc}"); oc("gm", "Gross Margin", 'IF({rev}=0,"N/A",{gp}/{rev})', "%")
         b.grp("Contribution"); o("cm", "Contribution Margin", s("cm"))
         if extra_fixed:
-            fx = lambda crit: "(" + sumifs("oxc", "amt", *crit, *W) + "-" + sumifs("oxc", "var", *crit, *W) + ")"
-            o("fx", "Direct Fixed Cost", fx(((dimk, "{id}"),))); oc("c2", "Contribution after Direct Fixed", "{cm}-{fx}")
-            pool_ = f"({shared}-{fx(((dimk, chr(34)+'?*'+chr(34)),))})"
+            o("fx", "Direct Fixed Cost", sumifs("oxc", "fxa", (dimk, "{id}"), *W)); oc("c2", "Contribution after Direct Fixed", "{cm}-{fx}")
+            pool_ = sumifs("anl", "p" + dimk, *W)
         else:
-            oc("c2", "Contribution after Direct Fixed", "{cm}"); pool_ = shared
-        o("sh", "Allocated Shared Fixed Cost", f"IF({tot_rev}=0,0,{pool_}*{{rev}}/{tot_rev})"); oc("fa", "Fully Allocated Profit", "{c2}-{sh}")
-        b.grp("Validation").l("raw", "Ungated Revenue for Reconciliation", f"SUMIF({{sm.{dimk}}},{{id}},{{sm.rev}})", "CAD").c("val", "Status", 'IF(Rdy_Fin=1,"OK","NOT READY")', "status").done()
+            oc("c2", "Contribution after Direct Fixed", "{cm}"); pool_ = sumifs("anl", "shf", *W)
+        o("pool", "Shared Fixed Cost Pool", pool_); o("trev", "Company Revenue", tot_rev); o("meth", "Allocation Method", "Ctl_Alloc", "text")
+        oc("sh", "Allocated Shared Fixed Cost", 'IF(OR({trev}=0,{meth}<>"Revenue share"),0,{pool}*{rev}/{trev})'); oc("fa", "Fully Allocated Profit", "{c2}-{sh}")
+        oc("un", "Unallocated Shared Cost (company total)", 'IF(OR({trev}=0,{meth}<>"Revenue share"),{pool},0)')
+        b.grp("Validation").l("raw", "Ungated Revenue for Reconciliation", f"SUMIF({{sm.{dimk}}},{{id}},{{sm.rev}})", "CAD").l("rawd", "Ungated Direct Cost for Reconciliation", f"SUMIF({{sm.{dimk}}},{{id}},{{sm.dc}})", "CAD").c("val", "Status", 'IF(Rdy_Fin=1,"OK","NOT READY")', "status").done()
 
     dim("skp", "SKU Profitability", "sku", "sku")
     dim("chp", "Channel Profitability", "chn", "chn", True)
@@ -267,35 +281,37 @@ def build_out(m):
     # ---------------- funding
     b = monthly(m, "fund", "Funding Analysis", "Funding gap against the minimum desired cash. The gap is analysis only and adds no funding.")
     b.a = b.a[:2] + ("OUTPUT",) + b.a[3:]
-    o = lambda k, h, x, u="CAD": b.l(k, h, f'IF({{i}}>Ctl_Hor,"",{G(x)})', u)
-    oc = lambda k, h, x, u="CAD": b.c(k, h, (lambda i, x=x: f'IF({{i}}>Ctl_Hor,"",{G(x(i))})') if callable(x) else f'IF({{i}}>Ctl_Hor,"",{G(x)})', u)
+    o = lambda k, h, x, u="CAD": b.l(k, h, f'IF({{i}}>Ctl_Hor,"",{G(x, "{mr.fin@0}")})', u)
+    oc = lambda k, h, x, u="CAD": b.c(k, h, (lambda i, x=x: f'IF({{i}}>Ctl_Hor,"",{G(x(i), "{mr.fin@0}")})') if callable(x) else f'IF({{i}}>Ctl_Hor,"",{G(x, "{mr.fin@0}")})', u)
     b.grp("Cash")
     for k in ("oc", "cfo", "cfi", "cff", "cash"):
         o(k, FP.col[k].hdr, f"{{fp.{k}@0}}")
     oc("low", "Lowest Cash to Date", "MIN({cash^})"); oc("burn", "Cash Burn", "MAX(0,-{cfo})"); oc("run", "Runway Months", 'IF({burn}=0,"N/A",MAX(0,{cash})/{burn})', "months")
-    o("wcap", "Working Capital", "{fp.ca@0}-{fp.cl@0}")
+    o("wcap", "Working Capital", "{anl.wcap@0}")
     b.grp("Funding Gap"); o("min", "Minimum Desired Cash", "Ctl_MinCash"); oc("gap", "Funding Gap", "MAX(0,{min}-{cash})"); oc("peak", "Peak Funding Gap to Date", "MAX({gap^})")
     oc("first", "First Gap Index", roll('IF({gap}>0.005,1,0)', 'IF({first@-1}>0,{first@-1},IF({gap}>0.005,{i},0))'), "index")
-    b.grp("Debt"); o("debt", "Total Debt", "{fin.c@0}"); o("cur", "Current Debt", "{fin.cur@0}"); o("ltd", "Long-term Debt", "{fp.ltd@0}"); o("ds", "Debt Service", "{fin.p@0}+{fin.int@0}").done()
+    b.grp("Debt"); o("debt", "Total Debt", "{fin.c@0}"); o("cur", "Current Debt", "{fin.cur@0}"); o("ltd", "Long-term Debt", "{fp.ltd@0}"); o("ds", "Debt Service", "{anl.ds@0}"); o("mat", "Maturity Exposure", "{fin.p@0}")
+    b.grp("Operations"); o("sell", "Sellable Qty", ms("qty", "sq"), "physical units"); o("sold", "Sold Qty", ms("qty", "sold"), "physical units"); oc("sthr", "Production Sell-through", 'IF({sell}=0,"N/A",{sold}/{sell})', "%").done()
+
+    # ---------------- investment analysis
+    b = monthly(m, "inv_a", "Investment Analysis", "Optional appraisal of the incremental cash flows entered. Month 1 is undiscounted. Results appear on the first row.")
+    b.a = b.a[:2] + ("OUTPUT",) + b.a[3:]
+    b.grp("Cash Flows").l("cnt", "Entries", "COUNT({icfc.amt})", "count")
+    b.l("cf", "Incremental Cash Flow", ms("icfc", "amt"), "CAD").c("cum", "Cumulative Cash Flow", "SUM({cf^})", "CAD")
+    b.c("pb", "Payback Marker", roll("IF({cum}<0,0,IF({cf}>0,1,0))", "IF(AND({pb@-1}=0,{cum@-1}<0,{cum}>=0),{i},{pb@-1})"), "index")
+    b.l("dr", "Annual Discount Rate", 'IF(ISNUMBER(Ctl_Disc),Ctl_Disc,"")', "%").c("mr_", "Monthly Discount Rate", 'IF({dr}="","",(1+{dr})^(1/12)-1)', "%")
+    one = lambda x: (lambda i: x if i == 0 else '""')
+    b.grp("Results").c("init", "Initial Investment", one("-SUMIF({cf*},\"<0\")"), "CAD").c("pay", "Payback Month", one('IF({cnt}=0,"NOT EVALUATED",IF({pb#35}=0,"Not recovered",{pb#35}))'), "index")
+    b.c("npv", "NPV", one('IF(OR({cnt}=0,{dr}=""),"NOT EVALUATED",{cf}+NPV({mr_},{cf#1}:{cf#35}))'), "CAD")
+    b.c("irr", "IRR per Year", one('IF({cnt}=0,"NOT EVALUATED",IFERROR((1+IRR({cf*}))^12-1,"N/A"))'), "%").done()
 
     # ---------------- ratios
-    f = lambda k, j, t="fp": f"{{{t}.{k}#{j}}}"
-    RT = [("Revenue Growth", "Revenue / prior month revenue - 1", lambda j: (f("rev", j, "pt"), f("rev", j - 1, "pt")) if j else None, "g"),
-          ("Gross Margin", "Gross profit / revenue", lambda j: (f("gp", j, "pt"), f("rev", j, "pt")), "%"),
-          ("EBITDA Margin", "EBITDA / revenue", lambda j: (f("ebitda", j, "pt"), f("rev", j, "pt")), "%"),
-          ("EBIT Margin", "EBIT / revenue", lambda j: (f("ebit", j, "pt"), f("rev", j, "pt")), "%"),
-          ("Net Margin", "Net income / revenue", lambda j: (f("ni", j), f("rev", j, "pt")), "%"),
-          ("Return on Assets", "Monthly net income / closing assets", lambda j: (f("ni", j), f("ta", j)), "%"),
-          ("Return on Equity", "Monthly net income / closing equity", lambda j: (f("ni", j), f("te", j)), "%"),
-          ("Current Ratio", "Current assets / current liabilities", lambda j: (f("ca", j), f("cl", j)), "x"),
-          ("Quick Ratio", "(Cash + receivables) / current liabilities", lambda j: (f"({f('cash',j)}+{f('ar',j)}+{f('par',j)})", f("cl", j)), "x"),
-          ("Cash Ratio", "Cash / current liabilities", lambda j: (f("cash", j), f("cl", j)), "x"),
-          ("Working Capital", "Current assets - current liabilities", lambda j: f"{f('ca',j)}-{f('cl',j)}", "CAD"),
-          ("Debt / Equity", "Total debt / equity", lambda j: (f("c", j, "fin"), f("te", j)), "x"),
-          ("Debt / Assets", "Total debt / total assets", lambda j: (f("c", j, "fin"), f("ta", j)), "x"),
-          ("Interest Coverage", "EBIT / interest", lambda j: (f("ebit", j, "pt"), f("int", j, "pt")), "x"),
-          ("DSCR", "(Cash from operations + interest) / (principal + interest)", lambda j: (f"({f('cfo',j)}+{f('int',j,'fin')})", f"({f('p',j,'fin')}+{f('int',j,'fin')})"), "x")]
-    b = B(m, "rat", "Financial Ratios", "OUTPUT", "Monthly ratios. A zero or negative denominator gives N/A.", "One ratio; months across", "Ratio", len(RT) + 1)
+    def parts(ad, u, j):
+        if u == "g":
+            return (f"{{{ad[0]}#{j}}}", f"{{{ad[1]}#{j-1}}}") if j else None
+        return f"{{{ad[0]}#{j}}}", f"{{{ad[1]}#{j}}}"
+    RT = [(n, d, lambda j, ad=ad, u=u: parts(ad, u, j), u) for n, d, ad, u in RATIOS]
+    b = B(m, "rat", "Financial Ratios", "OUTPUT", "Monthly ratios. A zero or negative denominator gives N/A.", "One ratio; months across", "Ratio", len(RT) + 2)
     b.s("r", "Ratio", w=20).s("d", "Definition", w=44).grp("Forecast Months")
     for j in range(NM):
         b.l(f"p{j}", f"M{j+1}", None, "ratio", w=11)
@@ -304,11 +320,27 @@ def build_out(m):
     for i, (n, d, fn, u) in enumerate(RT, 1):
         r = {"r": n, "d": d}
         for j in range(NM):
-            v = fn(j)
-            x = '"N/A"' if v is None else v if u == "CAD" else f'IF({v[1]}<=0,"N/A",{v[0]}/{v[1]}' + ("-1)" if u == "g" else ")")
-            r[f"p{j}"] = f'=IF({{p{j}#0}}="","",{G(x)})'
+            x = "{anl.%s#%d}" % ("wcap" if u == "CAD" else f"r{i-1}", j)
+            r[f"p{j}"] = f'=IF({{p{j}#0}}="","",{G(x, "{mr.fin#%d}" % j)})'
             T.cells[(i, f"p{j}")] = ("L", {"g": "pct", "%": "pct", "x": "x", "CAD": "CAD"}[u])
         T.rows.append(r)
+    T.rows.append({"r": "Debt Maturity Completeness", "d": "Current debt uses the full contractual schedule, including months beyond the horizon",
+                   **{f"p{j}": f'=IF({{p{j}#0}}="","",IF({{mr.fin#{j}}}=1,"COMPLETE","INCOMPLETE"))' for j in range(NM)}})
+    for j in range(NM):
+        T.cells[(len(RT) + 1, f"p{j}")] = ("L", None)
+
+    b = B(m, "ratc", "Ratio Components", "OUTPUT", "Numerator and denominator behind every ratio on Financial Ratios.", "One ratio component; months across", "Component", 2 * len(RT) + 2)
+    b.s("r", "Component", w=34).grp("Forecast Months")
+    for j in range(NM):
+        b.l(f"p{j}", f"M{j+1}", None, "CAD", w=12)
+    T = b.done(); T.freeze = 1
+    T.rows = [{"r": "Period", **{f"p{j}": f"={{cal.lab#{j}}}" for j in range(NM)}},
+              {"r": "Ratio Status", **{f"p{j}": f'=IF({{p{j}#0}}="","",IF({{mr.fin#{j}}}=1,"OK","NOT READY"))' for j in range(NM)}}]
+    for j in range(NM):
+        T.cells[(0, f"p{j}")] = T.cells[(1, f"p{j}")] = ("L", None)
+    for n, d, fn, u in RT:
+        for q, part in enumerate(("Numerator", "Denominator")):
+            T.rows.append({"r": f"{n}: {part}", **{f"p{j}": f'=IF({{p{j}#0}}="","",{G(fn(j)[q] if fn(j) else chr(34) + "N/A" + chr(34), "{mr.fin#%d}" % j)})' for j in range(NM)}})
 
     H = "MIN(36,MAX(1,N(Ctl_Hor)))"
     last = lambda t, k: f"INDEX({{{t}.{k}}},{H})"

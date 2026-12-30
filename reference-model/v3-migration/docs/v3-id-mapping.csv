@@ -17,6 +17,13 @@ Assumption,ASM-HORIZON,ASM-HORIZON,Assumptions,RETAINED
 Assumption,ASM-FYE,ASM-FYE,Assumptions,RETAINED
 Assumption,,ASM-ANALYSIS-FROM,Assumptions,NEW
 Assumption,,ASM-ANALYSIS-TO,Assumptions,NEW
+Assumption,,ASM-TAX-REG,Assumptions,NEW
+Assumption,,ASM-TAX-METHOD,Assumptions,NEW
+Assumption,,ASM-TAX-LOSS-OPEN,Assumptions,NEW
+Assumption,,ASM-TAX-LOSS-LIMIT,Assumptions,NEW
+Assumption,,ASM-PAYROLL-LAG,Assumptions,NEW
+Assumption,,ASM-ALLOC,Assumptions,NEW
+Assumption,,ASM-DISCOUNT,Assumptions,NEW
 Payment terms,,PT-CASH,Payment Terms Master,NEW
 Payment terms,,PT-NET1,Payment Terms Master,NEW
 Payment terms,,PT-SUP0,Payment Terms Master,NEW
@@ -160,23 +167,6 @@ Production session,SES-004,SES-004,Production Session Master,RETAINED
 Production session,SES-005,SES-005,Production Session Master,RETAINED
 Production session,SES-M4-01,SES-M4-01,Production Session Master,RETAINED
 Production session,SES-M4-02,SES-M4-02,Production Session Master,RETAINED
-Operational key,OK-001,OK-001,Operational Keys,RETAINED
-Operational key,OK-002,OK-002,Operational Keys,RETAINED
-Operational key,OK-003,OK-003,Operational Keys,RETAINED
-Operational key,OK-008,OK-008,Operational Keys,RETAINED
-Operational key,OK-009,OK-009,Operational Keys,RETAINED
-Operational key,OK-004,OK-004,Operational Keys,RETAINED
-Operational key,OK-005,OK-005,Operational Keys,RETAINED
-Operational key,OK-006,OK-006,Operational Keys,RETAINED
-Operational key,OK-007,OK-007,Operational Keys,RETAINED
-Operational key,OK-M4-01,OK-M4-01,Operational Keys,RETAINED
-Operational key,OK-M4-02,OK-M4-02,Operational Keys,RETAINED
-Operational key,OK-U01,OK-U01,Operational Keys,RETAINED
-Operational key,OK-U02,OK-U02,Operational Keys,RETAINED
-Operational key,OK-U03,OK-U03,Operational Keys,RETAINED
-Operational key,OK-D01,OK-D01,Operational Keys,RETAINED
-Operational key,OK-D02,OK-D02,Operational Keys,RETAINED
-Operational key,OK-D03,OK-D03,Operational Keys,RETAINED
 Sales line,SP-001,SP-001,Sales Plan,RETAINED
 Sales line,SP-002,SP-002,Sales Plan,RETAINED
 Sales line,SP-003,SP-003,Sales Plan,RETAINED
@@ -265,9 +255,14 @@ Opening account,OA-CASH,OA-CASH,Opening Balances,RETAINED
 Opening account,OA-AR,OA-AR,Opening Balances,RETAINED
 Opening account,,OA-PAR,Opening Balances,NEW
 Opening account,OA-INV,OA-INV,Opening Balances,RETAINED
+Opening account,,OA-PREP,Opening Balances,NEW
 Opening account,OA-FA,OA-FA,Opening Balances,RETAINED
 Opening account,OA-AD,OA-AD,Opening Balances,RETAINED
 Opening account,OA-AP,OA-AP,Opening Balances,RETAINED
+Opening account,,OA-ACCPAY,Opening Balances,NEW
+Opening account,,OA-ACCEXP,Opening Balances,NEW
+Opening account,,OA-DEFREV,Opening Balances,NEW
+Opening account,,OA-ACCINT,Opening Balances,NEW
 Opening account,OA-TAX,OA-TAX,Opening Balances,RETAINED
 Opening account,,OA-ITAX,Opening Balances,NEW
 Opening account,OA-DEBT,OA-DEBT,Opening Balances,RETAINED
@@ -288,3 +283,20 @@ Assumption,ASM-TAX-PURCH-REC,TAX-DEMO-0,Tax Treatment Master,RETIRED
 Assumption,ASM-BUILD-MODE,CTL-MODE,Resolved Assumptions,RETIRED
 Assumption,ASM-BURDEN-CONFIRM,ASM-005 Status,Assumptions,RETIRED
 Assumption,ASM-YIELD-CONFIRM,ASM-006 Status,Assumptions,RETIRED
+Operational key,OK-001,Base|2026-01|POOL-M1|PRD-STR,Product Quantity Calc,DERIVED
+Operational key,OK-002,Base|2026-01|POOL-M1|PRD-MAT,Product Quantity Calc,DERIVED
+Operational key,OK-003,Base|2026-01|POOL-M1|PRD-TEA,Product Quantity Calc,DERIVED
+Operational key,OK-008,Base|2026-01|POOL-M1|PRD-CUS,Product Quantity Calc,DERIVED
+Operational key,OK-009,Base|2026-01|POOL-M1|PRD-BLK,Product Quantity Calc,DERIVED
+Operational key,OK-004,Base|2026-02|POOL-M2|PRD-STR,Product Quantity Calc,DERIVED
+Operational key,OK-005,Base|2026-02|POOL-M2|PRD-MAT,Product Quantity Calc,DERIVED
+Operational key,OK-006,Base|2026-02|POOL-M2|PRD-TEA,Product Quantity Calc,DERIVED
+Operational key,OK-007,Base|2026-03|POOL-M3|PRD-STR,Product Quantity Calc,DERIVED
+Operational key,OK-M4-01,Base|2026-04|POOL-M4|PRD-STR,Product Quantity Calc,DERIVED
+Operational key,OK-M4-02,Base|2026-04|POOL-M4|PRD-MAT,Product Quantity Calc,DERIVED
+Operational key,OK-U01,Upside|2026-01|POOL-M1|PRD-STR,Product Quantity Calc,DERIVED
+Operational key,OK-U02,Upside|2026-01|POOL-M1|PRD-MAT,Product Quantity Calc,DERIVED
+Operational key,OK-U03,Upside|2026-01|POOL-M1|PRD-TEA,Product Quantity Calc,DERIVED
+Operational key,OK-D01,Downside|2026-01|POOL-M1|PRD-STR,Product Quantity Calc,DERIVED
+Operational key,OK-D02,Downside|2026-01|POOL-M1|PRD-MAT,Product Quantity Calc,DERIVED
+Operational key,OK-D03,Downside|2026-01|POOL-M1|PRD-TEA,Product Quantity Calc,DERIVED

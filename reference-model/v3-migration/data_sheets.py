@@ -18,6 +18,7 @@ CAP = {
     "tax": (10, None, "New"), "act": (40, None, "New"), "ses": (400, 400, "Matches Production Plan"),
     "disp": (50, None, "New"), "sched": (240, None, "New"), "own": (40, None, "New"), "ovr": (30, None, "New"),
     "cat": (80, None, "New"), "unit": (30, None, "New"),
+    "txc": (30, None, "New"), "tadj": (60, None, "New"), "obo": (30, None, "New"), "icf": (40, None, "New"), "oic_d": (60, None, "New"), "wo": (40, None, "New"),
 }
 
 
@@ -47,6 +48,13 @@ ASM = [
     ("ASM-FYE", "FYE", "Horizon", "Fiscal Year End Month", "month no", "fye", 0, 12),
     ("ASM-ANALYSIS-FROM", "AFrom", "Analysis", "Profitability Analysis From Month (blank = start)", "month", "odate", 0, None),
     ("ASM-ANALYSIS-TO", "ATo", "Analysis", "Profitability Analysis To Month (blank = end)", "month", "odate", 0, None),
+    ("ASM-TAX-REG", "TaxReg", "Tax", "Sales Tax Registration", "text", "reg", 0, "Registered"),
+    ("ASM-TAX-METHOD", "TaxMeth", "Tax", "Income Tax Basis", "text", "tmeth", 0, "Fiscal year with loss carryforward"),
+    ("ASM-TAX-LOSS-OPEN", "LossOpen", "Tax", "Opening Tax Loss Carryforward", "CAD", "nonneg", 1, 0),
+    ("ASM-TAX-LOSS-LIMIT", "LossLim", "Tax", "Maximum Share of Taxable Income Offset by Losses", "%", "ratio", 0, 1),
+    ("ASM-PAYROLL-LAG", "LagPay", "Labour", "Payroll Payment Lag Months", "months", "lag", 0, 0),
+    ("ASM-ALLOC", "Alloc", "Analysis", "Shared Fixed Cost Allocation", "text", "alloc", 0, "Revenue share"),
+    ("ASM-DISCOUNT", "Disc", "Analysis", "Investment Discount Rate per Year (blank = not evaluated)", "%", "oratio", 0, None),
 ]
 BASIS = ["Tax Exclusive", "Tax Inclusive"]
 LCLASS = ["Direct Production", "Indirect Manufacturing", "Selling", "Administrative"]
@@ -55,12 +63,18 @@ ODRIVER = ["Gross units", "Sessions", "Kitchen hours", "Month", "Plan input"]
 PDRIVER = ["Gross production", "Sellable production", "Physical units sold", "SKU units sold", "Orders"]
 SETTLE = ["Cash", "Customer Credit", "Processor", "Supplier Credit"]
 LOANM = ["Equal principal", "Equal payment", "Interest only", "Custom"]
+ENUMS = {"reg": ["Registered", "Not registered"], "tmeth": ["Monthly positive income", "Fiscal year with loss carryforward"], "alloc": ["Revenue share", "Leave unallocated"]}
+DS_OPT = ("price", "rv", "oc")
+DS_ALL = ("mat", "rm", "lab", "prd", "sku", "tax") + DS_OPT
+ITIMING = ["Accrue and pay in month", "Pay following month", "Pay at maturity"]
 FAMILIES = [("sales", "Sales Plan"), ("prod", "Production Plan"), ("shift", "Shift Plan"), ("purch", "Purchase Plan"),
-            ("opk", "Operational Keys"), ("oxp", "OPEX Plan"), ("asset", "CAPEX Plan"), ("loan", "Loan Terms"),
-            ("own", "Owner Financing"), ("disp", "Material Disposal Plan")]
+            ("oxp", "OPEX Plan"), ("asset", "CAPEX Plan"), ("loan", "Loan Terms"),
+            ("own", "Owner Financing"), ("disp", "Material Disposal Plan"), ("tadj", "Income Tax Adjustments"), ("icf", "Investment Cash Flows"), ("oic_d", "Opening Invoices"), ("wo", "Receivable Write-offs")]
+OINV_ACC = [("Customer AR", "OA-AR"), ("Processor Receivables", "OA-PAR"), ("Supplier AP", "OA-AP")]
 OB = [("OA-CASH", "Cash", 1, 0, 0), ("OA-AR", "Customer AR", 1, 0, 1), ("OA-PAR", "Processor Receivables", 1, 0, 1),
-      ("OA-INV", "Materials Inventory", 1, 1, 0), ("OA-FA", "Gross Fixed Assets", 1, 1, 0),
-      ("OA-AD", "Accumulated Depreciation", -1, 1, 0), ("OA-AP", "Supplier AP", -1, 0, 1),
+      ("OA-INV", "Materials Inventory", 1, 1, 0), ("OA-PREP", "Prepaid Expenses", 1, 0, 1), ("OA-FA", "Gross Fixed Assets", 1, 1, 0),
+      ("OA-AD", "Accumulated Depreciation", -1, 1, 0), ("OA-AP", "Supplier AP", -1, 0, 1), ("OA-ACCPAY", "Accrued Payroll", -1, 0, 1), ("OA-ACCEXP", "Accrued Expenses", -1, 0, 1),
+      ("OA-DEFREV", "Deferred Revenue", -1, 0, 1), ("OA-ACCINT", "Accrued Interest", -1, 1, 0),
       ("OA-TAX", "Sales Tax Payable", -1, 0, 1), ("OA-ITAX", "Income Tax Payable", -1, 0, 1),
       ("OA-DEBT", "Debt Principal", -1, 1, 0), ("OA-EQUITY", "Contributed Capital", -1, 0, 0),
       ("OA-RE", "Retained Earnings", -1, 0, 0)]
@@ -99,6 +113,9 @@ def build_data(m):
             b.i("ds", "Data Status", "enum", DSTATUS)
         else:
             b.i("st", "Status", "enum", STATUS)
+        opt = b.a[0] in DS_OPT
+        if opt:
+            b.i("ds", "Data Status", "enum", DSTATUS)
         b.i("notes", "Notes")
         if master:
             b.c("avail", "Available for New Selection", 'IF({st}="Active","Yes","No")', "enum")
@@ -109,6 +126,8 @@ def build_data(m):
         for k, h, u in b.req:
             conds.append((f'{{{k}}}=""', f"MISSING {h.upper()}"))
         conds += list(extra)
+        if opt:
+            conds.append((f'AND({{ds}}<>"",{notin("ds", DSTATUS)})', "INVALID DATA STATUS"))
         if master:
             conds.append((notin("ds", DSTATUS), "MISSING DATA STATUS"))
         b.grp("Validation")
@@ -128,11 +147,13 @@ def build_data(m):
         b.req.append(("scen", "Scenario ID", "enum"))
         if mh:
             req(b, "m", mh, "month", "Rng_month")
+        if k in ("sales", "prod", "shift", "purch", "oxp"):
+            b.i("dt", {"sales": "Transaction Date", "prod": "Production Date", "shift": "Shift Date", "purch": "Receipt Date", "oxp": "Expense Date"}[k], "date")
         return b
 
     # ---------------- assumptions
     b = B(m, "asm", "Assumptions", "DATA", "Global assumptions and scenario selection. Blank means missing; 0 means confirmed zero.", "One assumption", "Assumption ID", len(ASM))
-    b.s("id", "Assumption ID", "ID", w=24).s("cat", "Category").s("name", "Name", w=46).s("u", "Unit")
+    b.s("id", "Assumption ID", "ID", w=24).s("cat", "Category").s("name", "Name", w=46).s("typ", "Data Type").s("u", "Unit")
     b.grp("Input").i("v", "Value", "value", w=26).i("st", "Status", "enum", DSTATUS).i("notes", "Notes", w=40)
     T = b.done()
     T.celldv = []
@@ -140,7 +161,7 @@ def build_data(m):
         T.cells[(i, "v")] = ("I", {"%": "pct", "date": "date", "month": "month", "CAD": "CAD", "months": "int", "month no": "int"}.get(u))
         dv = {"scen": "Rng_scen", "entity": ["Corporate", "Pass-through"], "basis": BASIS, "hor": "int:1:36", "fye": "int:1:12",
               "lag": "int:0:12", "date": "date", "odate": "date", "ratio": "ratio", "yield": "ratio", "nonneg": "pos",
-              "class": ["DEMO", "FORECAST"], "costing": ["Periodic Weighted Average"]}.get(kind)
+              "class": ["DEMO", "FORECAST"], "costing": ["Periodic Weighted Average"], "oratio": "ratio", **ENUMS}.get(kind)
         if dv:
             T.celldv.append((f"{T.col['v'].L}{9 + i}", dv))
     b = new("ovr", "Assumption Overrides", "Scenario-specific replacements for overridable global assumptions.", "One assumption x scenario", "Assumption ID + Scenario ID")
@@ -164,14 +185,25 @@ def build_data(m):
     b = new("terms", "Payment Terms Master", "Settlement timing and processing fees for customers, processors and suppliers.", "One payment term", "Payment Terms ID")
     b.i("id", "Payment Terms ID", "ID").i("name", "Terms Name")
     b.grp("Settlement"); req(b, "type", "Settlement Type", "enum", SETTLE); req(b, "lag", "Settlement Lag Months", "months", "int:0:24")
+    b.i("days", "Settlement Days", "days", "int:0:730").i("adv", "Advance Payment Months", "months", "int:0:12")
+    b.grp("Customer Deposits").i("dp", "Deposit Share", "%", "ratio").i("dl", "Deposit Lead Months", "months", "int:1:12")
     b.grp("Processing Fees"); req(b, "fp", "Fee Percentage", "%", "ratio"); req(b, "ff", "Fixed Fee per Order", "CAD/order", "pos")
-    finish(b, extra=[(notin("type", SETTLE), "INVALID SETTLEMENT TYPE"), (neg("lag"), "INVALID LAG"), (badratio("fp"), "INVALID FEE"), (neg("ff"), "INVALID FEE")])
+    b.i("fb", "Fee Base", "enum", ["Gross invoice", "Net of tax"]).i("ftm", "Fee Settlement", "enum", ["Paid in month of sale", "Deducted at settlement"])
+    finish(b, extra=[(f'AND({{days}}<>"",{neg("days")})', "INVALID DAYS"), (f'AND({{adv}}<>"",{neg("adv")})', "INVALID ADVANCE"), ('AND(N({adv})>0,OR(N({lag})>0,N({days})>0))', "ADVANCE AND LAG CONFLICT"),
+                     (f'AND({{dp}}<>"",{badratio("dp")})', "INVALID DEPOSIT"), ('AND(N({dp})>0,N({dl})<1)', "MISSING DEPOSIT LEAD"),
+                     ('AND({fb}<>"",{fb}<>"Gross invoice",{fb}<>"Net of tax")', "INVALID FEE BASE"), ('AND({ftm}<>"",{ftm}<>"Paid in month of sale",{ftm}<>"Deducted at settlement")', "INVALID FEE SETTLEMENT"), (notin("type", SETTLE), "INVALID SETTLEMENT TYPE"), (neg("lag"), "INVALID LAG"), (badratio("fp"), "INVALID FEE"), (neg("ff"), "INVALID FEE")])
 
     b = new("tax", "Tax Treatment Master", "Sales and purchase tax rates. Enter 0 for an exempt treatment.", "One tax treatment", "Tax Treatment ID")
     b.i("id", "Tax Treatment ID", "ID").i("name", "Treatment Name")
     b.grp("Tax"); req(b, "rate", "Tax Rate", "%", "ratio"); req(b, "rec", "Recoverable Share", "%", "ratio")
     b.i("ds", "Data Status", "enum", DSTATUS)
     finish(b, extra=[(badratio("rate"), "INVALID RATE"), (badratio("rec"), "INVALID RECOVERABLE SHARE"), (notin("ds", DSTATUS), "MISSING DATA STATUS")])
+
+    b = new("txc", "Tax Rate Changes", "Effective-dated replacement rates. Enter INCOME as the target to change the income tax rate.", "One dated rate change", "Rate Change ID")
+    b.i("id", "Rate Change ID", "ID"); req(b, "tgt", "Tax Treatment ID or INCOME", "ID", w=20)
+    b.grp("Tax"); req(b, "rate", "Tax Rate", "%", "ratio"); b.i("rec", "Recoverable Share", "%", "ratio")
+    b.grp("Effectivity"); req(b, "f", "Effective From", "date"); b.i("to", "Effective To", "date")
+    finish(b, extra=[('AND({tgt}<>"INCOME",COUNTIF({tax.id},{tgt})=0)', "INVALID TARGET"), (badratio("rate"), "INVALID RATE"), (f'AND({{tgt}}<>"INCOME",{badratio("rec")})', "INVALID RECOVERABLE SHARE"), ('AND({to}<>"",{to}<{f})', "END BEFORE START")])
 
     b = new("sup", "Supplier Master", "Suppliers and their default payment terms.", "One supplier", "Supplier ID")
     b.i("id", "Supplier ID", "ID").i("name", "Supplier Name"); b.grp("Terms"); fk(b, "terms", "Payment Terms ID", "terms"); finish(b)
@@ -224,20 +256,21 @@ def build_data(m):
     b = new("sa", "Standard Labour Activities", "Standard tasks used for standard costing only.", "One standard task", "Standard Activity ID")
     b.i("id", "Standard Activity ID", "ID").i("name", "Activity Name"); b.grp("Standard"); fk(b, "lab", "Labour Role ID", "lab"); b.i("drv", "Activity Driver"); req(b, "h", "Hours per Driver Unit", "person-hours", "pos"); b.i("u", "Driver Unit")
     finish(b, extra=[(neg("h"), "INVALID HOURS")])
-    b = new("ram", "Recipe Labour Mapping", "Standard tasks required by one batch of a recipe.", "One recipe x task", "Map ID")
-    b.i("id", "Map ID", "ID"); fk(b, "rm", "Recipe ID", "rm"); fk(b, "sa", "Standard Activity ID", "sa"); b.grp("Quantity"); req(b, "q", "Driver Qty per Batch", "driver units", "pos")
+    b = new("ram", "Recipe Labour Mapping", "Standard tasks for one batch. Rows with a Recipe Version ID replace the recipe-wide rows for that version.", "One recipe or version x task", "Map ID")
+    b.i("id", "Map ID", "ID"); fk(b, "rm", "Recipe ID", "rm"); fk(b, "rv", "Recipe Version ID", "rv", False); fk(b, "sa", "Standard Activity ID", "sa"); b.grp("Quantity"); req(b, "q", "Driver Qty per Batch", "driver units", "pos")
     finish(b, extra=[(neg("q"), "INVALID QTY")])
 
     # ---------------- costs
     b = new("cpool", "Cost Pool Master", "Manufacturing overhead pools and their normal monthly capacity.", "One cost pool", "Cost Pool ID")
-    b.i("id", "Cost Pool ID", "ID", w=16).i("name", "Cost Pool Name"); b.grp("Capacity"); req(b, "type", "Pool Type", "enum", ["Overhead", "No overhead"]); b.i("u", "Driver Unit"); b.i("nc", "Normal Capacity", "driver units/month", "pos")
+    b.i("id", "Cost Pool ID", "ID", w=16).i("name", "Cost Pool Name"); b.grp("Capacity"); req(b, "type", "Pool Type", "enum", ["Overhead", "No overhead"]); b.i("u", "Driver Unit"); b.i("nc", "Normal Capacity", "driver units/month", "pos").i("ns", "Normal Sessions", "sessions/month", "pos").i("nh", "Normal Kitchen Hours", "hours/month", "pos")
     finish(b, extra=[(f'AND({{type}}="Overhead",{nonpos("nc")})', "MISSING NORMAL CAPACITY")])
     b = new("oc", "Operating Cost Master", "Overhead and operating expenses. Recurring costs apply between the effective dates.", "One operating cost", "Operating Cost ID")
     b.i("id", "Operating Cost ID", "ID", w=16).i("name", "Cost Name").i("dep", "Department", "enum", "Rng_dep")
     b.grp("Classification"); req(b, "cls", "Classification", "enum", OCLASS); req(b, "beh", "Behaviour", "enum", ["Fixed", "Variable"]); req(b, "drv", "Cost Driver", "enum", ODRIVER); b.i("u", "Driver Unit")
     b.grp("Amount"); req(b, "amt", "Amount", "CAD per driver or month", "pos", fmt="CAD"); fk(b, "cp", "Cost Pool ID", "cpool", False); req(b, "rec", "Recurrence", "enum", ["Recurring", "Plan only"])
-    b.grp("Effectivity"); req(b, "scen", "Scenario ID", "enum", "Rng_scen"); b.i("f", "Effective From", "month").i("to", "Effective To", "month")
-    finish(b, extra=[(neg("amt"), "INVALID AMOUNT"), ('AND(OR({cls}="VOH",{cls}="FOH"),{cp}="")', "MISSING COST POOL"), ('AND({rec}="Recurring",{f}="")', "MISSING EFFECTIVE FROM"),
+    b.grp("Payment and Tax"); fk(b, "terms", "Payment Terms ID", "terms", False); fk(b, "tax", "Tax Treatment ID", "tax", False)
+    b.grp("Effectivity"); req(b, "scen", "Scenario ID", "enum", "Rng_scen"); b.i("rpl", "Replaces Cost ID", "ID", lst("oc")); b.i("f", "Effective From", "month").i("to", "Effective To", "month")
+    finish(b, extra=[('AND({rpl}<>"",OR({scen}="Base",{rpl}={id},COUNTIFS({id*},{rpl},{scen*},"Base")=0))', "INVALID REPLACED COST"), ('AND({rpl}<>"",COUNTIFS({rpl*},{rpl},{scen*},{scen},{st*},"Active")>1)', "DUPLICATE REPLACEMENT"), (neg("amt"), "INVALID AMOUNT"), ('AND(OR({cls}="VOH",{cls}="FOH"),{cp}="")', "MISSING COST POOL"), ('AND({rec}="Recurring",{f}="")', "MISSING EFFECTIVE FROM"),
                      ('AND({cls}="VOH",OR({rec}<>"Recurring",AND({drv}<>"Gross units",{drv}<>"Sessions",{drv}<>"Kitchen hours")))', "INVALID VOH DRIVER"),
                      ('AND({cls}="FOH",OR({rec}<>"Recurring",{drv}<>"Month"))', "INVALID FOH DRIVER"),
                      ('AND({cls}<>"VOH",{cls}<>"FOH",{rec}="Recurring",{drv}<>"Month")', "RECURRING OPEX NEEDS MONTH DRIVER")])
@@ -270,13 +303,11 @@ def build_data(m):
     b = new("act", "Activity Master", "Events and ongoing activities.", "One activity", "Activity ID")
     b.i("id", "Activity ID", "ID").i("name", "Activity Name").i("type", "Activity Type", "enum", "Rng_acat"); b.grp("Timing"); b.i("f", "Start Date", "date").i("to", "End Date", "date"); finish(b)
     b = new("pool", "Supply Pool Master", "Supply pools: one selling day, or a labelled monthly approximation.", "One supply pool", "Supply Pool ID")
-    b.i("id", "Supply Pool ID", "ID").i("name", "Pool Name"); b.grp("Supply"); req(b, "d", "Supply Date", "date"); req(b, "gran", "Period Granularity", "enum", ["Day", "Month (approximation)"]); fk(b, "act", "Activity ID", "act", False); finish(b)
+    b.i("id", "Supply Pool ID", "ID").i("name", "Pool Name"); b.grp("Supply"); req(b, "d", "Supply Date", "date"); req(b, "gran", "Period Granularity", "enum", ["Day", "Month (approximation)"]); fk(b, "act", "Activity ID", "act", False); b.i("scen", "Scenario ID", "enum", "Rng_scen"); finish(b, extra=[('AND({scen}<>"",COUNTIFS({cat.cat},"Scenario",{cat.v},{scen})=0)', "INVALID SCENARIO")])
     b = new("ses", "Production Session Master", "Production sessions. Session counts and kitchen hours drive session-based overhead.", "One production session", "Production Session ID")
     b.i("id", "Production Session ID", "ID"); b.grp("Session"); req(b, "m", "Session Month", "month", "Rng_month"); fk(b, "cp", "Cost Pool ID", "cpool", False); b.i("cnt", "Number of Sessions", "sessions", "pos").i("h", "Kitchen Hours", "hours", "pos"); finish(b)
 
     # ---------------- plans
-    b = plan("opk", "Operational Keys", "Register of every month, supply pool and product combination used by sales or production.", "One scenario x month x pool x product", "Operational Key ID")
-    b.grp("Grain"); fk(b, "pool", "Supply Pool ID", "pool"); fk(b, "prd", "Physical Product ID", "prd"); finish(b)
 
     b = plan("sales", "Sales Plan", "Requested and approved sales.", "One sales line", "Sales Plan ID")
     b.grp("Where"); fk(b, "pool", "Supply Pool ID", "pool"); fk(b, "act", "Activity ID", "act"); fk(b, "chn", "Channel ID", "chn"); fk(b, "cust", "Customer ID", "cust", False)
@@ -293,12 +324,12 @@ def build_data(m):
     b = plan("shift", "Shift Plan", "Paid shifts. A shift with a session and no product is shared by all products of that session.", "One shift", "Shift Plan ID")
     b.grp("Where"); fk(b, "ses", "Production Session ID", "ses", False); fk(b, "pool", "Supply Pool ID", "pool", False); fk(b, "act", "Activity ID", "act", False); fk(b, "prd", "Physical Product ID", "prd", False)
     b.grp("Staffing"); fk(b, "lab", "Labour Role ID", "lab"); req(b, "e", "Employees", "people", "pos"); req(b, "h", "Paid Hours per Employee", "hours", "pos"); req(b, "rep", "Repetitions", "shifts", "pos")
-    b.grp("Overrides"); b.i("wo", "Wage Override", "CAD/hour", "pos").i("bo", "Burden Override", "%", "pos").i("co", "Classification Override", "enum", LCLASS)
-    finish(b, extra=[(neg("e"), "INVALID EMPLOYEES"), (neg("h"), "INVALID HOURS"), (nonpos("rep"), "INVALID REPETITIONS")])
+    b.grp("Overrides"); b.i("wo", "Wage Override", "CAD/hour", "pos").i("bo", "Burden Override", "%", "pos").i("co", "Classification Override", "enum", LCLASS).i("lo", "Payment Lag Override", "months", "int:0:12")
+    finish(b, extra=[(f'AND({{lo}}<>"",{neg("lo")})', "INVALID LAG"), (neg("e"), "INVALID EMPLOYEES"), (neg("h"), "INVALID HOURS"), (nonpos("rep"), "INVALID REPETITIONS")])
 
     b = plan("purch", "Purchase Plan", "Planned material purchases in purchase units.", "One purchase", "Purchase Plan ID")
     b.grp("What"); fk(b, "mat", "Material ID", "mat"); fk(b, "sup", "Supplier ID", "sup", False); req(b, "q", "Purchase Qty", "purchase units", "pos")
-    b.grp("Overrides"); b.i("po", "Unit Price Override", "CAD/purchase unit", "pos"); fk(b, "to", "Payment Terms Override ID", "terms", False)
+    b.grp("Overrides"); b.i("po", "Unit Price Override", "CAD/purchase unit", "pos"); fk(b, "to", "Payment Terms Override ID", "terms", False); fk(b, "txo", "Tax Treatment Override ID", "tax", False)
     finish(b, extra=[(neg("q"), "INVALID QTY"), (f'AND({{po}}<>"",{neg("po")})', "INVALID PRICE")])
 
     b = plan("disp", "Material Disposal Plan", "Expired or discarded raw materials and packaging.", "One disposal", "Disposal ID")
@@ -308,40 +339,58 @@ def build_data(m):
     b.grp("What"); fk(b, "oc", "Operating Cost ID", "oc"); fk(b, "act", "Activity ID", "act", False); fk(b, "chn", "Channel ID", "chn", False)
     req(b, "type", "Plan Type", "enum", ["Additional", "Replacement Override", "Confirm Recurring"])
     b.grp("Amount"); b.i("q", "Driver Qty", "driver units", "pos").i("ro", "Rate Override", "CAD/driver", "pos").i("fo", "Fixed Amount Override", "CAD", "pos")
+    b.grp("Payment and Tax"); fk(b, "to", "Payment Terms Override ID", "terms", False); fk(b, "txo", "Tax Treatment Override ID", "tax", False)
     finish(b, extra=[('AND({ro}<>"",{q}="")', "MISSING DRIVER QTY")] + [(f'AND({{{k}}}<>"",{neg(k)})', "INVALID AMOUNT") for k in ("q", "ro", "fo")])
 
     b = plan("asset", "CAPEX Plan", "New and existing fixed assets.", "One asset", "Asset ID", None)
-    b.i("name", "Asset Name").i("cat", "Category"); b.grp("Acquisition"); req(b, "org", "Asset Origin", "enum", ["New", "Existing"]); b.i("m", "Purchase Month", "month", "Rng_month"); req(b, "svc", "In-service Month", "month"); req(b, "cost", "Acquisition Cost", "CAD", "pos"); b.i("lag", "Payment Lag Months", "months", "int:0:24")
-    b.grp("Depreciation"); req(b, "res", "Residual Value", "CAD", "pos"); req(b, "life", "Useful Life Months", "months", "pos"); b.i("oad", "Opening Accumulated Depreciation", "CAD", "pos")
+    b.i("name", "Asset Name").i("cat", "Category"); b.grp("Acquisition"); req(b, "org", "Asset Origin", "enum", ["New", "Existing"]); b.i("m", "Purchase Month", "month", "Rng_month").i("dt", "Purchase Date", "date"); req(b, "svc", "In-service Month", "month"); req(b, "cost", "Acquisition Cost", "CAD", "pos"); b.i("lag", "Payment Lag Months", "months", "int:0:24"); fk(b, "terms", "Payment Terms ID", "terms", False); fk(b, "tax", "Tax Treatment ID", "tax", False)
+    b.grp("Depreciation"); b.i("dmth", "Depreciation Method", "enum", ["Straight line"]); req(b, "res", "Residual Value", "CAD", "pos"); req(b, "life", "Useful Life Months", "months", "pos"); b.i("oad", "Opening Accumulated Depreciation", "CAD", "pos")
     b.grp("Usage"); req(b, "use", "Manufacturing Usage", "%", "ratio"); fk(b, "cp", "Cost Pool ID", "cpool", False)
     b.grp("Disposal"); b.i("dm", "Disposal Month", "month").i("dp", "Disposal Proceeds", "CAD", "pos")
-    finish(b, extra=[(neg("cost"), "INVALID COST"), (neg("res"), "INVALID RESIDUAL"), (f'AND({{lag}}<>"",{neg("lag")})', "INVALID LAG"), ("{res}>{cost}", "RESIDUAL EXCEEDS COST"), (nonpos("life"), "INVALID LIFE"), (badratio("use"), "INVALID USAGE"),
+    finish(b, extra=[('AND({dmth}<>"",{dmth}<>"Straight line")', "UNSUPPORTED METHOD"), ('AND({lag}<>"",{terms}<>"")', "USE LAG OR TERMS"), (neg("cost"), "INVALID COST"), (neg("res"), "INVALID RESIDUAL"), (f'AND({{lag}}<>"",{neg("lag")})', "INVALID LAG"), ("{res}>{cost}", "RESIDUAL EXCEEDS COST"), (nonpos("life"), "INVALID LIFE"), (badratio("use"), "INVALID USAGE"),
                      ('AND({use}>0,{cp}="")', "MISSING COST POOL"), ('AND({org}="New",OR({m}="",{svc}<{m}))', "INVALID PURCHASE MONTH"), (f'AND({{org}}="Existing",{neg("oad")})', "MISSING OPENING DEPRECIATION"),
                      (f'AND({{dm}}<>"",{neg("dp")})', "MISSING DISPOSAL PROCEEDS")])
 
     b = plan("loan", "Loan Terms", "New and existing loans.", "One loan", "Loan ID", None)
     b.i("name", "Lender"); b.grp("Principal"); req(b, "org", "Loan Origin", "enum", ["New", "Existing"]); req(b, "amt", "Principal Amount", "CAD", "pos"); b.i("m", "Drawdown Month", "month", "Rng_month")
-    b.grp("Repayment"); req(b, "rate", "Annual Interest Rate", "%", "ratio"); req(b, "term", "Loan Term Months", "months", "pos"); req(b, "meth", "Repayment Method", "enum", LOANM); b.i("gr", "Principal Grace Months", "months", "pos")
+    b.grp("Repayment"); req(b, "rate", "Annual Interest Rate", "%", "ratio"); req(b, "term", "Loan Term Months", "months", "pos"); req(b, "meth", "Repayment Method", "enum", LOANM); b.i("gr", "Principal Grace Months", "months", "pos").i("fq", "Payment Interval Months", "months", "int:1:12"); b.grp("Interest"); b.i("it", "Interest Timing", "enum", ITIMING).i("oai", "Opening Accrued Interest", "CAD", "pos")
     b.grp("Fees"); req(b, "fee", "Financing Fees", "CAD", "pos"); b.i("ft", "Financing Fee Treatment", "enum", ["Expense Immediately", "Capitalize and Amortize"])
-    finish(b, extra=[(nonpos("amt"), "INVALID PRINCIPAL"), (badratio("rate"), "INVALID RATE"), (nonpos("term"), "INVALID TERM"), (notin("meth", LOANM), "INVALID METHOD"), ("N({gr})>={term}", "GRACE EXCEEDS TERM"), (f'AND({{gr}}<>"",{neg("gr")})', "INVALID GRACE"),
+    finish(b, extra=[('AND({fq}<>"",OR(NOT(ISNUMBER({fq})),{fq}<1,{fq}>12,INT(N({fq}))<>N({fq})))', "INVALID PAYMENT INTERVAL"), ('AND(N({fq})>1,OR(MOD(N({term}),MAX(1,N({fq})))<>0,MOD(N({gr}),MAX(1,N({fq})))<>0,{meth}="Custom"))', "INTERVAL DOES NOT FIT LOAN"), (f'AND({{it}}<>"",{notin("it", ITIMING)})', "INVALID INTEREST TIMING"), (f'AND({{oai}}<>"",{neg("oai")})', "INVALID ACCRUED INTEREST"), ('AND({org}="New",N({oai})>0)', "OPENING INTEREST ON NEW LOAN"), (nonpos("amt"), "INVALID PRINCIPAL"), (badratio("rate"), "INVALID RATE"), (nonpos("term"), "INVALID TERM"), (notin("meth", LOANM), "INVALID METHOD"), ("N({gr})>={term}", "GRACE EXCEEDS TERM"), (f'AND({{gr}}<>"",{neg("gr")})', "INVALID GRACE"),
                      ('AND({org}="New",{m}="")', "MISSING DRAWDOWN MONTH"), (neg("fee"), "INVALID FEE"), ('AND({fee}>0,{ft}="")', "MISSING FEE TREATMENT"), ('AND({org}="Existing",{fee}>0)', "FEES ONLY ON NEW LOANS")])
     b = new("sched", "Loan Schedule", "Contractual principal repayments for loans using the Custom method.", "One scheduled repayment", "Schedule ID")
-    b.i("id", "Schedule ID", "ID"); fk(b, "loan", "Loan ID", "loan"); b.grp("Repayment"); req(b, "m", "Scheduled Month", "month"); req(b, "amt", "Scheduled Principal", "CAD", "pos"); finish(b, extra=[(neg("amt"), "INVALID AMOUNT")])
+    b.i("id", "Schedule ID", "ID"); fk(b, "loan", "Loan ID", "loan"); b.grp("Repayment"); req(b, "m", "Scheduled Month", "month"); req(b, "amt", "Scheduled Principal", "CAD", "pos"); b.i("si", "Scheduled Interest", "CAD", "pos"); finish(b, extra=[(neg("amt"), "INVALID AMOUNT"), (f'AND({{si}}<>"",{neg("si")})', "INVALID INTEREST")])
     b = plan("own", "Owner Financing", "Owner contributions and distributions.", "One owner transaction", "Owner Financing ID", "Transaction Month")
     b.grp("Transaction"); req(b, "type", "Type", "enum", ["Contribution", "Distribution"]); req(b, "amt", "Amount", "CAD", "pos"); finish(b, extra=[(neg("amt"), "INVALID AMOUNT")])
 
-    b = sheet("oinv", "Opening Inventory", "Material stock on hand at the start of the forecast.", "One material", "Material ID")
-    b.i("id", "Material ID", "ID", lst("mat")); b.grp("Opening Stock"); b.i("q", "Opening Qty", "usable base units", "pos").i("v", "Opening Value", "CAD", "pos").i("notes", "Notes")
-    b.grp("Validation").c("val", "Validation", 'IF(COUNTA({id}:{notes})=0,"",' + chain([('OR({id}="",COUNTIF({mat.id},{id})=0)', "INVALID MATERIAL ID"), ("COUNTIF({id*},{id})>1", "DUPLICATE MATERIAL"), (neg("q"), "INVALID QTY"), (neg("v"), "INVALID VALUE"), ("AND({q}=0,{v}>0)", "VALUE WITHOUT QTY")]) + ")", "status")
+    b = plan("tadj", "Income Tax Adjustments", "Additions to (positive) or deductions from (negative) pre-tax profit to reach taxable income.", "One tax adjustment", "Tax Adjustment ID")
+    b.grp("Adjustment"); b.i("name", "Description"); req(b, "amt", "Adjustment", "CAD"); finish(b, extra=[(miss("amt"), "INVALID AMOUNT")])
+    b = plan("icf", "Investment Cash Flows", "Optional. Incremental cash flows of one investment case; outflows are negative. Does not affect the statements.", "One incremental cash flow", "Cash Flow ID")
+    b.grp("Cash Flow"); b.i("name", "Description"); req(b, "amt", "Incremental Cash Flow", "CAD"); finish(b, extra=[(miss("amt"), "INVALID AMOUNT")])
+
+    b = plan("oic_d", "Opening Invoices", "Optional invoice detail for opening receivables and payables. When used, the matching Opening Balances amount must be 0.", "One opening invoice", "Opening Invoice ID", "Settlement Month")
+    b.grp("Invoice"); req(b, "type", "Account", "enum", [a for a, _ in OINV_ACC]); b.i("name", "Counterparty"); req(b, "amt", "Amount", "CAD", "pos")
+    finish(b, extra=[(notin("type", [a for a, _ in OINV_ACC]), "INVALID ACCOUNT"), (neg("amt"), "INVALID AMOUNT")])
+    b = plan("wo", "Receivable Write-offs", "Customer receivables expected to be written off. The write-off is an operating expense and cancels the collection planned for Original Collection Month.", "One write-off", "Write-off ID")
+    b.grp("Write-off"); b.i("name", "Description"); req(b, "amt", "Amount", "CAD", "pos"); req(b, "cm", "Original Collection Month", "month"); finish(b, extra=[(neg("amt"), "INVALID AMOUNT")])
+
+    b = sheet("oinv", "Opening Inventory", "Material stock on hand at the start of the forecast. A scenario's own rows replace all Base rows.", "One material x scenario", "Material ID + Scenario ID")
+    b.i("id", "Material ID", "ID", lst("mat")); b.grp("Opening Stock"); b.i("q", "Opening Qty", "usable base units", "pos").i("v", "Opening Value", "CAD", "pos").i("asof", "As-Of Month", "month").i("scen", "Scenario ID", "enum", "Rng_scen").i("notes", "Notes")
+    b.grp("Validation").c("val", "Validation", 'IF(COUNTA({id}:{notes})=0,"",' + chain([('OR({id}="",COUNTIF({mat.id},{id})=0)', "INVALID MATERIAL ID"), ('OR({scen}="",COUNTIFS({cat.cat},"Scenario",{cat.v},{scen})=0)', "INVALID SCENARIO"), ("COUNTIFS({id*},{id},{scen*},{scen})>1", "DUPLICATE MATERIAL"), (neg("q"), "INVALID QTY"), (neg("v"), "INVALID VALUE"), ("AND({q}=0,{v}>0)", "VALUE WITHOUT QTY")]) + ")", "status")
     b.c("bad", "Failure Flag", 'IF(OR({val}="",{val}="OK"),0,1)', "0/1").done()
 
     b = B(m, "ob", "Opening Balances", "DATA", "Opening balances. Enter 0 where there is none. Accounts with detail are derived from that detail.", "One opening account", "Account ID", len(OB))
     b.s("id", "Account ID", "ID").s("name", "Account Category", w=26).s("srcn", "Source", w=22)
-    b.grp("Input").i("v", "Opening Amount", "CAD").i("lag", "Settlement Month Index", "index", "int:1:36").i("notes", "Notes", w=40)
+    b.grp("Input").i("v", "Opening Amount", "CAD").i("lag", "Settlement Month Index", "index", "int:1:36").i("st", "Status", "enum", STATUS).i("notes", "Notes", w=40)
     T = b.done()
-    srcn = {"OA-INV": "Opening Inventory", "OA-FA": "CAPEX Plan", "OA-AD": "CAPEX Plan", "OA-DEBT": "Loan Terms"}
+    srcn = {"OA-INV": "Opening Inventory", "OA-FA": "CAPEX Plan", "OA-AD": "CAPEX Plan", "OA-DEBT": "Loan Terms", "OA-ACCINT": "Loan Terms"}
     for i, (a, n, sg, der, st) in enumerate(OB):
-        T.rows.append({"id": a, "name": n, "srcn": srcn.get(a, "Entered here")})
+        T.rows.append({"id": a, "name": n, "srcn": srcn.get(a, "Entered here"), "st": "Active"})
         if der:
             T.rows[i]["v"] = "Derived"
             T.cells[(i, "v")] = ("S", None)
+            T.cells[(i, "st")] = ("S", None)
+    b = new("obo", "Opening Balance Overrides", "Scenario-specific replacements for opening balances entered on Opening Balances.", "One opening account x scenario", "Override ID")
+    b.i("id", "Override ID", "ID"); fk(b, "a", "Account ID", "ob"); req(b, "scen", "Scenario ID", "enum", "Rng_scen")
+    b.grp("Balance"); req(b, "v", "Opening Amount", "CAD"); b.i("lag", "Settlement Month Index", "index", "int:1:36")
+    finish(b, extra=[('OR({scen}="Base",COUNTIFS({cat.cat},"Scenario",{cat.v},{scen})=0)', "INVALID SCENARIO"), ('COUNTIFS({ob.id},{a},{ob.srcn},"Entered here")=0', "ACCOUNT IS DERIVED"), (miss("v"), "INVALID AMOUNT"),
+                     ('AND({st}="Active",COUNTIFS({a*},{a},{scen*},{scen},{st*},"Active")>1)', "DUPLICATE OVERRIDE")])

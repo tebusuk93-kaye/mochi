@@ -34,8 +34,11 @@ class T:
     def ready(self, yes=True):
         self.eq("Overall readiness", self.r("rdy", "v"), "READY" if yes else "NOT READY", note=str(self.r.fails()[:6]))
         if not yes:
-            self.eq("P&L blocked", self.r.fs("pl", "rev"), "NOT READY")
-            self.eq("Balance sheet blocked", self.r.fs("bs", "cash"), "NOT READY")
+            r = self.r
+            self.eq("Full-horizon P&L blocked", r("pla", "all", r.m.T["pla"].pos["rev"]), "NOT READY")
+            self.eq("Full-horizon balance sheet blocked", r("bsa", "all", r.m.T["bsa"].pos["cash"]), "NOT READY")
+            bad = [j for j in range(36) if r("mr", "val", j) in ("FAIL", "BLOCKED")]
+            self.eq("Every failed month blocked", bool(bad) and all(r.fs("pl", "rev", j) == "NOT READY" and r.fs("bs", "cash", j) == "NOT READY" for j in bad), True)
 
     def chk(self, c, e="FAIL"):
         self.eq(c, self.r.at("chk", c, "val"), e)
@@ -53,7 +56,7 @@ class T:
 
 
 def activate(b, pred):
-    for k in ("opk", "sales", "prod", "shift", "purch"):
+    for k in ("sales", "prod", "shift", "purch"):
         for r in b.rows(k):
             if r.get("scen") == "Base" and pred(r["id"]):
                 r["st"] = "Active"
@@ -63,7 +66,6 @@ def tea_month(b, n, q=10, tag=None):
     """Add an independent tea-only month: revenue 3q, COGS 0.4q + 10 payroll."""
     t, m = tag or f"X{n}", M(n)
     b.add("pool", id="POOL-" + t, name=t, d=m, gran="Day")
-    b.add("opk", id="OK-" + t, scen="Base", m=m, pool="POOL-" + t, prd="PRD-TEA")
     b.add("sales", id="SP-" + t, scen="Base", m=m, pool="POOL-" + t, act="ACT-M1", chn="CH-RETAIL", sku="SKU-TEA", rq=q, aq=q)
     b.add("prod", id="PP-" + t, scen="Base", m=m, pool="POOL-" + t, prd="PRD-TEA", q=q)
     b.add("shift", id="SH-" + t, scen="Base", m=m, pool="POOL-" + t, prd="PRD-TEA", lab="LAB-PROD", e=1, h=.5, rep=1)
@@ -93,6 +95,9 @@ def _(t):
     t.eq("Channel profitability = EBIT", sum(x for x in r.col("chp", "fa") if isinstance(x, float) or isinstance(x, int)), sum(r.col("pt", "ebit")) + sum(r.col("pt", "dep")))
     t.eq("Gross margin ratio", r("rat", "p0", r.find("rat", "r", "Gross Margin")), 86 / 374, .0001)
     t.eq("Zero-sales margin N/A", r.fs("pl", "gm", 1), "N/A")
+    t.eq("Ratio numerator", r("ratc", "p0", r.find("ratc", "r", "Gross Margin: Numerator")), 86); t.eq("Ratio denominator", r("ratc", "p0", r.find("ratc", "r", "Gross Margin: Denominator")), 374)
+    t.eq("Reference price", r.at("skp", "SKU-STR", "rpr"), 5); t.eq("FOH in sold cost", sum(x for x in r.col("scogs", "sfoh") if isinstance(x, (int, float))), 44 * 30 / 54 + 32 * 20 / 36)
+    t.eq("Bridge sale packaging", r("mcogs", "bsp"), 7); t.eq("Net margin", r("cop", "nm"), 56 / 374, 1e-4)
 
 
 @case("N02", "ID and rename", "Rename every master record")
@@ -193,8 +198,19 @@ def _(t):
         b.add("prd", id=f"PRD-{i}", name="x", rm="RCP-TEA", u="cup", meth="Batch", pol="Same-day dispose", cp="POOL-NONE", pkg="None confirmed", ds="DEMO")
     for j in range(5, 37):
         b.add("pool", id=f"POOL-M{j}", name="x", d=M(j), gran="Day")
-    keys = [(j, i) for j in range(1, 37) for i in range(6, 30)]
-    fill(b, "opk", lambda i: dict(id=f"OK-F{i}", scen="Base", m=M(keys[i][0]), pool=f"POOL-M{keys[i][1]}", prd=f"PRD-{keys[i][1]}"))
+    # 200 four-product sales lines create 797 further keys with zero quantity
+    for s in range(6):
+        b.add("sku", id=f"SKU-K{s}", name="k", u="box", tax="TAX-DEMO-0", pkg="None confirmed", ds="DEMO")
+        b.add("cprice", id=f"CP-K{s}", sku=f"SKU-K{s}", chn="CH-RETAIL", p=1, **E)
+        for c in range(4):
+            b.add("sc", id=f"SC-K{s}{c}", sku=f"SKU-K{s}", prd=f"PRD-{6 + 4 * s + c}", q=1)
+    b.add("sku", id="SKU-K6", name="k", u="box", tax="TAX-DEMO-0", pkg="None confirmed", ds="DEMO"); b.add("cprice", id="CP-K6", sku="SKU-K6", chn="CH-RETAIL", p=1, **E)
+    b.add("sc", id="SC-K60", sku="SKU-K6", prd="PRD-6", q=1)
+    combos = [(j, s) for j in range(1, 37) for s in range(6)][:199]
+    extra = [dict(id=f"SP-K{i}", scen="Base", m=M(j), pool=f"POOL-M{j}", act="ACT-M1", chn="CH-RETAIL", sku=f"SKU-K{s}", rq=0, aq=0, st="Active") for i, (j, s) in enumerate(combos)]
+    extra.append(dict(extra[0], id="SP-K199", m=M(36), pool="POOL-M36", sku="SKU-K6"))
+    b.rows("sales").extend(extra)
+    n["sales"] -= 200
     fill(b, "sales", lambda i: dict(base, id=f"SP-F{i}", pool="POOL-M1", act="ACT-M1", chn="CH-RETAIL", sku="SKU-TEA", rq=1, aq=1))
     fill(b, "prod", lambda i: dict(base, id=f"PP-F{i}", pool="POOL-M1", prd="PRD-TEA", q=2))
     fill(b, "shift", lambda i: dict(base, id=f"SH-F{i}", prd="PRD-TEA", lab="LAB-PROD", e=1, h=.05, rep=1))
@@ -207,22 +223,22 @@ def _(t):
     b.set("purch", "PU-F399", mat="MAT-39", q=g * n["rl"])
     r = t.go(); t.ready(); t.balanced()
     t.eq("Sales row 800", r("sm", "id", 799), "SP-F799"); t.eq("Expansion of row 800", r("scogs", "id", 3196), "SP-F799")
-    t.eq("Production row 400", r("la", "id", 399), "PP-F399"); t.eq("Key row 800", r("pcogs", "id", 799), "OK-F799")
+    t.eq("Production row 400", r("la", "id", 399), "PP-F399"); t.eq("Key row 800", r("pcogs", "id", 799), "Base|2028-12|POOL-M36|PRD-6")
     t.eq("Material 40 month 36", r("inv", "id", 1439), "MAT-39"); t.eq("Recipe line 100", r("mrq", "mq", 3564), g); t.eq("Packaging line 50", r("prq", "id", 1764), "PK-F49")
     t.eq("Revenue", r.fs("pl", "rev"), 374 + 3 * n["sales"]); t.eq("Payroll", r("mcogs", "pay"), 110 + n["shift"])
     t.eq("Tea receipts", r.at("inv", "MAT-TEA", "rq"), 10 + 3 * (n["purch"] - 1)); t.eq("OPEX", r.fs("pl", "ox"), 30 + n["oxp"])
     t.eq("COGS", r.fs("pl", "cogs"), 288 + n["shift"] + .2 * 2 * n["prod"] + g * n["rl"] + .2 * ((10 + n["sales"]) * (1 + n["pk"]) - 10))
 
 
-@case("N09", "Capacity boundaries", "Entry below the last row; fifth product in one SKU")
+@case("N09", "Capacity boundaries", "Entries directly below a table and on the last worksheet row; fifth product in one SKU")
 def _(t):
     b = t.b
-    b.raw.append(("sales", "B809", "SP-801"))
+    b.raw.append(("sales", "B809", "SP-801")); b.raw.append(("purch", "B1048576", "PU-FAR"))
     for s in ("SC-008", "SC-009"):
         b.set("sc", s, st="Active")
     b.add("sc", id="SC-X", sku="SKU-BOX", prd="PRD-TEA", q=1)
     r = t.go(); t.ready(False); t.chk("CHK-COV")
-    t.eq("Overflow", r("cov", "val", r.find("cov", "src", "Sales Plan")), "CAPACITY EXCEEDED"); t.eq("Fifth product", r.at("sc", "SC-X", "val"), "TOO MANY COMPONENTS")
+    t.eq("Overflow", r("cov", "val", r.find("cov", "src", "Sales Plan")), "CAPACITY EXCEEDED"); t.eq("Overflow on row 1048576", r("cov", "val", r.find("cov", "src", "Purchase Plan")), "CAPACITY EXCEEDED"); t.eq("Fifth product", r.at("sc", "SC-X", "val"), "TOO MANY COMPONENTS")
 
 
 @case("N10", "Shared session payroll", "One 5-hour shift shared by strawberry and matcha")
@@ -235,7 +251,6 @@ def _(t):
 
 def second_pool(b):
     b.add("pool", id="POOL-D2", name="Day 2", d=D(2026, 1, 2), gran="Day")
-    b.add("opk", id="OK-D2", scen="Base", m=M(1), pool="POOL-D2", prd="PRD-STR")
     b.add("prod", id="PP-D2", scen="Base", m=M(1), pool="POOL-D2", prd="PRD-STR", q=10, ab=0)
     b.set("purch", "PU-001", q=7); b.set("purch", "PU-002", q=7); b.set("purch", "PU-003", q=70); b.set("purch", "PU-004", q=70); b.set("purch", "PU-009", q=99)
 
@@ -333,7 +348,7 @@ def _(t):
 @case("N19", "Start and duration", "Two-month horizon totals from spec 11.5")
 def _(t):
     b = t.b
-    b.asm("ASM-HORIZON", 2); b.set("opk", "OK-007", st="Inactive"); b.set("oxp", "OX-003", st="Inactive")
+    b.asm("ASM-HORIZON", 2); b.set("oxp", "OX-003", st="Inactive")
     r = t.go(); t.ready()
     A = lambda s, k: r(s, "all", r.m.T[s].pos[k])
     t.eq("Revenue", A("pla", "rev"), 374); t.eq("COGS", A("pla", "cogs"), 348); t.eq("NI", A("pla", "ni"), -45.2); t.eq("Cash", A("cfa", "cash"), 1024.8)
@@ -368,9 +383,9 @@ def _(t):
     t.eq("Consumption rejected", r.at("mrq", "RL-004", "bad"), 1)
 
 
-@case("N23", "Coverage", "Same number of keys, wrong pool for one product")
+@case("N23", "Coverage", "Same number of keys, wrong grain on one derived key")
 def _(t):
-    t.b.set("opk", "OK-003", prd="PRD-CUS")
+    t.b.force[("qty", t.b.m.T["qty"].col["g"].L + "11")] = "1|POOL-M1|PRD-CUS"
     r = t.go(); t.ready(False); t.chk("CHK-COV")
     t.eq("Sales coverage", r("cov", "mm", r.find("cov", "src", "Sales Quantity Expansion")), 2)
 
@@ -459,7 +474,7 @@ def _(t):
     b = t.b
     b.set("price", "PRC-FRUIT", p=.7)
     b.add("oc", id="COST-SES", name="s", cls="VOH", beh="Variable", drv="Sessions", amt=5, cp="POOL-DAIFUKU", rec="Recurring", scen="Base", f=M(1))
-    b.set("cpool", "POOL-DAIFUKU", nc=200); b.set("prod", "PP-002", ab=4)
+    b.set("cpool", "POOL-DAIFUKU", nc=200, ns=4); b.set("prod", "PP-002", ab=4)
     b.set("prd", "PRD-TEA", meth="Made to order", pol="Made to order"); b.set("prod", "PP-003", q=None)
     b.add("sku", id="SKU-NEW", name="n", u="box", tax="TAX-DEMO-0", pkg="None confirmed", ds="DEMO"); b.add("sc", id="SC-N", sku="SKU-NEW", prd="PRD-STR", q=2)
     b.add("cprice", id="CP-N", sku="SKU-NEW", chn="CH-RETAIL", p=11.3, basis="Tax Inclusive", tax="TAX-DEMO-13", scen="Base", f=M(1))
@@ -512,9 +527,191 @@ def _(t):
     t.eq("Unallocated payroll", r.fs("pl", "up"), 110); t.eq("COGS", r.fs("pl", "cogs"), 170); t.eq("Cash", r.fs("cf", "cash"), -298)
 
 
+@case("N36", "Derived operational keys", "Keys come from own sales and inherited production, including demand without supply")
+def _(t):
+    b = t.b
+    b.asm("ASM-002", "Upside")
+    b.add("pool", id="POOL-U", name="u", d=M(2), gran="Day", scen="Upside")
+    b.add("sales", id="SP-UX", scen="Upside", m=M(2), pool="POOL-U", act="ACT-M1", chn="CH-RETAIL", sku="SKU-SET", rq=2, aq=0)
+    b.add("sales", id="SP-UY", scen="Upside", m=M(2), pool="POOL-U", act="ACT-M1", chn="CH-RETAIL", sku="SKU-TEA", rq=1, aq=0)
+    b.add("sales", id="SP-UZ", scen="Upside", m=M(2), pool="POOL-U", act="ACT-M1", chn="CH-RETAIL", sku="SKU-TEA", rq=1, aq=0, dt=M(3))
+    r = t.go(); t.ready(False)
+    keys = [k for k in r.col("qty", "id") if k]
+    t.eq("Distinct keys", len(keys), 5)
+    t.eq("Inherited supply key", keys[0], "Upside|2026-01|POOL-M1|PRD-STR")
+    t.eq("Demand-only key", r.at("qty", "Upside|2026-02|POOL-U|PRD-TEA", "unf"), 4)
+    t.chk("CHK-COV", "PASS")
+    t.eq("M1 stays ready", r.fs("pl", "rev"), 374); t.eq("M2 blocked", r.fs("pl", "rev", 1), "NOT READY"); t.eq("M3 stays ready", r.fs("cf", "cash", 2), r("fp", "cash", 2))
+    t.eq("Year 1 blocked", r("pla", "y1", r.m.T["pla"].pos["rev"]), "NOT READY"); t.eq("Year 2 ready", r("pla", "y2", r.m.T["pla"].pos["rev"]), 0)
+
+
+@case("N37", "Derived operational keys", "More than 800 derived keys")
+def _(t):
+    b = t.b
+    for i in range(6, 30):
+        b.add("prd", id=f"PRD-{i}", name="x", rm="RCP-TEA", u="cup", meth="Batch", pol="Same-day dispose", cp="POOL-NONE", pkg="None confirmed", ds="DEMO")
+        b.add("sc", id=f"SC-{i}", sku=f"SKU-{i // 4}", prd=f"PRD-{i}", q=1) if i < 28 else None
+    for s in range(1, 7):
+        b.add("sku", id=f"SKU-{s}", name="k", u="box", tax="TAX-DEMO-0", pkg="None confirmed", ds="DEMO")
+        b.add("cprice", id=f"CP-{s}", sku=f"SKU-{s}", chn="CH-RETAIL", p=1, scen="Base", f=M(1))
+        for j in range(1, 37):
+            b.add("sales", id=f"SP-{s}-{j}", scen="Base", m=M(j), pool=f"POOL-M{j}", act="ACT-M1", chn="CH-RETAIL", sku=f"SKU-{s}", rq=0, aq=0, po=1)
+    for j in range(5, 37):
+        b.add("pool", id=f"POOL-M{j}", name="x", d=M(j), gran="Day")
+    b.add("prod", id="PP-A", scen="Base", m=M(1), pool="POOL-M1", prd="PRD-28", q=0)
+    for j in range(1, 10):
+        b.add("prod", id=f"PP-B{j}", scen="Base", m=M(j), pool=f"POOL-M{j}", prd="PRD-29", q=0)
+    r = t.go(); t.ready(False)
+    i = r.find("cov", "src", "Sales Quantity Expansion")
+    t.eq("Keys beyond 800", r("cov", "over", i), 3 + 10 + 22 * 36 - 800); t.eq("Status", r("cov", "val", i), "CAPACITY EXCEEDED")
+
+
+@case("N38", "Daily dates", "Mid-month price, wage, recipe and tax changes; settlement in days")
+def _(t):
+    b = t.b; e, s = D(2026, 1, 14), D(2026, 1, 15)
+    b.set("cprice", "CP-TEA-RET", to=e); b.add("cprice", id="CP-TEA2", sku="SKU-TEA", chn="CH-RETAIL", p=4, scen="Base", f=s)
+    b.set("wage", "WAGE-PROD-1", to=e); b.add("wage", id="WAGE-2", lab="LAB-PROD", w=30, scen="Base", f=s)
+    b.set("price", "PRC-TEA", to=e); b.add("price", id="PRC-TEA2", mat="MAT-TEA", sup="SUP-DEMO", q=1, p=.5, scen="Base", f=s)
+    b.set("rv", "RCP-TEA-v1", to=e); b.add("rv", id="RCP-TEA-v2", rm="RCP-TEA", ver="v2", q=1, scen="Base", f=s)
+    b.add("rl", id="RL-V2", rv="RCP-TEA-v2", type="Material", inp="MAT-TEA", q=2, u="cup")
+    b.add("txc", id="TRC-1", tgt="TAX-DEMO-13", rate=.1, rec=1, f=s)
+    b.add("terms", id="PT-D20", name="d", type="Customer Credit", lag=0, days=20, fp=0, ff=0)
+    b.add("terms", id="PT-S45", name="d", type="Supplier Credit", lag=0, days=45, fp=0, ff=0)
+    tea_month(b, 1, 10, "LATE")
+    for k, i in (("sales", "SP-LATE"), ("prod", "PP-LATE"), ("shift", "SH-LATE"), ("purch", "PU-LATE-TEA")):
+        b.set(k, i, dt=D(2026, 1, 20))
+    b.set("sales", "SP-LATE", to="PT-D20", txo="TAX-DEMO-13"); b.set("purch", "PU-LATE-TEA", q=20, to="PT-S45")
+    r = t.go(); t.ready(); t.balanced()
+    t.eq("Early price", r.at("rev", "SP-004", "np"), 3); t.eq("Late price", r.at("rev", "SP-LATE", "np"), 4)
+    t.eq("Late wage", r.at("pay", "SH-LATE", "w"), 30); t.eq("Late version", r.at("pc", "PP-LATE", "rv"), "RCP-TEA-v2")
+    t.eq("Late purchase price", r.at("pu", "PU-LATE-TEA", "up"), .5); t.eq("Changed tax rate", r.at("rev", "SP-LATE", "ot"), 4)
+    t.eq("Collection in February", r.at("rev", "SP-LATE", "ci"), 2); t.eq("Payment in March", r.at("pu", "PU-LATE-TEA", "pi"), 3)
+
+
+@case("N39", "Working capital", "Accrued payroll and expenses, prepayments, deposits, expense and CAPEX tax, net fees")
+def _(t):
+    b = t.b
+    b.asm("ASM-PAYROLL-LAG", 1)
+    b.add("terms", id="PT-S1", name="s", type="Supplier Credit", lag=1, fp=0, ff=0)
+    b.add("terms", id="PT-ADV", name="a", type="Supplier Credit", lag=0, adv=1, fp=0, ff=0)
+    b.add("terms", id="PT-DEP", name="d", type="Customer Credit", lag=1, dp=.5, dl=1, fp=0, ff=0)
+    b.set("terms", "PT-CARD", lag=1, fb="Net of tax", ftm="Deducted at settlement"); b.set("sales", "SP-001", to="PT-CARD", ord=10)
+    b.add("tax", id="TAX-H", name="h", rate=.1, rec=.5, ds="DEMO")
+    b.set("oc", "COST-FOH-KIT", terms="PT-S1", tax="TAX-H"); b.set("oc", "COST-OPEX", terms="PT-S1")
+    b.add("oxp", id="OX-P", scen="Base", m=M(3), oc="COST-OPEX", type="Additional", fo=100, to="PT-ADV", txo="TAX-DEMO-13")
+    b.set("asset", "AST-001", terms="PT-S1", tax="TAX-H")
+    tea_month(b, 3); b.set("sales", "SP-X3", to="PT-DEP")
+    for a, v in (("OA-PREP", 10), ("OA-ACCPAY", 20), ("OA-ACCEXP", 30), ("OA-DEFREV", 40)):
+        b.set("ob", a, v=v, lag=2)
+    b.set("ob", "OA-RE", v=-80)
+    r = t.go(); t.ready(); t.balanced()
+    t.eq("COGS with overhead tax", r.fs("pl", "cogs"), 291); t.eq("Accrued payroll", r.fs("bs", "apy"), 130)
+    t.eq("Accrued expenses", r.fs("bs", "acc"), 30 + 66 + 30); t.eq("Prepaid", r.fs("bs", "pre", 1), 113)
+    t.eq("Fees on net", r.fs("pl", "fee"), 3.5); t.eq("Net processor receivable", r.fs("bs", "par"), 96.5)
+    t.eq("Deferred revenue M2", r.fs("bs", "dfr", 1), 15); t.eq("Released M3", r.fs("bs", "dfr", 2), 0)
+    t.eq("CAPEX capitalized", r.fs("bs", "gfa", 1), 63); t.eq("CAPEX payable", r.fs("bs", "cpay", 1), 63); t.eq("M3 OPEX", r.fs("pl", "ox", 2), 130)
+
+
+@case("N40", "Tax", "Fiscal-year income tax with adjustments, losses and a rate change")
+def _(t):
+    b = t.b
+    b.asm("ASM-TAX-INCOME", .2); b.asm("ASM-TAX-LOSS-OPEN", 10); b.asm("ASM-TAX-LOSS-LIMIT", .5); b.asm("ASM-FYE", 3)
+    b.add("tadj", id="TA-1", scen="Base", m=M(1), amt=4); b.add("tadj", id="TA-2", scen="Base", m=M(4), amt=400)
+    b.add("txc", id="TRC-1", tgt="INCOME", rate=.25, f=M(2))
+    r = t.go(); t.ready(); t.balanced()
+    t.eq("M1 tax after loss limit", r("tx", "it"), .2 * 50); t.eq("M2 reversal", r("tx", "it", 1), -10); t.eq("M3 carryforward", r("tx", "lc", 2), 10 + 202.4 - 60)
+    ytd = 400 - 11.1
+    t.eq("M4 losses used", r("tx", "lu", 3), 152.4); t.eq("M4 tax at new rate", r("tx", "it", 3), .25 * (ytd - 152.4))
+
+
+@case("N41", "Tax", "V2 monthly income tax basis and an unregistered business")
+def _(t):
+    b = t.b
+    b.asm("ASM-TAX-INCOME", .2); b.asm("ASM-TAX-METHOD", "Monthly positive income"); b.asm("ASM-TAX-REG", "Not registered")
+    b.set("sales", "SP-001", txo="TAX-DEMO-13"); b.set("mat", "MAT-FRUIT", tax="TAX-DEMO-13")
+    b.add("tadj", id="TA-1", scen="Base", m=M(2), amt=201.2)
+    r = t.go(); t.ready(); t.balanced()
+    t.eq("No output tax", r("tx", "ot"), 0); t.eq("Purchase tax is a cost", r.fs("pl", "cogs"), 288 + 4.68)
+    t.eq("M1 tax", r("tx", "it"), .2 * (56 - 4.68)); t.eq("M2 tax on positive month", r("tx", "it", 1), 20)
+
+
+@case("N42", "Financing", "Deferred and scheduled interest, opening accrued interest")
+def _(t):
+    b = t.b
+    b.set("loan", "LN-001", it="Pay following month")
+    b.add("loan", id="LN-E", scen="Base", name="e", org="Existing", amt=50, rate=.12, term=6, meth="Custom", fee=0, it="Pay at maturity", oai=3)
+    b.add("sched", id="LS-1", loan="LN-E", m=M(2), amt=0, si=7); b.add("sched", id="LS-2", loan="LN-E", m=M(4), amt=50)
+    b.set("ob", "OA-RE", v=-53)
+    r = t.go(); t.ready(); t.balanced()
+    t.eq("M1 accrued", r.fs("bs", "ip"), 3.5); t.eq("Scheduled interest", r.at("debt", "LN-E", "int", i=2), 7)
+    t.eq("M2 paid", r("fin", "ipd", 1), 0); t.eq("M3 paid", r("fin", "ipd", 2), 1.2)
+    t.eq("Paid at maturity", r.at("debt", "LN-E", "ipd", i=4), 3 + .5 + 7 + 1); t.eq("Debt service", r("fund", "ds", 2), 11.2); t.eq("Maturity exposure", r("fund", "mat", 2), 10)
+
+
+@case("N43", "Standard cost and overrides", "Normal session drivers, standard depreciation, per-version labour, overhead and opening overrides")
+def _(t):
+    b = t.b
+    b.asm("ASM-002", "Upside")
+    b.set("cpool", "POOL-DAIFUKU", ns=6, nh=12)
+    b.add("oc", id="COST-SES", name="s", cls="VOH", beh="Variable", drv="Sessions", amt=4, cp="POOL-DAIFUKU", rec="Recurring", scen="Base", f=M(1))
+    b.add("oc", id="COST-HR", name="h", cls="VOH", beh="Variable", drv="Kitchen hours", amt=2, cp="POOL-DAIFUKU", rec="Recurring", scen="Base", f=M(1))
+    b.add("oc", id="COST-FOH-U", name="u", cls="FOH", beh="Fixed", drv="Month", amt=36, cp="POOL-DAIFUKU", rec="Recurring", scen="Upside", rpl="COST-FOH-KIT", f=M(1), to=M(2))
+    b.add("oc", id="COST-OX-U", name="u", cls="General and Administrative", beh="Fixed", drv="Month", amt=25, rec="Recurring", scen="Upside", rpl="COST-OPEX", f=M(1), to=M(3))
+    b.set("oxp", "OX-U02", fo=None)
+    b.add("asset", id="AST-K", scen="Base", name="k", org="New", m=M(1), svc=M(1), cost=120, res=0, life=10, use=1, cp="POOL-DAIFUKU")
+    b.add("rv", id="RCP-TEA-v2", rm="RCP-TEA", ver="v2", q=1, scen="Base", f=M(6)); b.set("rv", "RCP-TEA-v1", to=D(2026, 5, 31))
+    b.add("rl", id="RL-V2", rv="RCP-TEA-v2", type="Material", inp="MAT-TEA", q=1, u="cup")
+    b.add("ram", id="RAM-V2", rm="RCP-TEA", rv="RCP-TEA-v2", sa="ACT-ASM", q=3)
+    b.add("oinv", id="MAT-CUS", q=10, v=4, scen="Upside", asof=M(1))
+    b.add("obo", id="OBO-1", a="OA-CASH", scen="Upside", v=2000); b.add("obo", id="OBO-2", a="OA-EQUITY", scen="Upside", v=2004)
+    r = t.go(); t.ready(); t.balanced()
+    t.eq("Standard VOH", r.at("soh", "POOL-DAIFUKU", "v"), .2 + 24 / 120 + 24 / 120, 1e-6); t.eq("Standard FOH", r.at("soh", "POOL-DAIFUKU", "f"), (36 + 12) / 120, 1e-6)
+    t.eq("M1 FOH replaced", r.at("oh", "POOL-DAIFUKU", "foh"), 48); t.eq("M3 FOH back to Base", r.at("oh", "POOL-DAIFUKU", "foh", i=3), 72)
+    t.eq("Plan line follows replacement", r.fs("pl", "ox"), 20); t.eq("Replaced recurring OPEX", r.fs("pl", "ox", 1), 25)
+    t.eq("v1 labour", r.at("ruc", "RCP-TEA-v1", "ul"), 1); t.eq("v2 labour", r.at("ruc", "RCP-TEA-v2", "ul"), 3)
+    t.eq("Opening cash", r.fs("cf", "oc"), 2000); t.eq("Opening inventory", r.fs("bs", "rinv"), 4)
+
+
+@case("N44", "Analysis", "Unallocated shared cost and investment appraisal")
+def _(t):
+    b = t.b
+    b.asm("ASM-ALLOC", "Leave unallocated"); b.asm("ASM-DISCOUNT", .12)
+    b.add("icf", id="ICF-1", scen="Base", m=M(1), amt=-1000)
+    for j in range(2, 14):
+        b.add("icf", id=f"ICF-{j}", scen="Base", m=M(j), amt=100)
+    r = t.go(); t.ready()
+    t.eq("Nothing allocated", r.at("chp", "CH-RETAIL", "sh"), 0)
+    t.eq("Allocated plus unallocated = EBIT", sum(x for x in r.col("chp", "fa") if isinstance(x, (int, float))) - r.at("chp", "CH-RETAIL", "un"), sum(r.col("pt", "ebit")) + sum(r.col("pt", "dep")))
+    d = 1.12 ** (1 / 12) - 1
+    t.eq("NPV", r("inv_a", "npv"), -1000 + sum(100 / (1 + d) ** j for j in range(1, 13))); t.eq("Payback", r("inv_a", "pay"), 11)
+    t.eq("IRR", r("inv_a", "irr"), (1.0292285) ** 12 - 1, 1e-4); t.eq("Sell-through", r("fund", "sthr"), 86 / 100, 1e-6)
+
+
+@case("N45", "Financing and working capital", "Quarterly loan payments, opening invoices, write-off, CAPEX purchase date, replaced OPEX")
+def _(t):
+    b = t.b
+    b.set("loan", "LN-001", term=12, gr=0, fq=3, meth="Equal payment")
+    b.add("loan", id="LN-Q", scen="Base", name="q", org="New", m=M(1), amt=120, rate=.12, term=12, gr=6, fq=6, meth="Equal principal", fee=0)
+    b.add("terms", id="PT-S20", name="d", type="Supplier Credit", lag=0, days=20, fp=0, ff=0)
+    b.set("asset", "AST-001", dt=D(2026, 2, 20), terms="PT-S20")
+    b.set("oxp", "OX-001", fo=25)
+    for i, (a, v, mo) in enumerate((("Customer AR", 40, 2), ("Customer AR", 45, 5), ("Supplier AP", 30, 3), ("Processor Receivables", 10, 40))):
+        b.add("oic_d", id=f"OI-{i}", scen="Base", m=M(mo), type=a, amt=v)
+    b.set("ob", "OA-RE", v=65)
+    b.add("wo", id="WO-1", scen="Base", m=M(2), amt=15, cm=M(5))
+    r = t.go(); t.ready(); t.balanced()
+    pmt = 120 * .03 / (1 - 1.03 ** -4)
+    t.eq("No principal between payments", r.at("debt", "LN-001", "p", i=3), 0); t.eq("Quarterly principal", r.at("debt", "LN-001", "p", i=4), pmt - 3.6)
+    t.eq("Accrued between payments", r.at("debt", "LN-001", "ip", i=3), 2.4); t.eq("Quarterly interest paid", r.at("debt", "LN-001", "ipd", i=4), 3.6)
+    t.eq("Half-yearly principal", r.at("debt", "LN-Q", "p", i=12), 120); t.eq("Half-yearly interest", r.at("debt", "LN-Q", "ipd", i=6), 7.2)
+    t.eq("CAPEX paid from purchase date", r("fp", "capex", 2), -60); t.eq("Replaced OPEX", r("mox", "repl"), 30)
+    t.eq("Opening AR", r("wc", "oar"), 85); t.eq("Write-off expense", r.fs("pl", "oth", 1), 15); t.eq("AR after write-off", r.fs("bs", "ar", 1), 30)
+    t.eq("AR cleared", r.fs("bs", "ar", 4), 0); t.eq("Collection net of write-off", r("wc", "col", 4), 30); t.eq("AP cleared", r.fs("bs", "ap", 2), 0); t.eq("Beyond horizon", r.fs("bs", "par", 35), 10)
+
+
 def prod_fill(b):
     for a, k, c, lab, u, kind, o, d in ASM:
-        if kind != "odate":
+        if kind not in ("odate", "oratio"):
             b.set("asm", a, v="FORECAST" if k == "Class" else d, st="CONFIRMED")
     for r in b.rows("ob"):
         if r.get("v") != "Derived":
@@ -546,8 +743,10 @@ def _(t):
 def _(t):
     b = t.b; prod_fill(b)
     b.asm("ASM-MIN-CASH", None); b.set("asm", "ASM-006", st="TBD"); b.add("tax", id="TAX-1", name="x", rate=0, rec=1, ds="DEMO")
+    b.add("mat", id="MAT-1", name="x", type="Ingredient", pu="g", bu="g", y=1, sup="SUP-1", tax="TAX-1", ds="CONFIRMED")
+    b.add("oinv", id="MAT-1", q=0, v=0, scen="Base", asof=M(2))
     r = t.go(); t.ready(False); t.chk("CHK-DEMO")
-    t.eq("Blank", r.at("ctl", "ASM-MIN-CASH", "val"), "MISSING"); t.eq("Unconfirmed", r.at("ctl", "ASM-006", "val"), "NOT CONFIRMED")
+    t.eq("Blank", r.at("ctl", "ASM-MIN-CASH", "val"), "MISSING"); t.chk("CHK-OPEN"); t.eq("Unconfirmed", r.at("ctl", "ASM-006", "val"), "NOT CONFIRMED")
 
 
 def main(sel):

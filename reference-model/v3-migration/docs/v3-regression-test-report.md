@@ -2,13 +2,13 @@
 
 Workbook version: V3 v1.0. Tested files (SHA-256):
 
-- `Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx`: `8fb7cf495d3b36e51d222700575eef11ca66db3d3a1b0da0cc88057127b30fe0`
-- `Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx`: `673ff67915583da75142de0b7dbca5738ddc3ef1bdc79b7c7778bd7257f1c896`
+- `Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx`: `78eda0ac1bc69883cd7085c6b90598c934ecc5f41f7452f96953e5c51c5cf04d`
+- `Atelier_Mochi_Financial_Model_V3_Production_v1.0.xlsx`: `8ba3898b16823a515da71a88b0f4f8670cf45988aabed454953033f1fb8a12a2`
 
 | Suite | Engine | Result |
 |---|---|---|
-| Numerical | LibreOffice Calc 24.2.7.2 (headless, forced full recalculation on load) | 39 PASS, 0 FAIL, 0 NOT EVALUATED (449 assertions) |
-| Structural | Python inspection of the exported XLSX XML | 26 PASS, 0 FAIL, 0 NOT EVALUATED |
+| Numerical | LibreOffice Calc 24.2.7.2 (headless, forced full recalculation on load) | 49 PASS, 0 FAIL, 0 NOT EVALUATED (587 assertions) |
+| Structural | Python inspection of the exported XLSX XML | 30 PASS, 0 FAIL, 0 NOT EVALUATED |
 | Microsoft Excel recalculation | Not available | NOT EVALUATED |
 | Interactive dropdown and sorting behaviour in a spreadsheet UI | Not run | NOT EVALUATED |
 
@@ -18,9 +18,9 @@ Each numerical case starts from the exported workbook, changes input cells in a 
 
 | Case | Seconds | Peak memory (MB) |
 |---|---:|---:|
-| DEMO baseline | 16.1 | 1538 |
-| Production template | 14.0 | 1528 |
-| Full capacity (N08) | 18.2 | 1547 |
+| DEMO baseline | 27.1 | 1785 |
+| Production template | 30.2 | 1777 |
+| Full capacity (N08) | 33.0 | 1798 |
 
 Times include loading, full recalculation and saving. Two cases ran in parallel on a 4-core Linux machine.
 
@@ -28,78 +28,94 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 
 | ID | Workbook | Test | Result | Detail |
 |---|---|---|---|---|
-| S01 | DEMO | Exactly one native table per sheet, no content outside it, no hidden rows or columns | PASS | 116 sheets |
+| S01 | DEMO | Exactly one native table per sheet, no content outside it, no hidden rows or columns | PASS | 130 sheets |
 | S02 | DEMO | No hidden sheets | PASS | 0 hidden |
 | S03 | DEMO | Class label, group header, unit and header on every sheet and column | PASS |  |
-| S04 | DEMO | Font colours #0000FF, #008000, #000000 in exported styles | PASS | #0000FF: 51484, #008000: 232175, #000000: 237265 |
+| S04 | DEMO | Font colours #0000FF, #008000, #000000 in exported styles | PASS | #0000FF: 52237, #008000: 404144, #000000: 288719 |
 | S05 | DEMO | Input cells exist only on DATA sheets and hold no formulas | PASS |  |
-| S06 | DEMO | Every retrieval and calculation cell holds a formula | PASS | 452645 formulas |
-| S07 | DEMO | No INDIRECT, OFFSET, volatile functions, macros or external links; formulas within Excel length | PASS | longest formula 1561 characters |
+| S06 | DEMO | Every retrieval and calculation cell holds a formula | PASS | 674780 formulas |
+| S07 | DEMO | No INDIRECT, OFFSET, volatile functions, macros or external links; formulas within Excel length | PASS | longest formula 2074 characters |
 | S08 | DEMO | Cross-sheet ranges cover the full capacity of their source | PASS |  |
-| S09 | DEMO | Dropdowns use table references; no COUNTA ranges | PASS | 169 list validations, 26 table-based names |
+| S09 | DEMO | Dropdowns use table references; no COUNTA ranges | PASS | 203 list validations, 27 table-based names |
 | S10 | DEMO | Same-row calculations read only columns to their left | PASS |  |
 | S11 | DEMO | Mandated capacities met, none below V2, every calculation path matches its source | PASS |  |
 | S12 | DEMO | Regression assertions exist only in DEMO and feed nothing | PASS |  |
-| S01 | Production | Exactly one native table per sheet, no content outside it, no hidden rows or columns | PASS | 115 sheets |
+| S15 | DEMO | No calculation column mixes cross-sheet references with local arithmetic | PASS | 284 columns separated; validation columns on 74 sheets are the documented exception |
+| S16 | DEMO | Every formula carries its recalculated result and formulas are unchanged by caching | PASS | 674780 cached results |
+| S01 | Production | Exactly one native table per sheet, no content outside it, no hidden rows or columns | PASS | 129 sheets |
 | S02 | Production | No hidden sheets | PASS | 0 hidden |
 | S03 | Production | Class label, group header, unit and header on every sheet and column | PASS |  |
-| S04 | Production | Font colours #0000FF, #008000, #000000 in exported styles | PASS | #0000FF: 51484, #008000: 232158, #000000: 237191 |
+| S04 | Production | Font colours #0000FF, #008000, #000000 in exported styles | PASS | #0000FF: 52237, #008000: 404127, #000000: 288645 |
 | S05 | Production | Input cells exist only on DATA sheets and hold no formulas | PASS |  |
-| S06 | Production | Every retrieval and calculation cell holds a formula | PASS | 452611 formulas |
-| S07 | Production | No INDIRECT, OFFSET, volatile functions, macros or external links; formulas within Excel length | PASS | longest formula 1561 characters |
+| S06 | Production | Every retrieval and calculation cell holds a formula | PASS | 674746 formulas |
+| S07 | Production | No INDIRECT, OFFSET, volatile functions, macros or external links; formulas within Excel length | PASS | longest formula 2074 characters |
 | S08 | Production | Cross-sheet ranges cover the full capacity of their source | PASS |  |
-| S09 | Production | Dropdowns use table references; no COUNTA ranges | PASS | 169 list validations, 26 table-based names |
+| S09 | Production | Dropdowns use table references; no COUNTA ranges | PASS | 203 list validations, 27 table-based names |
 | S10 | Production | Same-row calculations read only columns to their left | PASS |  |
 | S11 | Production | Mandated capacities met, none below V2, every calculation path matches its source | PASS |  |
 | S12 | Production | Regression assertions exist only in DEMO and feed nothing | PASS |  |
 | S13 | Production | Production holds no records or business assumptions | PASS | Only units, generic categories and structural defaults |
-| S14 | Production | DEMO and Production share identical formulas on every common sheet | PASS | 115 common sheets |
+| S15 | Production | No calculation column mixes cross-sheet references with local arithmetic | PASS | 284 columns separated; validation columns on 74 sheets are the documented exception |
+| S16 | Production | Every formula carries its recalculated result and formulas are unchanged by caching | PASS | 674746 cached results |
+| S14 | Production | DEMO and Production share identical formulas on every common sheet | PASS | 129 common sheets |
 
-178 black calculation columns read another sheet or a named control directly, mostly month indexes, effective dates and block parameters. They are listed in `results_structural.json`.
+284 calculation columns were separated into retrieval and local calculation columns, or reclassified as pure retrievals. This includes the earlier 178 and columns added since. Composite amounts for the output sheets are now calculated on Analysis Base Calc. 0 mixed calculation columns remain. The 74 validation columns that still read other sheets are justified one by one in `v3-known-limitations.md`.
+
+Cached results were taken from a full recalculation of each workbook. The formulas were hashed before and after caching and are identical.
 
 ## Numerical tests
 
 | ID | Area | Case | Assertions | Seconds | Result |
 |---|---|---|---|---|---|
-| N01 | Original regression | Unmodified DEMO workbook against spec section 11 | 95 | 16.1 | PASS |
-| N02 | ID and rename | Rename every master record | 9 | 16.1 | PASS |
-| N03 | Sorting and sparse rows | Reverse every input table and insert blank rows | 7 | 18.1 | PASS |
-| N04 | Duplicate ID and invalid FK | Duplicate sales ID, unknown material, unknown scenario, negative quantity | 10 | 17.0 | PASS |
-| N05 | Recipe versions and effective dates | Tea recipe v2, new tea price and new selling price from February | 9 | 20.2 | PASS |
-| N06 | Unit conversion | Buy in kg, stock in g, consume in g; buy tea by the dozen | 8 | 18.1 | PASS |
-| N07 | Four-flavour assortment | Activate the four-flavour box mutation | 14 | 15.6 | PASS |
-| N08 | Capacity boundaries | Fill sales 800, production 400, shifts 400, purchases 400, keys 800, OPEX 200, materials 40, recipe lines 100, packaging 50 | 16 | 18.2 | PASS |
-| N09 | Capacity boundaries | Entry below the last row; fifth product in one SKU | 7 | 17.2 | PASS |
-| N10 | Shared session payroll | One 5-hour shift shared by strawberry and matcha | 10 | 16.7 | PASS |
-| N11 | Pool disposal | Second supply pool in the same month disposes its own surplus | 5 | 18.3 | PASS |
-| N12 | Pool shortage | Sales in an empty pool cannot use another pool's surplus | 7 | 16.1 | PASS |
-| N13 | Multi-month weighted average | Activate April and carry inventory at mixed prices | 14 | 15.7 | PASS |
-| N14 | Scenario inheritance | Upside: own OPEX and sales, inherited production, record-level overrides | 9 | 15.1 | PASS |
-| N15 | Scenario inheritance | Upside overrides leave Base unchanged | 7 | 15.1 | PASS |
-| N16 | Scenario inheritance | Downside with its own asset and loan | 7 | 16.7 | PASS |
-| N17 | Months 12, 13, 36 and annual reconciliation | Activity in months 12, 13 and 36 | 34 | 15.6 | PASS |
-| N18 | Start and duration | Start one month earlier (pre-opening), 13 months, June year end | 13 | 16.1 | PASS |
-| N19 | Start and duration | Two-month horizon totals from spec 11.5 | 6 | 16.5 | PASS |
-| N20 | Start and duration | Plan rows outside a shortened horizon are rejected | 5 | 17.1 | PASS |
-| N21 | Historical references | Deactivate material, recipe, product, role and SKU after their use | 13 | 17.1 | PASS |
-| N22 | Historical references | Use on or after deactivation is rejected | 10 | 17.6 | PASS |
-| N23 | Coverage | Same number of keys, wrong pool for one product | 6 | 19.1 | PASS |
-| N24 | Coverage | Tampered calculation row with the right ID but wrong month | 4 | 17.6 | PASS |
-| N25 | Spec 12.3 | Add $20 strawberry payroll | 8 | 17.0 | PASS |
-| N26 | Spec 12.3 | Fixed overhead 72 | 5 | 18.1 | PASS |
-| N27 | Spec 12.3 | Yield 70% causes shortage | 7 | 16.6 | PASS |
-| N28 | Spec 12.3 | Yield 70% with reduced approved sales | 4 | 16.6 | PASS |
-| N29 | Spec 12.3 | Collect wholesale in month 1 | 6 | 15.6 | PASS |
-| N30 | Component recipes | Double component batch output; change ingredient; scale a recipe | 10 | 16.1 | PASS |
-| N31 | Invalid inputs | Missing price, incompatible unit, circular component, missing composition, overlap | 11 | 15.6 | PASS |
-| N32 | Invalid inputs | Zero yield and confirmed zero price | 7 | 15.6 | PASS |
-| N33 | Operations mutations | Price, session overhead, capacity, abnormal loss, made to order, new SKU | 14 | 14.5 | PASS |
-| N34 | Finance mutations | Tax, AP lag, processor lag, CAPEX, loans, owner funding, opening balances | 20 | 14.5 | PASS |
-| N35 | Zero activity | Zero production with payroll; negative cash | 7 | 16.1 | PASS |
-| P01 | Production readiness | Unmodified Production template | 8 | 14.0 | PASS |
-| P02 | Production readiness | Confirmed zeros and no sales | 3 | 15.7 | PASS |
-| P03 | Production readiness | Fixture entered into Production gives identical results | 7 | 17.2 | PASS |
-| P04 | Production readiness | Blank minimum cash, unconfirmed yield, DEMO record | 7 | 15.2 | PASS |
+| N01 | Original regression | Unmodified DEMO workbook against spec section 11 | 101 | 27.1 | PASS |
+| N02 | ID and rename | Rename every master record | 9 | 28.3 | PASS |
+| N03 | Sorting and sparse rows | Reverse every input table and insert blank rows | 7 | 27.2 | PASS |
+| N04 | Duplicate ID and invalid FK | Duplicate sales ID, unknown material, unknown scenario, negative quantity | 11 | 26.1 | PASS |
+| N05 | Recipe versions and effective dates | Tea recipe v2, new tea price and new selling price from February | 9 | 28.1 | PASS |
+| N06 | Unit conversion | Buy in kg, stock in g, consume in g; buy tea by the dozen | 8 | 28.1 | PASS |
+| N07 | Four-flavour assortment | Activate the four-flavour box mutation | 14 | 29.1 | PASS |
+| N08 | Capacity boundaries | Fill sales 800, production 400, shifts 400, purchases 400, keys 800, OPEX 200, materials 40, recipe lines 100, packaging 50 | 16 | 33.0 | PASS |
+| N09 | Capacity boundaries | Entries directly below a table and on the last worksheet row; fifth product in one SKU | 9 | 32.0 | PASS |
+| N10 | Shared session payroll | One 5-hour shift shared by strawberry and matcha | 10 | 28.6 | PASS |
+| N11 | Pool disposal | Second supply pool in the same month disposes its own surplus | 5 | 29.6 | PASS |
+| N12 | Pool shortage | Sales in an empty pool cannot use another pool's surplus | 8 | 29.1 | PASS |
+| N13 | Multi-month weighted average | Activate April and carry inventory at mixed prices | 14 | 28.1 | PASS |
+| N14 | Scenario inheritance | Upside: own OPEX and sales, inherited production, record-level overrides | 9 | 27.6 | PASS |
+| N15 | Scenario inheritance | Upside overrides leave Base unchanged | 7 | 27.6 | PASS |
+| N16 | Scenario inheritance | Downside with its own asset and loan | 7 | 28.8 | PASS |
+| N17 | Months 12, 13, 36 and annual reconciliation | Activity in months 12, 13 and 36 | 34 | 29.8 | PASS |
+| N18 | Start and duration | Start one month earlier (pre-opening), 13 months, June year end | 13 | 28.1 | PASS |
+| N19 | Start and duration | Two-month horizon totals from spec 11.5 | 6 | 28.3 | PASS |
+| N20 | Start and duration | Plan rows outside a shortened horizon are rejected | 6 | 26.6 | PASS |
+| N21 | Historical references | Deactivate material, recipe, product, role and SKU after their use | 13 | 31.2 | PASS |
+| N22 | Historical references | Use on or after deactivation is rejected | 11 | 29.7 | PASS |
+| N23 | Coverage | Same number of keys, wrong grain on one derived key | 7 | 28.1 | PASS |
+| N24 | Coverage | Tampered calculation row with the right ID but wrong month | 5 | 28.6 | PASS |
+| N25 | Spec 12.3 | Add $20 strawberry payroll | 8 | 31.1 | PASS |
+| N26 | Spec 12.3 | Fixed overhead 72 | 5 | 30.7 | PASS |
+| N27 | Spec 12.3 | Yield 70% causes shortage | 8 | 28.1 | PASS |
+| N28 | Spec 12.3 | Yield 70% with reduced approved sales | 4 | 28.7 | PASS |
+| N29 | Spec 12.3 | Collect wholesale in month 1 | 6 | 27.1 | PASS |
+| N30 | Component recipes | Double component batch output; change ingredient; scale a recipe | 11 | 27.8 | PASS |
+| N31 | Invalid inputs | Missing price, incompatible unit, circular component, missing composition, overlap | 12 | 28.1 | PASS |
+| N32 | Invalid inputs | Zero yield and confirmed zero price | 8 | 27.6 | PASS |
+| N33 | Operations mutations | Price, session overhead, capacity, abnormal loss, made to order, new SKU | 14 | 28.1 | PASS |
+| N34 | Finance mutations | Tax, AP lag, processor lag, CAPEX, loans, owner funding, opening balances | 20 | 29.3 | PASS |
+| N35 | Zero activity | Zero production with payroll; negative cash | 7 | 31.7 | PASS |
+| N36 | Derived operational keys | Keys come from own sales and inherited production, including demand without supply | 14 | 32.3 | PASS |
+| N37 | Derived operational keys | More than 800 derived keys | 7 | 29.7 | PASS |
+| N38 | Daily dates | Mid-month price, wage, recipe and tax changes; settlement in days | 12 | 29.1 | PASS |
+| N39 | Working capital | Accrued payroll and expenses, prepayments, deposits, expense and CAPEX tax, net fees | 15 | 28.7 | PASS |
+| N40 | Tax | Fiscal-year income tax with adjustments, losses and a rate change | 9 | 27.6 | PASS |
+| N41 | Tax | V2 monthly income tax basis and an unregistered business | 8 | 27.6 | PASS |
+| N42 | Financing | Deferred and scheduled interest, opening accrued interest | 11 | 29.3 | PASS |
+| N43 | Standard cost and overrides | Normal session drivers, standard depreciation, per-version labour, overhead and opening overrides | 14 | 29.0 | PASS |
+| N44 | Analysis | Unallocated shared cost and investment appraisal | 8 | 28.8 | PASS |
+| N45 | Financing and working capital | Quarterly loan payments, opening invoices, write-off, CAPEX purchase date, replaced OPEX | 19 | 31.3 | PASS |
+| P01 | Production readiness | Unmodified Production template | 9 | 30.2 | PASS |
+| P02 | Production readiness | Confirmed zeros and no sales | 3 | 24.6 | PASS |
+| P03 | Production readiness | Fixture entered into Production gives identical results | 7 | 26.8 | PASS |
+| P04 | Production readiness | Blank minimum cash, unconfirmed yield, DEMO record | 9 | 26.6 | PASS |
 
 ## Assertions
 
@@ -202,6 +218,12 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 | Channel profitability = EBIT | -124 | -124 | PASS |
 | Gross margin ratio | 0.2299 | 0.2299 | PASS |
 | Zero-sales margin N/A | N/A | N/A | PASS |
+| Ratio numerator | 86 | 86 | PASS |
+| Ratio denominator | 374 | 374 | PASS |
+| Reference price | 5 | 5 | PASS |
+| FOH in sold cost | 42.2222 | 42.2222 | PASS |
+| Bridge sale packaging | 7 | 7 | PASS |
+| Net margin | 0.1497 | 0.1497 | PASS |
 
 ### N02 Rename every master record
 
@@ -235,8 +257,9 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | CHK-DATA | FAIL | FAIL | PASS |
 | CHK-SCN | FAIL | FAIL | PASS |
 | Duplicate | DUPLICATE ID | DUPLICATE ID | PASS |
@@ -301,26 +324,28 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 | Sales row 800 | SP-F799 | SP-F799 | PASS |
 | Expansion of row 800 | SP-F799 | SP-F799 | PASS |
 | Production row 400 | PP-F399 | PP-F399 | PASS |
-| Key row 800 | OK-F799 | OK-F799 | PASS |
+| Key row 800 | Base/2028-12/POOL-M36/PRD-6 | Base/2028-12/POOL-M36/PRD-6 | PASS |
 | Material 40 month 36 | MAT-39 | MAT-39 | PASS |
 | Recipe line 100 | 796 | 796 | PASS |
 | Packaging line 50 | PK-F49 | PK-F49 | PASS |
-| Revenue | 2723 | 2723 | PASS |
+| Revenue | 2123 | 2123 | PASS |
 | Payroll | 497 | 497 | PASS |
 | Tea receipts | 1105 | 1105 | PASS |
 | OPEX | 221 | 221 | PASS |
-| COGS | 74,831.2 | 74,831.2 | PASS |
+| COGS | 73,031.2 | 73,031.2 | PASS |
 
-### N09 Entry below the last row; fifth product in one SKU
+### N09 Entries directly below a table and on the last worksheet row; fifth product in one SKU
 
 | Check | Expected | Actual | Result |
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | CHK-COV | FAIL | FAIL | PASS |
 | Overflow | CAPACITY EXCEEDED | CAPACITY EXCEEDED | PASS |
+| Overflow on row 1048576 | CAPACITY EXCEEDED | CAPACITY EXCEEDED | PASS |
 | Fifth product | TOO MANY COMPONENTS | TOO MANY COMPONENTS | PASS |
 
 ### N10 One 5-hour shift shared by strawberry and matcha
@@ -354,8 +379,9 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | CHK-QTY | FAIL | FAIL | PASS |
 | Shortage in pool 2 | 5 | 5 | PASS |
 | Surplus in pool 1 | 30 | 30 | PASS |
@@ -491,8 +517,9 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | Outside horizon | OUTSIDE HORIZON | OUTSIDE HORIZON | PASS |
 
 ### N21 Deactivate material, recipe, product, role and SKU after their use
@@ -519,8 +546,9 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | MATERIAL DEACTIVATED | MATERIAL DEACTIVATED | MATERIAL DEACTIVATED | PASS |
 | RECIPE DEACTIVATED | RECIPE DEACTIVATED | RECIPE DEACTIVATED | PASS |
 | PRODUCT DEACTIVATED | PRODUCT DEACTIVATED | PRODUCT DEACTIVATED | PASS |
@@ -528,14 +556,15 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 | SKU DEACTIVATED | SKU DEACTIVATED | SKU DEACTIVATED | PASS |
 | Consumption rejected | 1 | 1 | PASS |
 
-### N23 Same number of keys, wrong pool for one product
+### N23 Same number of keys, wrong grain on one derived key
 
 | Check | Expected | Actual | Result |
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | CHK-COV | FAIL | FAIL | PASS |
 | Sales coverage | 2 | 2 | PASS |
 
@@ -544,8 +573,9 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 | Check | Expected | Actual | Result |
 |---|---|---|---|
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | Mismatch | 1 | 1 | PASS |
 
 ### N25 Add $20 strawberry payroll
@@ -577,8 +607,9 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | Sellable | 42 | 42 | PASS |
 | Shortage | 2 | 2 | PASS |
 | Validated revenue | NOT READY | NOT READY | PASS |
@@ -614,8 +645,9 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 | Scaled recipe | 0.8 | 0.8 | PASS |
 | Yield applied once | 0.4 | 0.4 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | CHK-INV | FAIL | FAIL | PASS |
 
 ### N31 Missing price, incompatible unit, circular component, missing composition, overlap
@@ -624,8 +656,9 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | MISSING PURCHASE PRICE | MISSING PURCHASE PRICE | MISSING PURCHASE PRICE | PASS |
 | INVALID LINE OR UNIT | INVALID LINE OR UNIT | INVALID LINE OR UNIT | PASS |
 | INVALID INPUT LINE | INVALID INPUT LINE | INVALID INPUT LINE | PASS |
@@ -640,8 +673,9 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | Zero yield | INVALID YIELD | INVALID YIELD | PASS |
 | Confirmed zero | CONFIRMED ZERO | CONFIRMED ZERO | PASS |
 | Activity dates | OUTSIDE ACTIVITY DATES | OUTSIDE ACTIVITY DATES | PASS |
@@ -702,14 +736,182 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 | COGS | 170 | 170 | PASS |
 | Cash | -298 | -298 | PASS |
 
+### N36 Keys come from own sales and inherited production, including demand without supply
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| No formula errors | 0 | 0 | PASS |
+| Overall readiness | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
+| Distinct keys | 5 | 5 | PASS |
+| Inherited supply key | Upside/2026-01/POOL-M1/PRD-STR | Upside/2026-01/POOL-M1/PRD-STR | PASS |
+| Demand-only key | 4 | 4 | PASS |
+| CHK-COV | PASS | PASS | PASS |
+| M1 stays ready | 374 | 374 | PASS |
+| M2 blocked | NOT READY | NOT READY | PASS |
+| M3 stays ready | 953.6 | 953.6 | PASS |
+| Year 1 blocked | NOT READY | NOT READY | PASS |
+| Year 2 ready | 0 | 0 | PASS |
+
+### N37 More than 800 derived keys
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| No formula errors | 0 | 0 | PASS |
+| Overall readiness | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
+| Keys beyond 800 | 5 | 5 | PASS |
+| Status | CAPACITY EXCEEDED | CAPACITY EXCEEDED | PASS |
+
+### N38 Mid-month price, wage, recipe and tax changes; settlement in days
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| No formula errors | 0 | 0 | PASS |
+| Overall readiness | READY | READY | PASS |
+| Max BS difference, every month | 0 | 0 | PASS |
+| Max COGS reconciliation, every month | 0 | 0 | PASS |
+| Early price | 3 | 3 | PASS |
+| Late price | 4 | 4 | PASS |
+| Late wage | 30 | 30 | PASS |
+| Late version | RCP-TEA-v2 | RCP-TEA-v2 | PASS |
+| Late purchase price | 0.5 | 0.5 | PASS |
+| Changed tax rate | 4 | 4 | PASS |
+| Collection in February | 2 | 2 | PASS |
+| Payment in March | 3 | 3 | PASS |
+
+### N39 Accrued payroll and expenses, prepayments, deposits, expense and CAPEX tax, net fees
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| No formula errors | 0 | 0 | PASS |
+| Overall readiness | READY | READY | PASS |
+| Max BS difference, every month | 0 | 0 | PASS |
+| Max COGS reconciliation, every month | 0 | 0 | PASS |
+| COGS with overhead tax | 291 | 291 | PASS |
+| Accrued payroll | 130 | 130 | PASS |
+| Accrued expenses | 126 | 126 | PASS |
+| Prepaid | 113 | 113 | PASS |
+| Fees on net | 3.5 | 3.5 | PASS |
+| Net processor receivable | 96.5 | 96.5 | PASS |
+| Deferred revenue M2 | 15 | 15 | PASS |
+| Released M3 | 0 | 0 | PASS |
+| CAPEX capitalized | 63 | 63 | PASS |
+| CAPEX payable | 63 | 63 | PASS |
+| M3 OPEX | 130 | 130 | PASS |
+
+### N40 Fiscal-year income tax with adjustments, losses and a rate change
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| No formula errors | 0 | 0 | PASS |
+| Overall readiness | READY | READY | PASS |
+| Max BS difference, every month | 0 | 0 | PASS |
+| Max COGS reconciliation, every month | 0 | 0 | PASS |
+| M1 tax after loss limit | 10 | 10 | PASS |
+| M2 reversal | -10 | -10 | PASS |
+| M3 carryforward | 152.4 | 152.4 | PASS |
+| M4 losses used | 152.4 | 152.4 | PASS |
+| M4 tax at new rate | 59.125 | 59.125 | PASS |
+
+### N41 V2 monthly income tax basis and an unregistered business
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| No formula errors | 0 | 0 | PASS |
+| Overall readiness | READY | READY | PASS |
+| Max BS difference, every month | 0 | 0 | PASS |
+| Max COGS reconciliation, every month | 0 | 0 | PASS |
+| No output tax | 0 | 0 | PASS |
+| Purchase tax is a cost | 292.68 | 292.68 | PASS |
+| M1 tax | 10.264 | 10.264 | PASS |
+| M2 tax on positive month | 20 | 20 | PASS |
+
+### N42 Deferred and scheduled interest, opening accrued interest
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| No formula errors | 0 | 0 | PASS |
+| Overall readiness | READY | READY | PASS |
+| Max BS difference, every month | 0 | 0 | PASS |
+| Max COGS reconciliation, every month | 0 | 0 | PASS |
+| M1 accrued | 3.5 | 3.5 | PASS |
+| Scheduled interest | 7 | 7 | PASS |
+| M2 paid | 0 | 0 | PASS |
+| M3 paid | 1.2 | 1.2 | PASS |
+| Paid at maturity | 11.5 | 11.5 | PASS |
+| Debt service | 11.2 | 11.2 | PASS |
+| Maturity exposure | 10 | 10 | PASS |
+
+### N43 Normal session drivers, standard depreciation, per-version labour, overhead and opening overrides
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| No formula errors | 0 | 0 | PASS |
+| Overall readiness | READY | READY | PASS |
+| Max BS difference, every month | 0 | 0 | PASS |
+| Max COGS reconciliation, every month | 0 | 0 | PASS |
+| Standard VOH | 0.6 | 0.6 | PASS |
+| Standard FOH | 0.4 | 0.4 | PASS |
+| M1 FOH replaced | 48 | 48 | PASS |
+| M3 FOH back to Base | 72 | 72 | PASS |
+| Plan line follows replacement | 20 | 20 | PASS |
+| Replaced recurring OPEX | 25 | 25 | PASS |
+| v1 labour | 1 | 1 | PASS |
+| v2 labour | 3 | 3 | PASS |
+| Opening cash | 2000 | 2000 | PASS |
+| Opening inventory | 4 | 4 | PASS |
+
+### N44 Unallocated shared cost and investment appraisal
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| No formula errors | 0 | 0 | PASS |
+| Overall readiness | READY | READY | PASS |
+| Nothing allocated | 0 | 0 | PASS |
+| Allocated plus unallocated = EBIT | -124 | -124 | PASS |
+| NPV | 129.1516 | 129.1516 | PASS |
+| Payback | 11 | 11 | PASS |
+| IRR | 0.413 | 0.413 | PASS |
+| Sell-through | 0.86 | 0.86 | PASS |
+
+### N45 Quarterly loan payments, opening invoices, write-off, CAPEX purchase date, replaced OPEX
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| No formula errors | 0 | 0 | PASS |
+| Overall readiness | READY | READY | PASS |
+| Max BS difference, every month | 0 | 0 | PASS |
+| Max COGS reconciliation, every month | 0 | 0 | PASS |
+| No principal between payments | 0 | 0 | PASS |
+| Quarterly principal | 28.6832 | 28.6832 | PASS |
+| Accrued between payments | 2.4 | 2.4 | PASS |
+| Quarterly interest paid | 3.6 | 3.6 | PASS |
+| Half-yearly principal | 120 | 120 | PASS |
+| Half-yearly interest | 7.2 | 7.2 | PASS |
+| CAPEX paid from purchase date | -60 | -60 | PASS |
+| Replaced OPEX | 30 | 30 | PASS |
+| Opening AR | 85 | 85 | PASS |
+| Write-off expense | 15 | 15 | PASS |
+| AR after write-off | 30 | 30 | PASS |
+| AR cleared | 0 | 0 | PASS |
+| Collection net of write-off | 30 | 30 | PASS |
+| AP cleared | 0 | 0 | PASS |
+| Beyond horizon | 10 | 10 | PASS |
+
 ### P01 Unmodified Production template
 
 | Check | Expected | Actual | Result |
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | CHK-ASM | FAIL | FAIL | PASS |
 | CHK-OPEN | FAIL | FAIL | PASS |
 | Missing burden | MISSING | MISSING | PASS |
@@ -741,8 +943,10 @@ Times include loading, full recalculation and saving. Two cases ran in parallel 
 |---|---|---|---|
 | No formula errors | 0 | 0 | PASS |
 | Overall readiness | NOT READY | NOT READY | PASS |
-| P&L blocked | NOT READY | NOT READY | PASS |
-| Balance sheet blocked | NOT READY | NOT READY | PASS |
+| Full-horizon P&L blocked | NOT READY | NOT READY | PASS |
+| Full-horizon balance sheet blocked | NOT READY | NOT READY | PASS |
+| Every failed month blocked | True | True | PASS |
 | CHK-DEMO | FAIL | FAIL | PASS |
 | Blank | MISSING | MISSING | PASS |
+| CHK-OPEN | FAIL | FAIL | PASS |
 | Unconfirmed | NOT CONFIRMED | NOT CONFIRMED | PASS |

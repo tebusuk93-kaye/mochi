@@ -78,11 +78,7 @@ def demo():
                                             ("PK-005", "Physical Product", "PRD-CUS", "MAT-WRAP", 1, "Sellable production"), ("PK-006", "Physical Product", "PRD-BLK", "MAT-WRAP", 1, "Sellable production")], **A)
     F["act"] = rows("id name type", [("ACT-M1", "Month 1 demo operations", "Production+Sales"), ("ACT-M2", "Month 2 continuing fixed costs", "Fixed-cost carry"),
                                      ("ACT-M3", "Month 3 schedule coverage", "Fixed-cost carry"), ("ACT-M4", "Month 4 second sales month", "Production+Sales")], **A)
-    F["pool"] = [dict(id=f"POOL-M{i}", name=f"Month {i} pool", d=d, gran="Month (approximation)", act=f"ACT-M{i}", **A) for i, d in enumerate((M1, M2, M3, M4), 1)]
-    ok = [("OK-001", 1, "STR"), ("OK-002", 1, "MAT"), ("OK-003", 1, "TEA"), ("OK-008", 1, "CUS"), ("OK-009", 1, "BLK"), ("OK-004", 2, "STR"), ("OK-005", 2, "MAT"), ("OK-006", 2, "TEA"),
-          ("OK-007", 3, "STR"), ("OK-M4-01", 4, "STR"), ("OK-M4-02", 4, "MAT")]
-    F["opk"] = [dict(id=a, scen="Base", m=D(2026, mo, 1), pool=f"POOL-M{mo}", prd="PRD-" + p, st="Inactive" if mo == 4 or p in ("CUS", "BLK") else "Active") for a, mo, p in ok]
-    F["opk"] += [dict(id=f"OK-{s[0]}0{i+1}", scen=s, m=M1, pool="POOL-M1", prd="PRD-" + p, st="Inactive") for s in ("Upside", "Downside") for i, p in enumerate(("STR", "MAT", "TEA"))]
+    F["pool"] = [dict(id=f"POOL-M{i}", name=f"Month {i} pool", d=d, gran="Month (approximation)", act=f"ACT-M{i}", scen="Base", **A) for i, d in enumerate((M1, M2, M3, M4), 1)]
     sale = lambda i, s, mo, a, q, st="Active": dict(id=i, scen=s, m=D(2026, mo, 1), pool=f"POOL-M{mo}", act=f"ACT-M{mo}", chn=ch(a), cust="CUST-BOX" if a == "BOX" else "CUST-WALKIN", sku="SKU-" + a, rq=q, aq=q, st=st)
     F["sales"] = [sale(f"SP-{s}{i+1:02d}" if s else f"SP-{i+1:03d}", sc, 1, a, q) for sc, s in (("Base", ""), ("Upside", "U"), ("Downside", "D")) for i, (a, q) in enumerate(zip([x[0] for x in sk], (20, 12, 10, 6, 4)))]
     F["sales"] += [sale("SP-M4-01", "Base", 4, "STR", 10, "Inactive"), sale("SP-M4-02", "Base", 4, "MAT", 6, "Inactive")]
@@ -100,7 +96,10 @@ def demo():
     F["purch"] += [buy(f"PU-M4-{i+1:02d}", "Base", 4, a, q, "Inactive") for i, (a, q) in enumerate(zip("GF ST FILL FRUIT MATCHA MFILL MSK WRAP".split(), (2, 2, 20, 20, 12, 12, 12, 30)))]
     F["oxp"] = [dict(id=f"OX-{s}{mo:02d}" if s else f"OX-{mo:03d}", scen=sc, m=D(2026, mo, 1), oc="COST-OPEX", act=f"ACT-M{mo}", type="Confirm Recurring", q=1, fo=fo, **A)
                 for sc, s, fo in (("Base", "", None), ("Upside", "U", 20), ("Downside", "D", 50)) for mo in (1, 2, 3)]
-    F["asset"] = rows("id scen name cost life", [("AST-001", "Base", "Demo kitchen smallware", 60, 6), ("AST-DN1", "Downside", "Downside contingency equipment", 40, 8)], cat="Equipment", org="New", m=M2, svc=M2, res=0, use=0, **A)
-    F["loan"] = rows("id scen name amt rate", [("LN-001", "Base", "DEMO Bank", 120, .12), ("LN-D01", "Downside", "DEMO Bank Downside", 150, .14)], org="New", m=M2, term=13, meth="Equal principal", gr=1, fee=0, ft="Expense Immediately", **A)
-    F["oinv"] = [dict(id="MAT-" + x[0], q=0, v=0) for x in mats]
+    F["asset"] = rows("id scen name cost life", [("AST-001", "Base", "Demo kitchen smallware", 60, 6), ("AST-DN1", "Downside", "Downside contingency equipment", 40, 8)], cat="Equipment", org="New", m=M2, svc=M2, res=0, use=0, dmth="Straight line", **A)
+    F["loan"] = rows("id scen name amt rate", [("LN-001", "Base", "DEMO Bank", 120, .12), ("LN-D01", "Downside", "DEMO Bank Downside", 150, .14)], org="New", m=M2, term=13, meth="Equal principal", gr=1, fee=0, ft="Expense Immediately", it="Accrue and pay in month", **A)
+    for k in ("price", "rv", "oc"):
+        for r in F[k]:
+            r["ds"] = "DEMO"
+    F["oinv"] = [dict(id="MAT-" + x[0], q=0, v=0, scen="Base") for x in mats]
     return F

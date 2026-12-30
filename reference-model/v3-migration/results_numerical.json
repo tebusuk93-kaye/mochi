@@ -670,10 +670,52 @@
     "actual": "N/A",
     "ok": true,
     "note": ""
+   },
+   {
+    "check": "Ratio numerator",
+    "expected": 86,
+    "actual": 86,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Ratio denominator",
+    "expected": 374,
+    "actual": 374,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Reference price",
+    "expected": 5,
+    "actual": 5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "FOH in sold cost",
+    "expected": 42.22222222222222,
+    "actual": 42.22222222222219,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Bridge sale packaging",
+    "expected": 7,
+    "actual": 7,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Net margin",
+    "expected": 0.1497326203208556,
+    "actual": 0.149732620320856,
+    "ok": true,
+    "note": ""
    }
   ],
-  "seconds": 16.1,
-  "peak_mb": 1538
+  "seconds": 27.1,
+  "peak_mb": 1785
  },
  {
   "id": "N02",
@@ -746,8 +788,8 @@
     "note": ""
    }
   ],
-  "seconds": 16.1,
-  "peak_mb": 1536
+  "seconds": 28.3,
+  "peak_mb": 1784
  },
  {
   "id": "N03",
@@ -806,8 +848,8 @@
     "note": ""
    }
   ],
-  "seconds": 18.1,
-  "peak_mb": 1538
+  "seconds": 27.2,
+  "peak_mb": 1785
  },
  {
   "id": "N04",
@@ -831,16 +873,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -887,8 +936,8 @@
     "note": ""
    }
   ],
-  "seconds": 17.0,
-  "peak_mb": 1539
+  "seconds": 26.1,
+  "peak_mb": 1785
  },
  {
   "id": "N05",
@@ -961,8 +1010,8 @@
     "note": ""
    }
   ],
-  "seconds": 20.2,
-  "peak_mb": 1535
+  "seconds": 28.1,
+  "peak_mb": 1785
  },
  {
   "id": "N06",
@@ -1028,8 +1077,8 @@
     "note": ""
    }
   ],
-  "seconds": 18.1,
-  "peak_mb": 1537
+  "seconds": 28.1,
+  "peak_mb": 1786
  },
  {
   "id": "N07",
@@ -1137,8 +1186,8 @@
     "note": ""
    }
   ],
-  "seconds": 15.6,
-  "peak_mb": 1536
+  "seconds": 29.1,
+  "peak_mb": 1785
  },
  {
   "id": "N08",
@@ -1198,8 +1247,8 @@
    },
    {
     "check": "Key row 800",
-    "expected": "OK-F799",
-    "actual": "OK-F799",
+    "expected": "Base|2028-12|POOL-M36|PRD-6",
+    "actual": "Base|2028-12|POOL-M36|PRD-6",
     "ok": true,
     "note": ""
    },
@@ -1226,8 +1275,8 @@
    },
    {
     "check": "Revenue",
-    "expected": 2723,
-    "actual": 2723,
+    "expected": 2123,
+    "actual": 2123,
     "ok": true,
     "note": ""
    },
@@ -1254,19 +1303,19 @@
    },
    {
     "check": "COGS",
-    "expected": 74831.2,
-    "actual": 74831.2,
+    "expected": 73031.2,
+    "actual": 73031.2,
     "ok": true,
     "note": ""
    }
   ],
-  "seconds": 18.2,
-  "peak_mb": 1547
+  "seconds": 33.0,
+  "peak_mb": 1798
  },
  {
   "id": "N09",
   "group": "Capacity boundaries",
-  "desc": "Entry below the last row; fifth product in one SKU",
+  "desc": "Entries directly below a table and on the last worksheet row; fifth product in one SKU",
   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
   "status": "PASS",
   "checks": [
@@ -1285,16 +1334,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -1313,6 +1369,13 @@
     "note": ""
    },
    {
+    "check": "Overflow on row 1048576",
+    "expected": "CAPACITY EXCEEDED",
+    "actual": "CAPACITY EXCEEDED",
+    "ok": true,
+    "note": ""
+   },
+   {
     "check": "Fifth product",
     "expected": "TOO MANY COMPONENTS",
     "actual": "TOO MANY COMPONENTS",
@@ -1320,8 +1383,8 @@
     "note": ""
    }
   ],
-  "seconds": 17.2,
-  "peak_mb": 1536
+  "seconds": 32.0,
+  "peak_mb": 2137
  },
  {
   "id": "N10",
@@ -1401,8 +1464,8 @@
     "note": ""
    }
   ],
-  "seconds": 16.7,
-  "peak_mb": 1537
+  "seconds": 28.6,
+  "peak_mb": 1787
  },
  {
   "id": "N11",
@@ -1447,8 +1510,8 @@
     "note": ""
    }
   ],
-  "seconds": 18.3,
-  "peak_mb": 1540
+  "seconds": 29.6,
+  "peak_mb": 1786
  },
  {
   "id": "N12",
@@ -1472,16 +1535,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -1507,8 +1577,8 @@
     "note": ""
    }
   ],
-  "seconds": 16.1,
-  "peak_mb": 1540
+  "seconds": 29.1,
+  "peak_mb": 1787
  },
  {
   "id": "N13",
@@ -1616,8 +1686,8 @@
     "note": ""
    }
   ],
-  "seconds": 15.7,
-  "peak_mb": 1536
+  "seconds": 28.1,
+  "peak_mb": 1787
  },
  {
   "id": "N14",
@@ -1690,8 +1760,8 @@
     "note": ""
    }
   ],
-  "seconds": 15.1,
-  "peak_mb": 1535
+  "seconds": 27.6,
+  "peak_mb": 1785
  },
  {
   "id": "N15",
@@ -1750,8 +1820,8 @@
     "note": ""
    }
   ],
-  "seconds": 15.1,
-  "peak_mb": 1537
+  "seconds": 27.6,
+  "peak_mb": 1784
  },
  {
   "id": "N16",
@@ -1810,8 +1880,8 @@
     "note": ""
    }
   ],
-  "seconds": 16.7,
-  "peak_mb": 1539
+  "seconds": 28.8,
+  "peak_mb": 1785
  },
  {
   "id": "N17",
@@ -2059,8 +2129,8 @@
     "note": ""
    }
   ],
-  "seconds": 15.6,
-  "peak_mb": 1538
+  "seconds": 29.8,
+  "peak_mb": 1786
  },
  {
   "id": "N18",
@@ -2161,8 +2231,8 @@
     "note": ""
    }
   ],
-  "seconds": 16.1,
-  "peak_mb": 1535
+  "seconds": 28.1,
+  "peak_mb": 1785
  },
  {
   "id": "N19",
@@ -2214,8 +2284,8 @@
     "note": ""
    }
   ],
-  "seconds": 16.5,
-  "peak_mb": 1537
+  "seconds": 28.3,
+  "peak_mb": 1786
  },
  {
   "id": "N20",
@@ -2239,16 +2309,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -2260,8 +2337,8 @@
     "note": ""
    }
   ],
-  "seconds": 17.1,
-  "peak_mb": 1537
+  "seconds": 26.6,
+  "peak_mb": 1788
  },
  {
   "id": "N21",
@@ -2362,8 +2439,8 @@
     "note": ""
    }
   ],
-  "seconds": 17.1,
-  "peak_mb": 1537
+  "seconds": 31.2,
+  "peak_mb": 1784
  },
  {
   "id": "N22",
@@ -2387,16 +2464,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -2443,13 +2527,13 @@
     "note": ""
    }
   ],
-  "seconds": 17.6,
-  "peak_mb": 1539
+  "seconds": 29.7,
+  "peak_mb": 1786
  },
  {
   "id": "N23",
   "group": "Coverage",
-  "desc": "Same number of keys, wrong pool for one product",
+  "desc": "Same number of keys, wrong grain on one derived key",
   "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
   "status": "PASS",
   "checks": [
@@ -2468,16 +2552,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -2496,8 +2587,8 @@
     "note": ""
    }
   ],
-  "seconds": 19.1,
-  "peak_mb": 1534
+  "seconds": 28.1,
+  "peak_mb": 1787
  },
  {
   "id": "N24",
@@ -2514,16 +2605,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -2535,8 +2633,8 @@
     "note": ""
    }
   ],
-  "seconds": 17.6,
-  "peak_mb": 1536
+  "seconds": 28.6,
+  "peak_mb": 1786
  },
  {
   "id": "N25",
@@ -2602,8 +2700,8 @@
     "note": ""
    }
   ],
-  "seconds": 17.0,
-  "peak_mb": 1539
+  "seconds": 31.1,
+  "peak_mb": 1786
  },
  {
   "id": "N26",
@@ -2648,8 +2746,8 @@
     "note": ""
    }
   ],
-  "seconds": 18.1,
-  "peak_mb": 1535
+  "seconds": 30.7,
+  "peak_mb": 1786
  },
  {
   "id": "N27",
@@ -2673,16 +2771,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -2708,8 +2813,8 @@
     "note": ""
    }
   ],
-  "seconds": 16.6,
-  "peak_mb": 1540
+  "seconds": 28.1,
+  "peak_mb": 1785
  },
  {
   "id": "N28",
@@ -2747,8 +2852,8 @@
     "note": ""
    }
   ],
-  "seconds": 16.6,
-  "peak_mb": 1534
+  "seconds": 28.7,
+  "peak_mb": 1784
  },
  {
   "id": "N29",
@@ -2800,8 +2905,8 @@
     "note": ""
    }
   ],
-  "seconds": 15.6,
-  "peak_mb": 1536
+  "seconds": 27.1,
+  "peak_mb": 1784
  },
  {
   "id": "N30",
@@ -2860,16 +2965,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -2881,8 +2993,8 @@
     "note": ""
    }
   ],
-  "seconds": 16.1,
-  "peak_mb": 1537
+  "seconds": 27.8,
+  "peak_mb": 1786
  },
  {
   "id": "N31",
@@ -2906,16 +3018,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -2969,8 +3088,8 @@
     "note": ""
    }
   ],
-  "seconds": 15.6,
-  "peak_mb": 1540
+  "seconds": 28.1,
+  "peak_mb": 1785
  },
  {
   "id": "N32",
@@ -2994,16 +3113,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -3029,8 +3155,8 @@
     "note": ""
    }
   ],
-  "seconds": 15.6,
-  "peak_mb": 1536
+  "seconds": 27.6,
+  "peak_mb": 1785
  },
  {
   "id": "N33",
@@ -3138,8 +3264,8 @@
     "note": ""
    }
   ],
-  "seconds": 14.5,
-  "peak_mb": 1536
+  "seconds": 28.1,
+  "peak_mb": 1785
  },
  {
   "id": "N34",
@@ -3289,8 +3415,8 @@
     "note": ""
    }
   ],
-  "seconds": 14.5,
-  "peak_mb": 1535
+  "seconds": 29.3,
+  "peak_mb": 1785
  },
  {
   "id": "N35",
@@ -3349,8 +3475,937 @@
     "note": ""
    }
   ],
-  "seconds": 16.1,
-  "peak_mb": 1536
+  "seconds": 31.7,
+  "peak_mb": 1787
+ },
+ {
+  "id": "N36",
+  "group": "Derived operational keys",
+  "desc": "Keys come from own sales and inherited production, including demand without supply",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Distinct keys",
+    "expected": 5,
+    "actual": 5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Inherited supply key",
+    "expected": "Upside|2026-01|POOL-M1|PRD-STR",
+    "actual": "Upside|2026-01|POOL-M1|PRD-STR",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Demand-only key",
+    "expected": 4,
+    "actual": 4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CHK-COV",
+    "expected": "PASS",
+    "actual": "PASS",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 stays ready",
+    "expected": 374,
+    "actual": 374,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 stays ready",
+    "expected": 953.6,
+    "actual": 953.6,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Year 1 blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Year 2 ready",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 32.3,
+  "peak_mb": 1787
+ },
+ {
+  "id": "N37",
+  "group": "Derived operational keys",
+  "desc": "More than 800 derived keys",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon P&L blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Full-horizon balance sheet blocked",
+    "expected": "NOT READY",
+    "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Keys beyond 800",
+    "expected": 5,
+    "actual": 5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Status",
+    "expected": "CAPACITY EXCEEDED",
+    "actual": "CAPACITY EXCEEDED",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 29.7,
+  "peak_mb": 1788
+ },
+ {
+  "id": "N38",
+  "group": "Daily dates",
+  "desc": "Mid-month price, wage, recipe and tax changes; settlement in days",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Early price",
+    "expected": 3,
+    "actual": 3,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Late price",
+    "expected": 4,
+    "actual": 4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Late wage",
+    "expected": 30,
+    "actual": 30,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Late version",
+    "expected": "RCP-TEA-v2",
+    "actual": "RCP-TEA-v2",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Late purchase price",
+    "expected": 0.5,
+    "actual": 0.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Changed tax rate",
+    "expected": 4,
+    "actual": 4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Collection in February",
+    "expected": 2,
+    "actual": 2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Payment in March",
+    "expected": 3,
+    "actual": 3,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 29.1,
+  "peak_mb": 1784
+ },
+ {
+  "id": "N39",
+  "group": "Working capital",
+  "desc": "Accrued payroll and expenses, prepayments, deposits, expense and CAPEX tax, net fees",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "COGS with overhead tax",
+    "expected": 291,
+    "actual": 291,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Accrued payroll",
+    "expected": 130,
+    "actual": 130,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Accrued expenses",
+    "expected": 126,
+    "actual": 126,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Prepaid",
+    "expected": 113,
+    "actual": 113,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Fees on net",
+    "expected": 3.5,
+    "actual": 3.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Net processor receivable",
+    "expected": 96.5,
+    "actual": 96.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Deferred revenue M2",
+    "expected": 15,
+    "actual": 15,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Released M3",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CAPEX capitalized",
+    "expected": 63,
+    "actual": 63,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CAPEX payable",
+    "expected": 63,
+    "actual": 63,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 OPEX",
+    "expected": 130,
+    "actual": 130,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 28.7,
+  "peak_mb": 1786
+ },
+ {
+  "id": "N40",
+  "group": "Tax",
+  "desc": "Fiscal-year income tax with adjustments, losses and a rate change",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 tax after loss limit",
+    "expected": 10.0,
+    "actual": 10,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 reversal",
+    "expected": -10,
+    "actual": -10,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 carryforward",
+    "expected": 152.4,
+    "actual": 152.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 losses used",
+    "expected": 152.4,
+    "actual": 152.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M4 tax at new rate",
+    "expected": 59.12499999999999,
+    "actual": 59.125,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 27.6,
+  "peak_mb": 1787
+ },
+ {
+  "id": "N41",
+  "group": "Tax",
+  "desc": "V2 monthly income tax basis and an unregistered business",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No output tax",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Purchase tax is a cost",
+    "expected": 292.68,
+    "actual": 292.68,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 tax",
+    "expected": 10.264000000000001,
+    "actual": 10.264,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 tax on positive month",
+    "expected": 20,
+    "actual": 20,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 27.6,
+  "peak_mb": 1786
+ },
+ {
+  "id": "N42",
+  "group": "Financing",
+  "desc": "Deferred and scheduled interest, opening accrued interest",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 accrued",
+    "expected": 3.5,
+    "actual": 3.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Scheduled interest",
+    "expected": 7,
+    "actual": 7,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M2 paid",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 paid",
+    "expected": 1.2,
+    "actual": 1.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Paid at maturity",
+    "expected": 11.5,
+    "actual": 11.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Debt service",
+    "expected": 11.2,
+    "actual": 11.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Maturity exposure",
+    "expected": 10,
+    "actual": 10,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 29.3,
+  "peak_mb": 1784
+ },
+ {
+  "id": "N43",
+  "group": "Standard cost and overrides",
+  "desc": "Normal session drivers, standard depreciation, per-version labour, overhead and opening overrides",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Standard VOH",
+    "expected": 0.6000000000000001,
+    "actual": 0.6,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Standard FOH",
+    "expected": 0.4,
+    "actual": 0.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M1 FOH replaced",
+    "expected": 48,
+    "actual": 48,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "M3 FOH back to Base",
+    "expected": 72,
+    "actual": 72,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Plan line follows replacement",
+    "expected": 20,
+    "actual": 20,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Replaced recurring OPEX",
+    "expected": 25,
+    "actual": 25,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "v1 labour",
+    "expected": 1,
+    "actual": 1,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "v2 labour",
+    "expected": 3,
+    "actual": 3,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Opening cash",
+    "expected": 2000,
+    "actual": 2000,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Opening inventory",
+    "expected": 4,
+    "actual": 4,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 29.0,
+  "peak_mb": 1784
+ },
+ {
+  "id": "N44",
+  "group": "Analysis",
+  "desc": "Unallocated shared cost and investment appraisal",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Nothing allocated",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Allocated plus unallocated = EBIT",
+    "expected": -124,
+    "actual": -123.99999999999898,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "NPV",
+    "expected": 129.1515989601046,
+    "actual": 129.151598960105,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Payback",
+    "expected": 11,
+    "actual": 11,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "IRR",
+    "expected": 0.41299831250016683,
+    "actual": 0.412998984149616,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Sell-through",
+    "expected": 0.86,
+    "actual": 0.86,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 28.8,
+  "peak_mb": 1785
+ },
+ {
+  "id": "N45",
+  "group": "Financing and working capital",
+  "desc": "Quarterly loan payments, opening invoices, write-off, CAPEX purchase date, replaced OPEX",
+  "workbook": "Atelier_Mochi_Financial_Model_V3_DEMO_v1.0.xlsx",
+  "status": "PASS",
+  "checks": [
+   {
+    "check": "No formula errors",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Overall readiness",
+    "expected": "READY",
+    "actual": "READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max BS difference, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Max COGS reconciliation, every month",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "No principal between payments",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Quarterly principal",
+    "expected": 28.68324542316985,
+    "actual": 28.6832454231699,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Accrued between payments",
+    "expected": 2.4,
+    "actual": 2.4,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Quarterly interest paid",
+    "expected": 3.6,
+    "actual": 3.6,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Half-yearly principal",
+    "expected": 120,
+    "actual": 120,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Half-yearly interest",
+    "expected": 7.2,
+    "actual": 7.2,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "CAPEX paid from purchase date",
+    "expected": -60,
+    "actual": -60,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Replaced OPEX",
+    "expected": 30,
+    "actual": 30,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Opening AR",
+    "expected": 85,
+    "actual": 85,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Write-off expense",
+    "expected": 15,
+    "actual": 15,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "AR after write-off",
+    "expected": 30,
+    "actual": 30,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "AR cleared",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Collection net of write-off",
+    "expected": 30,
+    "actual": 30,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "AP cleared",
+    "expected": 0,
+    "actual": 0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Beyond horizon",
+    "expected": 10,
+    "actual": 10,
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "seconds": 31.3,
+  "peak_mb": 1786
  },
  {
   "id": "P01",
@@ -3374,16 +4429,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -3416,8 +4478,8 @@
     "note": ""
    }
   ],
-  "seconds": 14.0,
-  "peak_mb": 1528
+  "seconds": 30.2,
+  "peak_mb": 1777
  },
  {
   "id": "P02",
@@ -3448,8 +4510,8 @@
     "note": ""
    }
   ],
-  "seconds": 15.7,
-  "peak_mb": 1532
+  "seconds": 24.6,
+  "peak_mb": 1775
  },
  {
   "id": "P03",
@@ -3508,8 +4570,8 @@
     "note": ""
    }
   ],
-  "seconds": 17.2,
-  "peak_mb": 1529
+  "seconds": 26.8,
+  "peak_mb": 1777
  },
  {
   "id": "P04",
@@ -3533,16 +4595,23 @@
     "note": ""
    },
    {
-    "check": "P&L blocked",
+    "check": "Full-horizon P&L blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
     "ok": true,
     "note": ""
    },
    {
-    "check": "Balance sheet blocked",
+    "check": "Full-horizon balance sheet blocked",
     "expected": "NOT READY",
     "actual": "NOT READY",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Every failed month blocked",
+    "expected": true,
+    "actual": true,
     "ok": true,
     "note": ""
    },
@@ -3561,6 +4630,13 @@
     "note": ""
    },
    {
+    "check": "CHK-OPEN",
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "ok": true,
+    "note": ""
+   },
+   {
     "check": "Unconfirmed",
     "expected": "NOT CONFIRMED",
     "actual": "NOT CONFIRMED",
@@ -3568,7 +4644,7 @@
     "note": ""
    }
   ],
-  "seconds": 15.2,
-  "peak_mb": 1529
+  "seconds": 26.6,
+  "peak_mb": 1775
  }
 ]

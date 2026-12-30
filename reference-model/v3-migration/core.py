@@ -108,6 +108,7 @@ class Model:
                 raise KeyError(f"{T.key}: unknown token {s} in {tpl}")
         out = TOK.sub(rep, tpl)
         out = re.sub(r":('[^']+'!)", ":", out)
+        out = re.sub(r"\b(MINIFS|MAXIFS)\(", r"_xlfn.\1(", out)
         if i == 0:
             for n in re.findall(r"\b((?:Ctl|Scn|Rdy)_\w+)", out):
                 if n not in self.names:

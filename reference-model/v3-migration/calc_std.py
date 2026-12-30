@@ -28,6 +28,38 @@ def planm(m, key, sheet, purpose, src):
     return b
 
 
+def txdate(b, src, pooled=False):
+    """Effective transaction date: entered date, else the day of a daily supply pool, else the first of the month."""
+    b.r("dt", src=src)
+    dflt = "N({m})"
+    if pooled:
+        b.l("pgr", "Supply Pool Granularity", at("pool", "gran", "{plr}"))
+        dflt = 'IF(AND({pgr}="Day",ISNUMBER({pdt}),{pli}={i}),{pdt},N({m}))'
+    b.c("d", "Effective Date", f"IF(ISNUMBER({{dt}}),{{dt}},{dflt})", "date")
+
+
+DTC = (f'IF(ISNUMBER({{dt}}),{idx("{dt}")}<>{{i}},FALSE())', "DATE OUTSIDE MONTH")
+
+
+def taxlook(b, key, d, rec=True, reg=True):
+    """Resolve the tax rate in force on date d for treatment column key."""
+    k = "{" + key + "}"
+    b.l("txr", "Tax Row", f'IF({k}="",0,{find("tax", "id", k)})', "row")
+    b.l("txc", "Rate Change Row", f'IF({{txr}}=0,0,{selcode("txc_c", k, d)})', "row")
+    b.l("txb", "Scheduled Tax Rate", f'IF({{txc}}>0,INDEX({{txc_c.rate}},{{txc}}),{at("tax", "rate", "{txr}")})', "%")
+    if rec:
+        b.l("txs", "Scheduled Recoverable Share", f'IF({{txc}}>0,INDEX({{txc_c.rec}},{{txc}}),{at("tax", "rec", "{txr}", 0)})', "%")
+        b.c("tr", "Tax Rate", "N({txb})", "%").c("trs", "Recoverable Share", 'IF(Ctl_TaxReg="Registered",N({txs}),0)', "%")
+    else:
+        b.c("tr", "Tax Rate", 'IF({txb}="","",IF(Ctl_TaxReg="Registered",{txb},0))', "%")
+
+
+def settle(b, out, h):
+    b.l("lag", "Settlement Lag Months", at("terms", "lag", "{tmr}", 0), "months").l("days", "Settlement Days", atn("terms", "days", "{tmr}"), "days")
+    b.c("sd", "Settlement Date", 'IF(ISNUMBER({days}),{d}+{days},"")', "date")
+    b.c(out, h, f'IF(ISNUMBER({{sd}}),{idx("{sd}")},{{i}}+N({{lag}}))', "index")
+
+
 def ooh():
     return ("OR({i}<1,{i}>Ctl_Hor)", "OUTSIDE HORIZON")
 
@@ -45,7 +77,7 @@ def build_controls(m):
     for n, c in [("scen", "Scenario"), ("mcat", "Material Category"), ("pcat", "Product Category"), ("dep", "Department"), ("acat", "Activity Type")]:
         m.lists["Rng_" + n] = ("catx", c)
     extra = [("CTL-Y", "Y", "Start Year"), ("CTL-M", "M", "Start Month Number"), ("CTL-ASOF", "AsOfI", "As-Of Month Index"),
-             ("CTL-AF", "AF", "Analysis From Index"), ("CTL-AT", "AT", "Analysis To Index"), ("CTL-MODE", "Mode", "Build Mode")]
+             ("CTL-AF", "AF", "Analysis From Index"), ("CTL-AT", "AT", "Analysis To Index"), ("CTL-MODE", "Mode", "Build Mode"), ("CTL-OINV", "OInv", "Opening Inventory Scenario")]
     n = len(ASM) + len(extra)
     for i, a in enumerate(ASM):
         m.names["Ctl_" + a[1]] = ("ctl", "v", i)
@@ -62,7 +94,8 @@ def build_controls(m):
            "hor": 'OR(NOT(ISNUMBER({v})),{v}<1,{v}>36,INT({v})<>{v})', "fye": 'OR(NOT(ISNUMBER({v})),{v}<1,{v}>12)',
            "entity": notin("v", ["Corporate", "Pass-through"]), "basis": notin("v", BASIS), "text": '{v}=""',
            "costing": '{v}<>"Periodic Weighted Average"', "class": '{v}<>IF(Ctl_Mode="DEMO","DEMO","FORECAST")',
-           "scen": 'OR({v}="",COUNTIFS({cat.cat},"Scenario",{cat.v},{v})=0)'}
+           "scen": 'OR({v}="",COUNTIFS({cat.cat},"Scenario",{cat.v},{v})=0)',
+           "oratio": f'AND({{v}}<>"",{badratio("v")})', **{k: notin("v", v) for k, v in ENUMS.items()}}
     for i, (a, k, c, lab, u, kind, o, d) in enumerate(ASM):
         r = {"id": a, "name": lab, "base": f'=IF({{asm.v#{i}}}="","",{{asm.v#{i}}})', "st": f'={{asm.st#{i}}}&""'}
         if o:
@@ -72,9 +105,9 @@ def build_controls(m):
         else:
             r["ov"], r["ovv"], r["v"] = 0, "-", "={base}"
             T.cells[(i, "ov")] = ("S", "int"); T.cells[(i, "ovv")] = ("S", None)
-        conds = [] if kind == "odate" else [('{v}=""', "MISSING")]
+        conds = [] if kind in ("odate", "oratio") else [('{v}=""', "MISSING")]
         conds.append((chk[kind], "INVALID"))
-        if kind != "odate":
+        if kind not in ("odate", "oratio"):
             conds.append(('AND({st}<>"CONFIRMED",{st}<>"ESTIMATED",OR({st}<>"DEMO",Ctl_Mode<>"DEMO"))', "NOT CONFIRMED"))
         r["val"] = "=" + chain(conds)
         T.rows.append(r)
@@ -85,9 +118,12 @@ def build_controls(m):
     st, ao, af, at_ = (f"{{v#{A[k]}}}" for k in ("Start", "AsOf", "AFrom", "ATo"))
     ix = lambda d: f"IF(ISNUMBER({d}),(YEAR({d})-{{v#{len(ASM)}}})*12+MONTH({d})-{{v#{len(ASM)+1}}}+1,1)"
     vals = [f"=IF(ISNUMBER({st}),YEAR({st}),2000)", f"=IF(ISNUMBER({st}),MONTH({st}),1)", "=" + ix(ao), "=" + ix(af),
-            f"=IF(ISNUMBER({at_}),{ix(at_)},36)", m.mode]
+            f"=IF(ISNUMBER({at_}),{ix(at_)},36)", m.mode,
+            f'=IF(AND({{v#{A["Scen"]}}}<>"",COUNTIF({{oinv.scen}},{{v#{A["Scen"]}}})>0),{{v#{A["Scen"]}}},"Base")']
     for (a, k, lab), v in zip(extra, vals):
         T.rows.append({"id": a, "name": "Derived control: " + lab, "base": "-", "st": "-", "ov": "-", "ovv": "-", "v": v, "val": "OK"})
+        if k == "OInv":
+            T.cells[(len(T.rows) - 1, "v")] = ("L", None)
         for c in ("base", "st", "ov", "ovv", "val") + (("v",) if k == "Mode" else ()):
             T.cells[(len(T.rows) - 1, c)] = ("S", None)
 
@@ -114,8 +150,8 @@ def eff(m, key, sheet, purpose, src, pre, keyf, keyh="Price Key"):
     pre(b)
     b.grp("Effectivity").r("scen")
     b.c("key", keyh, keyf, "key")
-    b.c("f", "From Index", f"IF(ISNUMBER({{{src}.f@0}}),{idx('{' + src + '.f@0}')},9999)", "index")
-    b.c("to", "To Index", f"IF(ISNUMBER({{{src}.to@0}}),{idx('{' + src + '.to@0}')},9999)", "index")
+    b.c("f", "Window Start", f"IF(ISNUMBER({{{src}.f@0}}),INT({{{src}.f@0}}),99999)", "date")
+    b.c("to", "Window End", f"IF(ISNUMBER({{{src}.to@0}}),INT({{{src}.to@0}}),99999)", "date")
     b.c("code", "Selection Code", 'IF({scen}="Base",{n},{n}*1000)', "code", fmt="int")
     b.c("ovl", "Overlapping Records", 'COUNTIFS({key*},{key},{scen*},{scen},{f*},"<="&{to},{to*},">="&{f})-1', "count")
     return b
@@ -125,6 +161,12 @@ EFFC = lambda src: [srcbad(src), ("{ovl}>0", "OVERLAPPING RECORDS")]
 
 
 def build_std(m):
+    b = mirror(m, "txc_c", "Tax Rate Change Calc", "Effective windows of dated tax rate changes.", "txc")
+    b.r("tgt").grp("Rate").r("rate").c("rec", "Recoverable Share", "N({txc.rec@0})", "%").c("ers", "Effective Recoverable Share", 'IF(Ctl_TaxReg="Registered",{rec},0)', "%")
+    b.grp("Effectivity").c("key", "Rate Key", "{tgt}", "key").c("f", "Window Start", "IF(ISNUMBER({txc.f@0}),INT({txc.f@0}),99999)", "date").c("to", "Window End", "IF(ISNUMBER({txc.to@0}),INT({txc.to@0}),99999)", "date")
+    b.c("code", "Selection Code", "{n}", "code", fmt="int").c("ovl", "Overlapping Records", 'COUNTIFS({key*},{key},{f*},"<="&{to},{to*},">="&{f})-1', "count")
+    b.v(EFFC("txc")).done()
+
     # ---- prices
     def pre(b):
         b.r("mat").r("sup").grp("Price").r("q").r("p")
@@ -139,7 +181,7 @@ def build_std(m):
     b.grp("Units").l("ur", "Purchase Unit Row", find("unit", "id", "{pu}"), "row").l("br", "Base Unit Row", find("unit", "id", "{bu}"), "row")
     b.c("conv", "Base Units per Purchase Unit", f'IF(OR({{ur}}=0,{{br}}=0),0,IF({at("unit","base","{ur}")}={at("unit","base","{br}")},{at("unit","f","{ur}",0)}/{at("unit","f","{br}",1)},N({{mat.pack@0}})))', "factor")
     life(b, "mat")
-    b.grp("Selected Price").l("asof", "As-Of Index", "Ctl_AsOfI", "index").l("code", "Selection Code", selcode("pa", '{id}&"|"&{sup}', "{asof}"), "code", fmt="int").c("pr", "Price Record No", decode("{code}"), "row")
+    b.grp("Selected Price").l("asof", "As-Of Date", "Ctl_AsOf", "date").l("code", "Selection Code", selcode("pa", '{id}&"|"&{sup}', "{asof}"), "code", fmt="int").c("pr", "Price Record No", decode("{code}"), "row")
     b.l("q", "Purchase Qty", at("pa", "q", "{pr}"), "purchase units").l("p", "Purchase Price", at("pa", "p", "{pr}"), "CAD").r("y")
     b.grp("Unit Cost").c("uq", "Usable Qty", 'IF(OR({pr}=0,{conv}<=0,N({y})<=0),"",N({q})*{conv}*{y})', "base units")
     b.c("cb", "Cost per Base Unit", 'IF({uq}="","",N({p})/(N({q})*{conv}))', "CAD/base unit").c("cu", "Cost per Usable Unit", 'IF({uq}="","",N({p})/{uq})', "CAD/usable unit")
@@ -153,18 +195,20 @@ def build_std(m):
     b.v(EFFC("wage") + [(neg("bur"), "MISSING BURDEN")]).done()
 
     b = mirror(m, "sl", "Standard Labour Calc", "Standard labour cost of each task mapped to a recipe.", "ram")
-    b.r("rm").r("sa").grp("Hours").l("sr", "Activity Row", find("sa", "id", "{sa}"), "row").l("lab", "Labour Role ID", at("sa", "lab", "{sr}"), "ID")
+    b.r("rm").r("rv").r("sa").c("lk", "Labour Key", 'IF({rv}="","R|"&{rm},"V|"&{rv})', "key").grp("Hours").l("sr", "Activity Row", find("sa", "id", "{sa}"), "row").l("lab", "Labour Role ID", at("sa", "lab", "{sr}"), "ID")
     b.r("q").l("h", "Hours per Driver Unit", at("sa", "h", "{sr}", 0), "person-hours").c("hrs", "Standard Labour Hours", "N({q})*N({h})", "person-hours")
-    b.grp("Rate").l("asof", "As-Of Index", "Ctl_AsOfI", "index").l("code", "Selection Code", selcode("wa", "{lab}", "{asof}"), "code", fmt="int").c("wr", "Wage Record No", decode("{code}"), "row")
+    b.grp("Rate").l("asof", "As-Of Date", "Ctl_AsOf", "date").l("code", "Selection Code", selcode("wa", "{lab}", "{asof}"), "code", fmt="int").c("wr", "Wage Record No", decode("{code}"), "row")
     b.l("w", "Hourly Wage", at("wa", "w", "{wr}"), "CAD/hour").l("bur", "Effective Burden", at("wa", "bur", "{wr}"), "%").c("lw", "Loaded Hourly Cost", "N({w})*(1+N({bur}))", "CAD/hour")
     b.grp("Cost").c("cost", "Standard Activity Cost", "{hrs}*{lw}", "CAD")
-    b.v([srcbad("ram"), (f'{at("sa","st","{sr}")}<>"Active"', "INACTIVE ACTIVITY"), ("{wr}=0", "NO APPLICABLE WAGE")]).done()
+    b.v([srcbad("ram"), (f'{at("sa","st","{sr}")}<>"Active"', "INACTIVE ACTIVITY"), ("{wr}=0", "NO APPLICABLE WAGE"), ('AND({rv}<>"",COUNTIFS({rv.id},{rv},{rv.rm},{rm})=0)', "VERSION OF ANOTHER RECIPE")]).done()
 
     # ---- recipe versions
     def pre(b):
         b.r("rm").r("type").r("q").l("rr", "Recipe Row", find("rm", "id", "{rm}"), "row").l("u", "Output Unit", at("rm", "u", "{rr}"), "unit")
     b = eff(m, "rvc", "Recipe Version Calc", "Recipe versions eligible for the selected scenario.", "rv", pre, "{rm}", "Version Key")
-    b.l("last", "Last Valid Index", f'IF({{rr}}=0,9999,IF(AND(INDEX({{rm.st}},{{rr}})="Inactive",ISNUMBER(INDEX({{rm.off}},{{rr}}))),{idx("INDEX({rm.off},{rr})")}-1,9999))', "index")
+    b.l("mst", "Recipe Status", at("rm", "st", "{rr}")).l("moff", "Recipe Inactive From", atn("rm", "off", "{rr}"), "month")
+    b.c("last", "Last Valid Index", f'IF(AND({{mst}}="Inactive",ISNUMBER({{moff}})),{idx("{moff}")}-1,9999)', "index")
+    b.l("own", "Version Labour Rows", 'COUNTIF({sl.lk},"V|"&{id})', "count").c("lk", "Labour Key", 'IF({own}>0,"V|"&{id},"R|"&{rm})', "key")
     b.v(EFFC("rv")).done()
 
     b = mirror(m, "rlc", "Recipe Line Calc", "Normalizes each recipe line to base units and costs it at standard rates.", "rl", '{rl.st@0}<>"Active"')
@@ -178,8 +222,8 @@ def build_std(m):
     b.c("nq", "Normalized Qty", "N({q})*{cf}", "input units").c("per", "Qty per Output Unit", "IF(N({bq})>0,{nq}/{bq},0)", "input units", fmt="rate")
     b.c("isb", "Batch Basis", 'IF(AND({type}="Component",{u}="batch"),1,0)', "0/1")
     b.grp("Direct Material").l("mc", "Material Unit Cost", f'IF({{type}}="Material",{at("muc","cu","{ir}")},"")', "CAD/unit").c("mx", "Direct Material Cost", 'IF({type}="Material",{nq}*N({mc}),0)', "CAD")
-    b.c("mbad", "Line Failure", 'IFERROR(IF(OR({rl.bad@0}=1,{ir}=0,{cf}<=0,N({bq})<=0,AND({type}="Material",NOT(ISNUMBER({mc}))),AND({type}="Component",OR({ptype}="Component",INDEX({rm.type},{ir})<>"Component"))),1,0),1)', "0/1")
-    b.grp("Component").l("ccode", "Component Selection Code", f'IF({{type}}="Component",{selcode("rvc","{inp}","Ctl_AsOfI")},0)', "code", fmt="int").c("cr", "Component Version Row", decode("{ccode}"), "row")
+    b.c("mbad", "Line Failure", 'IFERROR(IF(OR({rl.bad@0}=1,{ir}=0,{cf}<=0,N({bq})<=0,AND({type}="Material",NOT(ISNUMBER({mc}))),AND({type}="Component",OR({ptype}="Component",IF(AND({type}="Component",{ir}>0),INDEX({rm.type},{ir}),"")<>"Component"))),1,0),1)', "0/1")
+    b.grp("Component").l("ccode", "Component Selection Code", f'IF({{type}}="Component",{selcode("rvc","{inp}","Ctl_AsOf")},0)', "code", fmt="int").c("cr", "Component Version Row", decode("{ccode}"), "row")
     b.l("uc", "Unit Cost", f'IF({{type}}="Material",{{mc}},IF({{isb}}=1,{at("cc","bm","{cr}")},{at("cc","um","{cr}")}))', "CAD/unit")
     b.c("x", "Extended Cost", "{nq}*N({uc})", "CAD")
     b.l("ul", "Component Labour Rate", f'IF({{isb}}=1,{at("cc","bl","{cr}",0)},{at("cc","ul","{cr}",0)})', "CAD/unit").c("xl", "Extended Component Labour", "{nq}*N({ul})", "CAD")
@@ -188,31 +232,44 @@ def build_std(m):
     b = mirror(m, "cc", "Component Cost Calc", "Standard batch and unit cost of each component recipe version.", "rvc", '{rvc.type@0}<>"Component"')
     b.r("rm").l("name", "Recipe Name", at("rm", "name", "{rvc.rr@0}")).r("u").r("q")
     b.grp("Materials").l("nl", "Line Count", "COUNTIF({rlc.rv},{id})", "count").l("bm", "Batch Material Cost", "SUMIF({rlc.rv},{id},{rlc.mx})", "CAD").c("um", "Material Cost per Unit", "IF(N({q})>0,{bm}/{q},0)", "CAD/unit")
-    b.grp("Labour").l("bl", "Batch Labour Cost", "SUMIF({sl.rm},{rm},{sl.cost})", "CAD").c("ul", "Labour Cost per Unit", "IF(N({q})>0,{bl}/{q},0)", "CAD/unit")
-    b.l("lf", "Input Failures", "SUMIF({rlc.rv},{id},{rlc.mbad})+SUMIF({sl.rm},{rm},{sl.bad})", "count")
+    b.grp("Labour").l("bl", "Batch Labour Cost", "SUMIF({sl.lk},{rvc.lk@0},{sl.cost})", "CAD").c("ul", "Labour Cost per Unit", "IF(N({q})>0,{bl}/{q},0)", "CAD/unit")
+    b.c("lf", "Input Failures", "SUMIF({rlc.rv},{id},{rlc.mbad})+SUMIF({sl.lk},{rvc.lk@0},{sl.bad})", "count")
     b.v([srcbad("rvc"), ("{nl}=0", "NO RECIPE LINES"), ("{lf}>0", "INVALID INPUT LINE")]).done()
 
     b = mirror(m, "ruc", "Recipe Unit Cost", "Standard material and labour cost of each finished recipe version.", "rvc", '{rvc.type@0}<>"Finished Product"')
     b.r("rm").r("u").r("q")
     b.grp("Materials").l("nl", "Line Count", "COUNTIF({rlc.rv},{id})", "count").l("bm", "Batch Material Cost", "SUMIF({rlc.rv},{id},{rlc.x})", "CAD").c("um", "Material Cost per Unit", "IF(N({q})>0,{bm}/{q},0)", "CAD/unit")
-    b.grp("Labour").l("ol", "Own Batch Labour", "SUMIF({sl.rm},{rm},{sl.cost})", "CAD").l("cl", "Component Batch Labour", "SUMIF({rlc.rv},{id},{rlc.xl})", "CAD").c("ul", "Labour Cost per Unit", "IF(N({q})>0,({ol}+{cl})/{q},0)", "CAD/unit")
-    b.l("lf", "Input Failures", "SUMIF({rlc.rv},{id},{rlc.bad})+SUMIF({sl.rm},{rm},{sl.bad})", "count")
+    b.grp("Labour").l("ol", "Own Batch Labour", "SUMIF({sl.lk},{rvc.lk@0},{sl.cost})", "CAD").l("cl", "Component Batch Labour", "SUMIF({rlc.rv},{id},{rlc.xl})", "CAD").c("ul", "Labour Cost per Unit", "IF(N({q})>0,({ol}+{cl})/{q},0)", "CAD/unit")
+    b.c("lf", "Input Failures", "SUMIF({rlc.rv},{id},{rlc.bad})+SUMIF({sl.lk},{rvc.lk@0},{sl.bad})", "count")
     b.v([srcbad("rvc"), ("{nl}=0", "NO RECIPE LINES"), ("{lf}>0", "INVALID INPUT LINE")]).done()
 
     # ---- overhead standards
     b = mirror(m, "occ", "Operating Cost Calc", "Operating costs in scope, with effective windows and standard rates.", "oc", 'OR({oc.st@0}<>"Active",AND({oc.scen@0}<>"Base",{oc.scen@0}<>Ctl_Scen))')
     b.r("name").r("cls").r("beh").r("drv").r("cp").r("rec").r("scen")
-    b.grp("Window").c("f", "From Index", f"IF(ISNUMBER({{oc.f@0}}),{idx('{oc.f@0}')},-9999)", "index").c("to", "To Index", f"IF(ISNUMBER({{oc.to@0}}),{idx('{oc.to@0}')},9999)", "index")
+    b.grp("Window").c("f", "From Index", f"IF({{rec}}<>\"Recurring\",99999,IF(ISNUMBER({{oc.f@0}}),{idx('{oc.f@0}')},-9999))", "index").c("to", "To Index", f"IF(ISNUMBER({{oc.to@0}}),{idx('{oc.to@0}')},9999)", "index")
     b.c("oh", "Is Overhead", 'IF(OR({cls}="VOH",{cls}="FOH"),1,0)', "0/1")
+    b.r("rpl").c("rr", "Replaced By Row", 'IF({scen}="Base",IFERROR(MATCH({id},{rpl*},0),0),0)', "row")
+    b.c("rf", "Replaced From Index", "IF({rr}=0,99999,INDEX({f*},{rr}))", "index").c("rt", "Replaced To Index", "IF({rr}=0,-99999,INDEX({to*},{rr}))", "index")
+    b.c("rid", "Resolved Cost Row", "IF({rr}=0,{n},{rr})", "row")
+    b.grp("Payment and Tax").r("terms").r("tax").l("tmr", "Terms Row", 'IF({terms}="",0,' + find("terms", "id", "{terms}") + ")", "row")
+    b.l("lag", "Settlement Lag Months", at("terms", "lag", "{tmr}", 0), "months").l("days", "Settlement Days", at("terms", "days", "{tmr}", 0), "days").l("adv", "Advance Payment Months", at("terms", "adv", "{tmr}", 0), "months").c("off", "Payment Offset Months", "N({lag})-N({adv})", "months")
     b.grp("Rates").r("amt", u="CAD").l("cr", "Cost Pool Row", find("cpool", "id", "{cp}"), "row").l("nc", "Normal Capacity", at("cpool", "nc", "{cr}", 0), "driver units")
-    b.c("std", "Standard Allocation Rate", 'IF({cls}="FOH",IF(N({nc})>0,N({amt})/{nc},0),IF(AND({cls}="VOH",{drv}="Gross units"),N({amt}),0))', "CAD/unit")
-    b.c("now", "Applies at As-Of", "IF(AND({f}<=Ctl_AsOfI,{to}>=Ctl_AsOfI),1,0)", "0/1")
-    b.v([srcbad("oc"), (f'AND({{oh}}=1,{at("cpool","type","{cr}")}<>"Overhead")', "INVALID COST POOL")]).done()
+    b.l("nd", "Normal Driver per Month", f'IF({{drv}}="Sessions",{atn("cpool","ns","{cr}")},IF({{drv}}="Kitchen hours",{atn("cpool","nh","{cr}")},""))', "driver units")
+    taxlook(b, "tax", "Ctl_AsOf")
+    b.c("load", "Standard Cost Load", "1+{tr}*(1-{trs})", "factor")
+    b.c("std", "Standard Allocation Rate", 'IF({oh}=0,0,IF({drv}="Gross units",N({amt}),IF(N({nc})<=0,0,IF({drv}="Month",N({amt}),N({amt})*N({nd}))/{nc}))*{load})', "CAD/unit")
+    b.c("smiss", "Normal Driver Missing", 'IF(AND({oh}=1,OR({drv}="Sessions",{drv}="Kitchen hours"),NOT(ISNUMBER({nd}))),1,0)', "0/1")
+    b.c("now", "Applies at As-Of", "IF(AND({f}<=Ctl_AsOfI,{to}>=Ctl_AsOfI,OR(Ctl_AsOfI<{rf},Ctl_AsOfI>{rt})),1,0)", "0/1")
+    b.v([srcbad("oc"), (f'AND({{oh}}=1,{at("cpool","type","{cr}")}<>"Overhead")', "INVALID COST POOL"), (f'AND({{tax}}<>"",{at("tax","st","{txr}")}<>"Active")', "INVALID TAX TREATMENT"),
+         (f'AND({{rpl}}<>"",COUNTIFS({{oc.id}},{{rpl}},{{oc.cls}},{{cls}},{{oc.rec}},{{rec}})=0)', "REPLACEMENT MISMATCH")]).done()
 
     b = mirror(m, "soh", "Standard Overhead Rates", "Standard overhead per driver unit for each cost pool.", "cpool", "FALSE()")
     b.r("type").r("nc").grp("Standard Rates")
     b.l("v", "Std VOH Rate", sumifs("occ", "std", ("cp", "{id}"), ("cls", '"VOH"'), ("now", "1")), "CAD/unit")
-    b.l("f", "Std FOH Rate", sumifs("occ", "std", ("cp", "{id}"), ("cls", '"FOH"'), ("now", "1")), "CAD/unit")
+    b.l("fc", "Std FOH Rate excluding Depreciation", sumifs("occ", "std", ("cp", "{id}"), ("cls", '"FOH"'), ("now", "1")), "CAD/unit")
+    b.l("md", "Standard Manufacturing Depreciation", "SUMIF({ac.cp},{id},{ac.smd})", "CAD")
+    b.c("f", "Std FOH Rate", "{fc}+IF(N({nc})>0,{md}/{nc},0)", "CAD/unit")
+    b.l("smiss", "Missing Normal Drivers", sumifs("occ", "smiss", ("cp", "{id}"), ("now", "1")), "count")
     b.v([srcbad("cpool")]).done()
 
     # ---- packaging
@@ -227,7 +284,7 @@ def build_std(m):
     # ---- standard UPC
     b = mirror(m, "supc", "Standard UPC", "Standard unit production cost of each physical product at normal capacity.", "prd", "FALSE()")
     b.r("name").r("rm").r("cp").r("meth")
-    b.grp("Inputs").l("code", "Selection Code", selcode("rvc", "{rm}", "Ctl_AsOfI"), "code", fmt="int").c("vr", "Version Row", decode("{code}"), "row")
+    b.grp("Inputs").l("code", "Selection Code", selcode("rvc", "{rm}", "Ctl_AsOf"), "code", fmt="int").c("vr", "Version Row", decode("{code}"), "row")
     b.c("y", "Standard Production Yield", 'IF({prd.yo@0}="",Ctl_Yield,{prd.yo@0})', "%").c("wt", "Driver Weight", 'IF({prd.wt@0}="",1,{prd.wt@0})', "factor")
     b.l("cr", "Cost Pool Row", find("soh", "id", "{cp}"), "row"); life(b, "prd")
     b.grp("Per Gross Unit").l("dm", "Standard DM per Gross Unit", at("ruc", "um", "{vr}", 0), "CAD/unit").l("dl", "Standard DL per Gross Unit", at("ruc", "ul", "{vr}", 0), "CAD/unit")
@@ -237,7 +294,7 @@ def build_std(m):
     b.l("sp", "Sale Packaging per Unit Sold", 'SUMIF({pkc.dk},{id}&"|Physical units sold",{pkc.x})', "CAD/unit")
     b.l("np", "Packaging Lines", "COUNTIF({pkc.tgt},{id})", "count").l("pf", "Packaging Failures", "SUMIF({pkc.tgt},{id},{pkc.bad})", "count")
     b.v([srcbad("prd"), ('AND({prd.st@0}="Active",{vr}=0)', "NO APPLICABLE RECIPE"), (f'AND({{vr}}>0,{at("ruc","bad","{vr}",1)}=1)', "INVALID RECIPE COST"), (f'AND({{vr}}>0,{at("ruc","u","{vr}")}<>{{prd.u@0}})', "UNIT MISMATCH"), (badyield("y"), "INVALID YIELD"),
-         ('({prd.pkg@0}="Configured")<>({np}>0)', "PACKAGING SETUP MISMATCH"), ("{pf}>0", "INVALID PACKAGING")]).done()
+         ('({prd.pkg@0}="Configured")<>({np}>0)', "PACKAGING SETUP MISMATCH"), ("{pf}>0", "INVALID PACKAGING"), (f'{at("soh","smiss","{cr}",0)}>0', "MISSING NORMAL DRIVER")]).done()
 
     b = mirror(m, "scc", "SKU Composition Calc", "Assigns each active composition line a slot and costs it at standard rates.", "sc")
     b.r("sku").r("prd").r("q")
@@ -246,15 +303,22 @@ def build_std(m):
     b.c("sp", "Extended Sale Packaging", f'N({{q}})*{at("supc","sp","{pr}",0)}', "CAD")
     b.v([srcbad("sc"), (f'{at("supc","bad","{pr}",1)}=1', "INVALID PRODUCT COST")]).done()
 
-    b = mirror(m, "ssku", "Standard SKU Cost", "Standard cost of each selling SKU.", "sku", "FALSE()")
+    b = mirror(m, "ssku", "Standard SKU Cost", "Standard cost of each selling SKU. The reference price is the first channel price in force at the as-of date, net of tax.", "sku", "FALSE()")
     b.r("name").r("tax"); life(b, "sku")
     b.grp("Composition").l("nc", "Component Count", "COUNTIF({scc.sku},{id})", "count").l("pcs", "Physical Units", "SUMIF({scc.sku},{id},{scc.q})", "physical units").c("type", "SKU Type", 'IF(AND({nc}=1,{pcs}=1),"Single","Bundle")')
     b.grp("Standard Cost").l("c", "Component Cost", "SUMIF({scc.sku},{id},{scc.x})", "CAD")
-    b.l("p", "Sale Packaging Cost", 'SUMIF({scc.sku},{id},{scc.sp})+SUMIF({pkc.dk},{id}&"|SKU units sold",{pkc.x})', "CAD").c("t", "Standard SKU Cost", "{c}+{p}", "CAD")
-    b.l("np", "Packaging Lines", "COUNTIF({pkc.tgt},{id})", "count").l("f", "Input Failures", "SUMIF({scc.sku},{id},{scc.bad})+SUMIF({pkc.tgt},{id},{pkc.bad})", "count")
+    b.c("p", "Sale Packaging Cost", 'SUMIF({scc.sku},{id},{scc.sp})+SUMIF({pkc.dk},{id}&"|SKU units sold",{pkc.x})', "CAD").c("t", "Standard SKU Cost", "{c}+{p}", "CAD")
+    b.grp("Reference Price").l("ro_", "Reference Order", "MINIFS({cpc.now},{cpc.sku},{id})", "index").c("rp", "Reference Price Row", "IF({ro_}>=9999,0,MOD({ro_},1000))", "row")
+    b.l("rch", "Reference Channel ID", at("cpc", "chn", "{rp}"), "ID").l("rpr", "Reference Channel Price", at("cpc", "np", "{rp}"), "CAD/SKU")
+    b.c("rgp", "Standard Gross Profit", 'IF({rp}=0,"N/A",N({rpr})-{t})', "CAD/SKU").c("rgm", "Standard Gross Margin", 'IF(N({rpr})=0,"N/A",{rgp}/{rpr})', "%")
+    b.grp("Inputs").l("np", "Packaging Lines", "COUNTIF({pkc.tgt},{id})", "count").c("f", "Input Failures", "SUMIF({scc.sku},{id},{scc.bad})+SUMIF({pkc.tgt},{id},{pkc.bad})", "count")
     b.v([srcbad("sku"), ('AND({sku.st@0}="Active",{nc}=0)', "NO COMPOSITION"), (f'{{nc}}>{cap("slots")}', "TOO MANY COMPONENTS"), ('AND({sku.st@0}="Active",({sku.pkg@0}="Configured")<>({np}>0))', "PACKAGING SETUP MISMATCH"), ("{f}>0", "INVALID COMPONENT COST")]).done()
 
     def pre(b):
         b.r("sku").r("chn").grp("Price").r("p").c("basis", "Price Basis", 'IF({cprice.basis@0}="",Ctl_Basis,{cprice.basis@0})').r("tax")
     b = eff(m, "cpc", "Channel Price Calc", "Channel prices eligible for the selected scenario.", "cprice", pre, '{sku}&"|"&{chn}')
+    b.grp("Standard Price").c("now", "Reference Order", 'IF(AND({f}<=N(Ctl_AsOf),{to}>=N(Ctl_AsOf)),IF({scen}="Base",1000,0)+{n},9999)', "index")
+    b.l("etax", "Effective Tax Treatment ID", 'IF({tax}<>"",{tax},IFERROR(INDEX({sku.tax},MATCH({sku},{sku.id},0)),""))', "ID")
+    taxlook(b, "etax", "Ctl_AsOf", rec=False)
+    b.c("np", "Net Price", 'IF({basis}="Tax Inclusive",N({p})/(1+N({tr})),N({p}))', "CAD/SKU")
     b.v(EFFC("cprice")).done()

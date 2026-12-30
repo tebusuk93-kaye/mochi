@@ -3,6 +3,7 @@ import json, re, zipfile, html
 from collections import Counter
 from openpyxl.utils import column_index_from_string as ci
 from build import *
+from cache import fhash
 
 CELL = re.compile(r'<c r="([A-Z]+)(\d+)"(?: s="(\d+)")?(?: t="(\w+)")?(?:/>|>(.*?)</c>)')
 XREF = re.compile(r"'[^']+'!|\b(?:Ctl|Scn|Rdy)_\w+")
@@ -30,6 +31,7 @@ def check(mode):
             x = rd(n)
             tables[re.search(r' name="([^"]+)"', x)[1]] = (re.search(r'ref="([^"]+)"', x)[1], [html.unescape(c) for c in re.findall(r'<tableColumn [^>]*name="([^"]+)"', x)])
     want = {"I": "0000FF", "L": "008000", "C": "000000", "S": "000000"}
+    uncached, valx = [], set()
     lay, colr, sep, forb, hdrs, dvbad, rngbad, hard, order, mixed, greenloc = [[] for _ in range(11)]
     cnt = Counter(); longest = 0; ndv = 0; sig = {}
     caps = {t.sheet: t.cap for t in m.T.values()}
@@ -68,6 +70,10 @@ def check(mode):
             if kind in "LC" and not f:
                 hard.append(f"{T.sheet}!{L}{r}")
             if f:
+                if ty == "str":
+                    cnt["str"] += 1
+                if "<v>" not in body:
+                    uncached.append(f"{T.sheet}!{L}{r}")
                 f = html.unescape(f[1]); h = hash((h, L, r, f)); longest = max(longest, len(f)); cnt["f"] += 1
                 if r in (9, 10, last) or T.cap <= 60:
                     if re.search(r"\b(INDIRECT|OFFSET|XLOOKUP|NOW|TODAY|RAND)\(", f) or "[" in f:
@@ -77,10 +83,13 @@ def check(mode):
                             rngbad.append(f"{T.sheet}!{L}{r}")
                         if T.key != "cov" and T.cap > 60 and a == c2 and (int(b), int(d)) != (9, 8 + caps[sh]) and T.key != "sm":
                             rngbad.append(f"{T.sheet}!{L}{r} {sh}")
+                    if kind == "C" and XREF.search(f) and r in (9, 10):
+                        if col.key in ("val", "bad"):
+                            valx.add(T.sheet)
+                        elif f"{T.sheet}: {col.hdr}" not in mixed:
+                            mixed.append(f"{T.sheet}: {col.hdr}")
                     if r == 10 and T.cap > 60 or r == 9 and T.cap <= 60 and not T.cells:
                         xr = bool(XREF.search(f))
-                        if kind == "C" and xr and col.key not in ("val", "bad"):
-                            mixed.append(f"{T.sheet}: {col.hdr}")
                         if kind == "L" and not xr:
                             greenloc.append(f"{T.sheet}: {col.hdr}")
                         if kind in "LC" and col.key not in ("val", "bad"):
@@ -114,7 +123,7 @@ def check(mode):
     rec("S08", mode, "Cross-sheet ranges cover the full capacity of their source", rngbad)
     rec("S09", mode, "Dropdowns use table references; no COUNTA ranges", dvbad, f"{ndv} list validations, {sum(n.startswith('Rng_') for n in names)} table-based names")
     rec("S10", mode, "Same-row calculations read only columns to their left", order)
-    need = dict(sales=800, prod=400, shift=400, purch=400, opk=800, oxp=200, mat=40, rl=100, pk=50, cal=36, exp=3200)
+    need = dict(sales=800, prod=400, shift=400, purch=400, qty=800, oxp=200, mat=40, rl=100, pk=50, cal=36, exp=3200)
     bad = [k for k, v in need.items() if m.T[k].cap != v] + [k for k, (a, b, _) in CAP.items() if b and a < b]
     for T in m.T.values():
         if T.src and T.src != "cal" and T.cap not in (m.T[T.src].cap, m.T[T.src].cap * 36, m.T[T.src].cap * 4):
@@ -126,12 +135,16 @@ def check(mode):
         left += [r["id"] for r in m.T["asm"].rows if r["v"] is not None and r["id"] not in ("ASM-001", "ASM-002", "ASM-003", "ASM-004", "ASM-HORIZON")]
         left += [r["id"] for r in m.T["ob"].rows if r.get("v") not in (None, "Derived")]
         rec("S13", mode, "Production holds no records or business assumptions", left, "Only units, generic categories and structural defaults")
-    return m, sig, mixed, greenloc
+    rec("S15", mode, "No calculation column mixes cross-sheet references with local arithmetic", mixed, f"{len(m.split)} columns separated; validation columns on {len(valx)} sheets are the documented exception")
+    info = json.loads((ROOT / "results_cache.json").read_text()).get(NAMES[mode], {})
+    bad = uncached + ([] if info.get("cached") == cnt["f"] and info.get("formula_sha256") == fhash(ROOT / NAMES[mode]) and cnt["str"] else ["cache record"])
+    rec("S16", mode, "Every formula carries its recalculated result and formulas are unchanged by caching", bad, f"{cnt['f']} cached results")
+    return m, sig, mixed, greenloc, sorted(valx)
 
 
 if __name__ == "__main__":
-    a, sa, mixed, gl = check("DEMO")
-    b, sb, _, _ = check("PRODUCTION")
+    a, sa, mixed, gl, valx = check("DEMO")
+    b, sb, _, _, _ = check("PRODUCTION")
     rec("S14", "PRODUCTION", "DEMO and Production share identical formulas on every common sheet", [k for k in sb if sa[k] != sb[k]], f"{len(sb)} common sheets")
-    (ROOT / "results_structural.json").write_text(json.dumps(dict(tests=RES, mixed=mixed, green_local=gl), indent=1))
+    (ROOT / "results_structural.json").write_text(json.dumps(dict(tests=RES, mixed=mixed, green_local=gl, split=len(a.split), validation_exceptions=valx), indent=1))
     print(len(mixed), gl)

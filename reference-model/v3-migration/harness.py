@@ -115,6 +115,12 @@ class Book:
         return dst
 
 
+# Former V2 key IDs used by the regression cases.
+ALIAS = {a: f"Base|2026-{mo:02d}|POOL-{pool}|PRD-{p}" for a, mo, pool, p in (
+    ("OK-001", 1, "M1", "STR"), ("OK-002", 1, "M1", "MAT"), ("OK-003", 1, "M1", "TEA"), ("OK-008", 1, "M1", "CUS"), ("OK-009", 1, "M1", "BLK"),
+    ("OK-M4-01", 4, "M4", "STR"), ("OK-X2", 2, "X2", "TEA"), ("OK-D2", 1, "D2", "STR"))}
+
+
 class Res:
     def __init__(self, m, path):
         self.m = m
@@ -138,6 +144,7 @@ class Res:
         raise KeyError((k, c, val, more))
 
     def at(self, k, idv, c, **more):
+        idv = ALIAS.get(idv, idv)
         return self(k, c, self.find(k, "id", idv, **more))
 
     def fs(self, k, line, j=0):
