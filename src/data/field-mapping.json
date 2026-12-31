@@ -1,0 +1,6727 @@
+{
+  "registerVersion": "1.0.0",
+  "modelVersion": "V3 v1.1",
+  "headerRow": 8,
+  "firstDataRow": 9,
+  "tables": [
+    {
+      "sheet": "Assumptions",
+      "table": "tblAssumptions",
+      "ref": "B8:I34",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 34,
+      "capacity": 26,
+      "idHeader": "Assumption ID",
+      "columns": [
+        {
+          "header": "Assumption ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Category",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Data Type",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Unit",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Value",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "value",
+          "group": "Input",
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        }
+      ],
+      "inputColumns": [
+        "Assumption ID",
+        "Category",
+        "Name",
+        "Data Type",
+        "Unit",
+        "Value",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": []
+    },
+    {
+      "sheet": "Assumption Overrides",
+      "table": "tblAssumptionOverrides",
+      "ref": "B8:I38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Assumption ID",
+      "columns": [
+        {
+          "header": "Assumption ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Assumption Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Override Value",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "value",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Assumption ID",
+        "Scenario ID",
+        "Override Value"
+      ],
+      "calculatedColumns": [
+        "Assumption Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Category Master",
+      "table": "tblCategoryMaster",
+      "ref": "B8:F88",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 88,
+      "capacity": 80,
+      "idHeader": "Category",
+      "columns": [
+        {
+          "header": "Category",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "enum",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Allowed Value",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Description",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Category",
+        "Allowed Value",
+        "Description"
+      ],
+      "calculatedColumns": [
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Unit Conversion Master",
+      "table": "tblUnitConversionMaster",
+      "ref": "B8:G38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Unit",
+      "columns": [
+        {
+          "header": "Unit",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "unit",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Dimension",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Base Unit",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "unit",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Factor to Base Unit",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "factor",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Unit",
+        "Dimension",
+        "Base Unit",
+        "Factor to Base Unit"
+      ],
+      "calculatedColumns": [
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Payment Terms Master",
+      "table": "tblPaymentTermsMaster",
+      "ref": "B8:R28",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 28,
+      "capacity": 20,
+      "idHeader": "Payment Terms ID",
+      "columns": [
+        {
+          "header": "Payment Terms ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Terms Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Settlement Type",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "enum",
+          "group": "Settlement",
+          "kind": "input"
+        },
+        {
+          "header": "Settlement Lag Months",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "months",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Settlement Days",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "days",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Advance Payment Months",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "months",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Deposit Share",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "%",
+          "group": "Customer Deposits",
+          "kind": "input"
+        },
+        {
+          "header": "Deposit Lead Months",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "months",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Fee Percentage",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "%",
+          "group": "Processing Fees",
+          "kind": "input"
+        },
+        {
+          "header": "Fixed Fee per Order",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "CAD/order",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Fee Base",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Fee Settlement",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name Check",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Payment Terms ID",
+        "Terms Name",
+        "Settlement Type",
+        "Settlement Lag Months",
+        "Settlement Days",
+        "Advance Payment Months",
+        "Deposit Share",
+        "Deposit Lead Months",
+        "Fee Percentage",
+        "Fixed Fee per Order",
+        "Fee Base",
+        "Fee Settlement",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Tax Treatment Master",
+      "table": "tblTaxTreatmentMaster",
+      "ref": "B8:K18",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 18,
+      "capacity": 10,
+      "idHeader": "Tax Treatment ID",
+      "columns": [
+        {
+          "header": "Tax Treatment ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Treatment Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Tax Rate",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "%",
+          "group": "Tax",
+          "kind": "input"
+        },
+        {
+          "header": "Recoverable Share",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "%",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Data Status",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name Check",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Tax Treatment ID",
+        "Treatment Name",
+        "Tax Rate",
+        "Recoverable Share",
+        "Data Status",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Tax Rate Changes",
+      "table": "tblTaxRateChanges",
+      "ref": "B8:L38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Rate Change ID",
+      "columns": [
+        {
+          "header": "Rate Change ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Tax Treatment ID or INCOME",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Tax Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Tax Rate",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "%",
+          "group": "Tax",
+          "kind": "input"
+        },
+        {
+          "header": "Recoverable Share",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "%",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Effective From",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "date",
+          "group": "Effectivity",
+          "kind": "input"
+        },
+        {
+          "header": "Effective To",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Rate Change ID",
+        "Tax Treatment ID or INCOME",
+        "Tax Rate",
+        "Recoverable Share",
+        "Effective From",
+        "Effective To",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Tax Name",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Supplier Master",
+      "table": "tblSupplierMaster",
+      "ref": "B8:J28",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 28,
+      "capacity": 20,
+      "idHeader": "Supplier ID",
+      "columns": [
+        {
+          "header": "Supplier ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Supplier Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms ID",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "ID",
+          "group": "Terms",
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Name",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Status",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name Check",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Supplier ID",
+        "Supplier Name",
+        "Payment Terms ID",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Payment Terms Name",
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Sales Channel Master",
+      "table": "tblSalesChannelMaster",
+      "ref": "B8:J18",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 18,
+      "capacity": 10,
+      "idHeader": "Channel ID",
+      "columns": [
+        {
+          "header": "Channel ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Channel Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms ID",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "ID",
+          "group": "Terms",
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Name",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Status",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name Check",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Channel ID",
+        "Channel Name",
+        "Payment Terms ID",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Payment Terms Name",
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Customer Master",
+      "table": "tblCustomerMaster",
+      "ref": "B8:L38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Customer ID",
+      "columns": [
+        {
+          "header": "Customer ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Customer Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Channel ID",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "ID",
+          "group": "Terms",
+          "kind": "input"
+        },
+        {
+          "header": "Channel Name",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Payment Terms ID",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Name",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name Check",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Customer ID",
+        "Customer Name",
+        "Channel ID",
+        "Payment Terms ID",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Channel Name",
+        "Payment Terms Name",
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Ingredients Master",
+      "table": "tblIngredientsMaster",
+      "ref": "B8:U48",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 48,
+      "capacity": 40,
+      "idHeader": "Material ID",
+      "columns": [
+        {
+          "header": "Material ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Material Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Category",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Material Type",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Purchase Unit",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "unit",
+          "group": "Units",
+          "kind": "input"
+        },
+        {
+          "header": "Base Unit",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "unit",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Base Units per Package",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "base units",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Usable Yield",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "%",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Default Supplier ID",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "ID",
+          "group": "Purchasing",
+          "kind": "input"
+        },
+        {
+          "header": "Default Supplier Name",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Tax Treatment ID",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Tax Treatment Name",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Status",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Inactive From",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Data Status",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Available for New Selection",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Name Check",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "T",
+          "colIndex": 20,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "U",
+          "colIndex": 21,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Material ID",
+        "Material Name",
+        "Category",
+        "Material Type",
+        "Purchase Unit",
+        "Base Unit",
+        "Base Units per Package",
+        "Usable Yield",
+        "Default Supplier ID",
+        "Tax Treatment ID",
+        "Status",
+        "Inactive From",
+        "Data Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Default Supplier Name",
+        "Tax Treatment Name",
+        "Available for New Selection",
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Supplier Price Master",
+      "table": "tblSupplierPriceMaster",
+      "ref": "B8:R88",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 88,
+      "capacity": 80,
+      "idHeader": "Price Record ID",
+      "columns": [
+        {
+          "header": "Price Record ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Material ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Material Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Supplier ID",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Supplier Name",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Purchase Qty",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "purchase units",
+          "group": "Price",
+          "kind": "input"
+        },
+        {
+          "header": "Purchase Price",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "enum",
+          "group": "Effectivity",
+          "kind": "input"
+        },
+        {
+          "header": "Effective From",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Effective To",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Data Status",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Price Record ID",
+        "Material ID",
+        "Supplier ID",
+        "Purchase Qty",
+        "Purchase Price",
+        "Scenario ID",
+        "Effective From",
+        "Effective To",
+        "Status",
+        "Data Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Material Name",
+        "Supplier Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Recipe Master",
+      "table": "tblRecipeMaster",
+      "ref": "B8:O38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Recipe ID",
+      "columns": [
+        {
+          "header": "Recipe ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Recipe Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Recipe Type",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "enum",
+          "group": "Output",
+          "kind": "input"
+        },
+        {
+          "header": "Output Product ID",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Output Product Name",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Output Unit",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "unit",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Inactive From",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Data Status",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Available for New Selection",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Name Check",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Recipe ID",
+        "Recipe Name",
+        "Recipe Type",
+        "Output Product ID",
+        "Output Unit",
+        "Status",
+        "Inactive From",
+        "Data Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Output Product Name",
+        "Available for New Selection",
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Recipe Version Register",
+      "table": "tblRecipeVersionRegister",
+      "ref": "B8:Q48",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 48,
+      "capacity": 40,
+      "idHeader": "Recipe Version ID",
+      "columns": [
+        {
+          "header": "Recipe Version ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Recipe ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Recipe Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Recipe Type",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Recipe Version",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": "Version",
+          "kind": "input"
+        },
+        {
+          "header": "Batch Output Qty",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "output units",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": "Effectivity",
+          "kind": "input"
+        },
+        {
+          "header": "Effective From",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Effective To",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Data Status",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Recipe Version ID",
+        "Recipe ID",
+        "Recipe Version",
+        "Batch Output Qty",
+        "Scenario ID",
+        "Effective From",
+        "Effective To",
+        "Status",
+        "Data Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Recipe Name",
+        "Recipe Type",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Recipe Composition",
+      "table": "tblRecipeComposition",
+      "ref": "B8:Q108",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 108,
+      "capacity": 100,
+      "idHeader": "Recipe Line ID",
+      "columns": [
+        {
+          "header": "Recipe Line ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Recipe Version ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Recipe Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Input Type",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "enum",
+          "group": "Input",
+          "kind": "input"
+        },
+        {
+          "header": "Input ID",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Input Name",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Consumption Qty per Batch",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "consumption units",
+          "group": "Quantity",
+          "kind": "input"
+        },
+        {
+          "header": "Consumption Unit",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "unit",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Conversion Override",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "factor",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Parent Scenario",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "enum",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Recipe Line ID",
+        "Recipe Version ID",
+        "Input Type",
+        "Input ID",
+        "Consumption Qty per Batch",
+        "Consumption Unit",
+        "Conversion Override",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Recipe Name",
+        "Input Name",
+        "Validation",
+        "Parent Scenario",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Labour Master",
+      "table": "tblLabourMaster",
+      "ref": "B8:M28",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 28,
+      "capacity": 20,
+      "idHeader": "Labour Role ID",
+      "columns": [
+        {
+          "header": "Labour Role ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Role Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Department",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Classification",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Inactive From",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Data Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Available for New Selection",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Name Check",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Labour Role ID",
+        "Role Name",
+        "Department",
+        "Classification",
+        "Status",
+        "Inactive From",
+        "Data Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Available for New Selection",
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Wage History",
+      "table": "tblWageHistory",
+      "ref": "B8:O38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Wage Record ID",
+      "columns": [
+        {
+          "header": "Wage Record ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Labour Role ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Labour Role Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Hourly Wage",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "CAD/hour",
+          "group": "Wage",
+          "kind": "input"
+        },
+        {
+          "header": "Employer Burden Override",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "%",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "enum",
+          "group": "Effectivity",
+          "kind": "input"
+        },
+        {
+          "header": "Effective From",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Effective To",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Wage Record ID",
+        "Labour Role ID",
+        "Hourly Wage",
+        "Employer Burden Override",
+        "Scenario ID",
+        "Effective From",
+        "Effective To",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Labour Role Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Standard Labour Activities",
+      "table": "tblStandardLabourActivities",
+      "ref": "B8:M38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Standard Activity ID",
+      "columns": [
+        {
+          "header": "Standard Activity ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Activity Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Labour Role ID",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "ID",
+          "group": "Standard",
+          "kind": "input"
+        },
+        {
+          "header": "Labour Role Name",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Activity Driver",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Hours per Driver Unit",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "person-hours",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Driver Unit",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name Check",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Standard Activity ID",
+        "Activity Name",
+        "Labour Role ID",
+        "Activity Driver",
+        "Hours per Driver Unit",
+        "Driver Unit",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Labour Role Name",
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Recipe Labour Mapping",
+      "table": "tblRecipeLabourMapping",
+      "ref": "B8:P48",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 48,
+      "capacity": 40,
+      "idHeader": "Map ID",
+      "columns": [
+        {
+          "header": "Map ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Recipe ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Recipe Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Recipe Version ID",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Version Recipe Name",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Standard Activity ID",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Standard Activity Name",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Driver Qty per Batch",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "driver units",
+          "group": "Quantity",
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Parent Scenario",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "enum",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Map ID",
+        "Recipe ID",
+        "Recipe Version ID",
+        "Standard Activity ID",
+        "Driver Qty per Batch",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Recipe Name",
+        "Version Recipe Name",
+        "Standard Activity Name",
+        "Validation",
+        "Parent Scenario",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Cost Pool Master",
+      "table": "tblCostPoolMaster",
+      "ref": "B8:M20",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 20,
+      "capacity": 12,
+      "idHeader": "Cost Pool ID",
+      "columns": [
+        {
+          "header": "Cost Pool ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Cost Pool Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Pool Type",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "enum",
+          "group": "Capacity",
+          "kind": "input"
+        },
+        {
+          "header": "Driver Unit",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Normal Capacity",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "driver units/month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Normal Sessions",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "sessions/month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Normal Kitchen Hours",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "hours/month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name Check",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Cost Pool ID",
+        "Cost Pool Name",
+        "Pool Type",
+        "Driver Unit",
+        "Normal Capacity",
+        "Normal Sessions",
+        "Normal Kitchen Hours",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Operating Cost Master",
+      "table": "tblOperatingCostMaster",
+      "ref": "B8:AC38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Operating Cost ID",
+      "columns": [
+        {
+          "header": "Operating Cost ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Cost Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Department",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Classification",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "enum",
+          "group": "Classification",
+          "kind": "input"
+        },
+        {
+          "header": "Behaviour",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Cost Driver",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Driver Unit",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Amount",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "CAD per driver or month",
+          "group": "Amount",
+          "kind": "input"
+        },
+        {
+          "header": "Cost Pool ID",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Cost Pool Name",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Recurrence",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms ID",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "ID",
+          "group": "Payment and Tax",
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Name",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Tax Treatment ID",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Tax Treatment Name",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "enum",
+          "group": "Effectivity",
+          "kind": "input"
+        },
+        {
+          "header": "Replaces Cost ID",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Replaced Cost Name",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Effective From",
+          "col": "T",
+          "colIndex": 20,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Effective To",
+          "col": "U",
+          "colIndex": 21,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "V",
+          "colIndex": 22,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Data Status",
+          "col": "W",
+          "colIndex": 23,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "X",
+          "colIndex": 24,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name Check",
+          "col": "Y",
+          "colIndex": 25,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "Z",
+          "colIndex": 26,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "AA",
+          "colIndex": 27,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "AB",
+          "colIndex": 28,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "AC",
+          "colIndex": 29,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Operating Cost ID",
+        "Cost Name",
+        "Department",
+        "Classification",
+        "Behaviour",
+        "Cost Driver",
+        "Driver Unit",
+        "Amount",
+        "Cost Pool ID",
+        "Recurrence",
+        "Payment Terms ID",
+        "Tax Treatment ID",
+        "Scenario ID",
+        "Replaces Cost ID",
+        "Effective From",
+        "Effective To",
+        "Status",
+        "Data Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Cost Pool Name",
+        "Payment Terms Name",
+        "Tax Treatment Name",
+        "Replaced Cost Name",
+        "Name Check",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Physical Product Master",
+      "table": "tblPhysicalProductMaster",
+      "ref": "B8:V38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Physical Product ID",
+      "columns": [
+        {
+          "header": "Physical Product ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Product Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Category",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Recipe ID",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "ID",
+          "group": "Production",
+          "kind": "input"
+        },
+        {
+          "header": "Recipe Name",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Physical Unit",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "unit",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Production Method",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Inventory Policy",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Production Yield Override",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "%",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Cost Pool ID",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "ID",
+          "group": "Costing",
+          "kind": "input"
+        },
+        {
+          "header": "Cost Pool Name",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Overhead Driver Weight",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "factor",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Packaging Setup",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Inactive From",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Data Status",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Available for New Selection",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Name Check",
+          "col": "T",
+          "colIndex": 20,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "U",
+          "colIndex": 21,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "V",
+          "colIndex": 22,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Physical Product ID",
+        "Product Name",
+        "Category",
+        "Recipe ID",
+        "Physical Unit",
+        "Production Method",
+        "Inventory Policy",
+        "Production Yield Override",
+        "Cost Pool ID",
+        "Overhead Driver Weight",
+        "Packaging Setup",
+        "Status",
+        "Inactive From",
+        "Data Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Recipe Name",
+        "Cost Pool Name",
+        "Available for New Selection",
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Selling SKU Master",
+      "table": "tblSellingSKUMaster",
+      "ref": "B8:O38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Selling SKU ID",
+      "columns": [
+        {
+          "header": "Selling SKU ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "SKU Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Selling Unit",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "unit",
+          "group": "Selling",
+          "kind": "input"
+        },
+        {
+          "header": "Default Tax Treatment ID",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Default Tax Treatment Name",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Packaging Setup",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Inactive From",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Data Status",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Available for New Selection",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Name Check",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Selling SKU ID",
+        "SKU Name",
+        "Selling Unit",
+        "Default Tax Treatment ID",
+        "Packaging Setup",
+        "Status",
+        "Inactive From",
+        "Data Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Default Tax Treatment Name",
+        "Available for New Selection",
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "SKU Composition",
+      "table": "tblSKUComposition",
+      "ref": "B8:K68",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 68,
+      "capacity": 60,
+      "idHeader": "Composition ID",
+      "columns": [
+        {
+          "header": "Composition ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Selling SKU ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "SKU Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Physical Product ID",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Product Name",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Qty per SKU",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "physical units",
+          "group": "Quantity",
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Composition ID",
+        "Selling SKU ID",
+        "Physical Product ID",
+        "Qty per SKU",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "SKU Name",
+        "Product Name",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Channel Price Master",
+      "table": "tblChannelPriceMaster",
+      "ref": "B8:S68",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 68,
+      "capacity": 60,
+      "idHeader": "Channel Price ID",
+      "columns": [
+        {
+          "header": "Channel Price ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Selling SKU ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "SKU Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Channel ID",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Channel Name",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Default Price",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "CAD/SKU",
+          "group": "Price",
+          "kind": "input"
+        },
+        {
+          "header": "Price Basis",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Tax Treatment ID",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Tax Treatment Name",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "enum",
+          "group": "Effectivity",
+          "kind": "input"
+        },
+        {
+          "header": "Effective From",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Effective To",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Channel Price ID",
+        "Selling SKU ID",
+        "Channel ID",
+        "Default Price",
+        "Price Basis",
+        "Tax Treatment ID",
+        "Scenario ID",
+        "Effective From",
+        "Effective To",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "SKU Name",
+        "Channel Name",
+        "Tax Treatment Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Packaging Composition",
+      "table": "tblPackagingComposition",
+      "ref": "B8:M58",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 58,
+      "capacity": 50,
+      "idHeader": "Packaging Composition ID",
+      "columns": [
+        {
+          "header": "Packaging Composition ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Target Type",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Target ID",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Target Name",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Packaging Material ID",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "ID",
+          "group": "Packaging",
+          "kind": "input"
+        },
+        {
+          "header": "Packaging Material Name",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Consumption Driver",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Qty per Driver Unit",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "base units",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Packaging Composition ID",
+        "Target Type",
+        "Target ID",
+        "Packaging Material ID",
+        "Consumption Driver",
+        "Qty per Driver Unit",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Target Name",
+        "Packaging Material Name",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Activity Master",
+      "table": "tblActivityMaster",
+      "ref": "B8:K48",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 48,
+      "capacity": 40,
+      "idHeader": "Activity ID",
+      "columns": [
+        {
+          "header": "Activity ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Activity Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Activity Type",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Start Date",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "date",
+          "group": "Timing",
+          "kind": "input"
+        },
+        {
+          "header": "End Date",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name Check",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Activity ID",
+        "Activity Name",
+        "Activity Type",
+        "Start Date",
+        "End Date",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Name Check",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Supply Pool Master",
+      "table": "tblSupplyPoolMaster",
+      "ref": "B8:O44",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 44,
+      "capacity": 36,
+      "idHeader": "Supply Pool ID",
+      "columns": [
+        {
+          "header": "Supply Pool ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Pool Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Supply Date",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "date",
+          "group": "Supply",
+          "kind": "input"
+        },
+        {
+          "header": "Period Granularity",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Activity ID",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Activity Name",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Name Check",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "enum",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Validation",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Supply Pool ID",
+        "Pool Name",
+        "Supply Date",
+        "Period Granularity",
+        "Activity ID",
+        "Scenario ID",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Activity Name",
+        "Name Check",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Production Session Master",
+      "table": "tblProductionSessionMaster",
+      "ref": "B8:M408",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 408,
+      "capacity": 400,
+      "idHeader": "Production Session ID",
+      "columns": [
+        {
+          "header": "Production Session ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Session Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Session Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": "Session",
+          "kind": "input"
+        },
+        {
+          "header": "Cost Pool ID",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Cost Pool Name",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Number of Sessions",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "sessions",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Kitchen Hours",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "hours",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Session Shown on Plans",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Status",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Production Session ID",
+        "Session Name",
+        "Session Month",
+        "Cost Pool ID",
+        "Number of Sessions",
+        "Kitchen Hours",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Cost Pool Name",
+        "Session Shown on Plans",
+        "Validation",
+        "Failure Flag"
+      ]
+    },
+    {
+      "sheet": "Sales Plan",
+      "table": "tblSalesPlan",
+      "ref": "B8:AE808",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 808,
+      "capacity": 800,
+      "idHeader": "Sales Plan ID",
+      "columns": [
+        {
+          "header": "Sales Plan ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Forecast Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Transaction Date",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Supply Pool ID",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "ID",
+          "group": "Where",
+          "kind": "input"
+        },
+        {
+          "header": "Supply Pool Name",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Activity ID",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Activity Name",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Channel ID",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Channel Name",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Customer ID",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Customer Name",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Selling SKU ID",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "ID",
+          "group": "What",
+          "kind": "input"
+        },
+        {
+          "header": "SKU Name",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Requested Qty",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "SKUs",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Approved Qty",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "SKUs",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Order Count",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "orders",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Unit Price Override",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "CAD/SKU",
+          "group": "Overrides",
+          "kind": "input"
+        },
+        {
+          "header": "Price Basis Override",
+          "col": "T",
+          "colIndex": 20,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Discount",
+          "col": "U",
+          "colIndex": 21,
+          "unit": "%",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Override ID",
+          "col": "V",
+          "colIndex": 22,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Override Name",
+          "col": "W",
+          "colIndex": 23,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Tax Treatment Override ID",
+          "col": "X",
+          "colIndex": 24,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Tax Treatment Override Name",
+          "col": "Y",
+          "colIndex": 25,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Status",
+          "col": "Z",
+          "colIndex": 26,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "AA",
+          "colIndex": 27,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "AB",
+          "colIndex": 28,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "AC",
+          "colIndex": 29,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "AD",
+          "colIndex": 30,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "AE",
+          "colIndex": 31,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Sales Plan ID",
+        "Scenario ID",
+        "Forecast Month",
+        "Transaction Date",
+        "Supply Pool ID",
+        "Activity ID",
+        "Channel ID",
+        "Customer ID",
+        "Selling SKU ID",
+        "Requested Qty",
+        "Approved Qty",
+        "Order Count",
+        "Unit Price Override",
+        "Price Basis Override",
+        "Discount",
+        "Payment Terms Override ID",
+        "Tax Treatment Override ID",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Supply Pool Name",
+        "Activity Name",
+        "Channel Name",
+        "Customer Name",
+        "SKU Name",
+        "Payment Terms Override Name",
+        "Tax Treatment Override Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Production Plan",
+      "table": "tblProductionPlan",
+      "ref": "B8:V408",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 408,
+      "capacity": 400,
+      "idHeader": "Production Plan ID",
+      "columns": [
+        {
+          "header": "Production Plan ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Forecast Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Production Date",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Supply Pool ID",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "ID",
+          "group": "Where",
+          "kind": "input"
+        },
+        {
+          "header": "Supply Pool Name",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Activity ID",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Activity Name",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Production Session ID",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Session Name",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Physical Product ID",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "ID",
+          "group": "What",
+          "kind": "input"
+        },
+        {
+          "header": "Product Name",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Planned Gross Qty",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "physical units",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Production Yield Override",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "%",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Abnormal Loss Qty",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "physical units",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "T",
+          "colIndex": 20,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "U",
+          "colIndex": 21,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "V",
+          "colIndex": 22,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Production Plan ID",
+        "Scenario ID",
+        "Forecast Month",
+        "Production Date",
+        "Supply Pool ID",
+        "Activity ID",
+        "Production Session ID",
+        "Physical Product ID",
+        "Planned Gross Qty",
+        "Production Yield Override",
+        "Abnormal Loss Qty",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Supply Pool Name",
+        "Activity Name",
+        "Session Name",
+        "Product Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Shift Plan",
+      "table": "tblShiftPlan",
+      "ref": "B8:AB408",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 408,
+      "capacity": 400,
+      "idHeader": "Shift Plan ID",
+      "columns": [
+        {
+          "header": "Shift Plan ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Forecast Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Shift Date",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Production Session ID",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "ID",
+          "group": "Where",
+          "kind": "input"
+        },
+        {
+          "header": "Session Name",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Supply Pool ID",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Supply Pool Name",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Activity ID",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Activity Name",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Physical Product ID",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Product Name",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Labour Role ID",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "ID",
+          "group": "Staffing",
+          "kind": "input"
+        },
+        {
+          "header": "Labour Role Name",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Employees",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "people",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Paid Hours per Employee",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "hours",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Repetitions",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "shifts",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Wage Override",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "CAD/hour",
+          "group": "Overrides",
+          "kind": "input"
+        },
+        {
+          "header": "Burden Override",
+          "col": "T",
+          "colIndex": 20,
+          "unit": "%",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Classification Override",
+          "col": "U",
+          "colIndex": 21,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Lag Override",
+          "col": "V",
+          "colIndex": 22,
+          "unit": "months",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "W",
+          "colIndex": 23,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "X",
+          "colIndex": 24,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "Y",
+          "colIndex": 25,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "Z",
+          "colIndex": 26,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "AA",
+          "colIndex": 27,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "AB",
+          "colIndex": 28,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Shift Plan ID",
+        "Scenario ID",
+        "Forecast Month",
+        "Shift Date",
+        "Production Session ID",
+        "Supply Pool ID",
+        "Activity ID",
+        "Physical Product ID",
+        "Labour Role ID",
+        "Employees",
+        "Paid Hours per Employee",
+        "Repetitions",
+        "Wage Override",
+        "Burden Override",
+        "Classification Override",
+        "Payment Lag Override",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Session Name",
+        "Supply Pool Name",
+        "Activity Name",
+        "Product Name",
+        "Labour Role Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Purchase Plan",
+      "table": "tblPurchasePlan",
+      "ref": "B8:U408",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 408,
+      "capacity": 400,
+      "idHeader": "Purchase Plan ID",
+      "columns": [
+        {
+          "header": "Purchase Plan ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Forecast Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Receipt Date",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Material ID",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "ID",
+          "group": "What",
+          "kind": "input"
+        },
+        {
+          "header": "Material Name",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Supplier ID",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Supplier Name",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Purchase Qty",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "purchase units",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Unit Price Override",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "CAD/purchase unit",
+          "group": "Overrides",
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Override ID",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Override Name",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Tax Treatment Override ID",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Tax Treatment Override Name",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Status",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "T",
+          "colIndex": 20,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "U",
+          "colIndex": 21,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Purchase Plan ID",
+        "Scenario ID",
+        "Forecast Month",
+        "Receipt Date",
+        "Material ID",
+        "Supplier ID",
+        "Purchase Qty",
+        "Unit Price Override",
+        "Payment Terms Override ID",
+        "Tax Treatment Override ID",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Material Name",
+        "Supplier Name",
+        "Payment Terms Override Name",
+        "Tax Treatment Override Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Material Disposal Plan",
+      "table": "tblMaterialDisposalPlan",
+      "ref": "B8:M58",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 58,
+      "capacity": 50,
+      "idHeader": "Disposal ID",
+      "columns": [
+        {
+          "header": "Disposal ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Forecast Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Material ID",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "ID",
+          "group": "What",
+          "kind": "input"
+        },
+        {
+          "header": "Material Name",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Disposal Qty",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "usable base units",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Disposal ID",
+        "Scenario ID",
+        "Forecast Month",
+        "Material ID",
+        "Disposal Qty",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Material Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "OPEX Plan",
+      "table": "tblOPEXPlan",
+      "ref": "B8:Y208",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 208,
+      "capacity": 200,
+      "idHeader": "OPEX Plan ID",
+      "columns": [
+        {
+          "header": "OPEX Plan ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Forecast Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Expense Date",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Operating Cost ID",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "ID",
+          "group": "What",
+          "kind": "input"
+        },
+        {
+          "header": "Operating Cost Name",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Activity ID",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Activity Name",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Channel ID",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Channel Name",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Plan Type",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Driver Qty",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "driver units",
+          "group": "Amount",
+          "kind": "input"
+        },
+        {
+          "header": "Rate Override",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "CAD/driver",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Fixed Amount Override",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Override ID",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "ID",
+          "group": "Payment and Tax",
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Override Name",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Tax Treatment Override ID",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Tax Treatment Override Name",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Status",
+          "col": "T",
+          "colIndex": 20,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "U",
+          "colIndex": 21,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "V",
+          "colIndex": 22,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "W",
+          "colIndex": 23,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "X",
+          "colIndex": 24,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "Y",
+          "colIndex": 25,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "OPEX Plan ID",
+        "Scenario ID",
+        "Forecast Month",
+        "Expense Date",
+        "Operating Cost ID",
+        "Activity ID",
+        "Channel ID",
+        "Plan Type",
+        "Driver Qty",
+        "Rate Override",
+        "Fixed Amount Override",
+        "Payment Terms Override ID",
+        "Tax Treatment Override ID",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Operating Cost Name",
+        "Activity Name",
+        "Channel Name",
+        "Payment Terms Override Name",
+        "Tax Treatment Override Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "CAPEX Plan",
+      "table": "tblCAPEXPlan",
+      "ref": "B8:AD32",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 32,
+      "capacity": 24,
+      "idHeader": "Asset ID",
+      "columns": [
+        {
+          "header": "Asset ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Asset Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Category",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Asset Origin",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "enum",
+          "group": "Acquisition",
+          "kind": "input"
+        },
+        {
+          "header": "Purchase Month",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Purchase Date",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "date",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "In-service Month",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Acquisition Cost",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Lag Months",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "months",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms ID",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Terms Name",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Tax Treatment ID",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Tax Treatment Name",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Depreciation Method",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "enum",
+          "group": "Depreciation",
+          "kind": "input"
+        },
+        {
+          "header": "Residual Value",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Useful Life Months",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "months",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Opening Accumulated Depreciation",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Manufacturing Usage",
+          "col": "T",
+          "colIndex": 20,
+          "unit": "%",
+          "group": "Usage",
+          "kind": "input"
+        },
+        {
+          "header": "Cost Pool ID",
+          "col": "U",
+          "colIndex": 21,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Cost Pool Name",
+          "col": "V",
+          "colIndex": 22,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Disposal Month",
+          "col": "W",
+          "colIndex": 23,
+          "unit": "month",
+          "group": "Disposal",
+          "kind": "input"
+        },
+        {
+          "header": "Disposal Proceeds",
+          "col": "X",
+          "colIndex": 24,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "Y",
+          "colIndex": 25,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "Z",
+          "colIndex": 26,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "AA",
+          "colIndex": 27,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "AB",
+          "colIndex": 28,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "AC",
+          "colIndex": 29,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "AD",
+          "colIndex": 30,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Asset ID",
+        "Scenario ID",
+        "Asset Name",
+        "Category",
+        "Asset Origin",
+        "Purchase Month",
+        "Purchase Date",
+        "In-service Month",
+        "Acquisition Cost",
+        "Payment Lag Months",
+        "Payment Terms ID",
+        "Tax Treatment ID",
+        "Depreciation Method",
+        "Residual Value",
+        "Useful Life Months",
+        "Opening Accumulated Depreciation",
+        "Manufacturing Usage",
+        "Cost Pool ID",
+        "Disposal Month",
+        "Disposal Proceeds",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Payment Terms Name",
+        "Tax Treatment Name",
+        "Cost Pool Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Loan Terms",
+      "table": "tblLoanTerms",
+      "ref": "B8:V28",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 28,
+      "capacity": 20,
+      "idHeader": "Loan ID",
+      "columns": [
+        {
+          "header": "Loan ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Lender",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Loan Origin",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "enum",
+          "group": "Principal",
+          "kind": "input"
+        },
+        {
+          "header": "Principal Amount",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Drawdown Month",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Annual Interest Rate",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "%",
+          "group": "Repayment",
+          "kind": "input"
+        },
+        {
+          "header": "Loan Term Months",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "months",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Repayment Method",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Principal Grace Months",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "months",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Payment Interval Months",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "months",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Interest Timing",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "enum",
+          "group": "Interest",
+          "kind": "input"
+        },
+        {
+          "header": "Opening Accrued Interest",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Financing Fees",
+          "col": "O",
+          "colIndex": 15,
+          "unit": "CAD",
+          "group": "Fees",
+          "kind": "input"
+        },
+        {
+          "header": "Financing Fee Treatment",
+          "col": "P",
+          "colIndex": 16,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "Q",
+          "colIndex": 17,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "R",
+          "colIndex": 18,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "S",
+          "colIndex": 19,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "T",
+          "colIndex": 20,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "U",
+          "colIndex": 21,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "V",
+          "colIndex": 22,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Loan ID",
+        "Scenario ID",
+        "Lender",
+        "Loan Origin",
+        "Principal Amount",
+        "Drawdown Month",
+        "Annual Interest Rate",
+        "Loan Term Months",
+        "Repayment Method",
+        "Principal Grace Months",
+        "Payment Interval Months",
+        "Interest Timing",
+        "Opening Accrued Interest",
+        "Financing Fees",
+        "Financing Fee Treatment",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Loan Schedule",
+      "table": "tblLoanSchedule",
+      "ref": "B8:N248",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 248,
+      "capacity": 240,
+      "idHeader": "Schedule ID",
+      "columns": [
+        {
+          "header": "Schedule ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Loan ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Lender",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Scheduled Month",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "month",
+          "group": "Repayment",
+          "kind": "input"
+        },
+        {
+          "header": "Scheduled Principal",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Scheduled Interest",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "Parent Scenario",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "enum",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "N",
+          "colIndex": 14,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Schedule ID",
+        "Loan ID",
+        "Scheduled Month",
+        "Scheduled Principal",
+        "Scheduled Interest",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Lender",
+        "Validation",
+        "Parent Scenario",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Owner Financing",
+      "table": "tblOwnerFinancing",
+      "ref": "B8:L48",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 48,
+      "capacity": 40,
+      "idHeader": "Owner Financing ID",
+      "columns": [
+        {
+          "header": "Owner Financing ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Transaction Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Type",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "enum",
+          "group": "Transaction",
+          "kind": "input"
+        },
+        {
+          "header": "Amount",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Owner Financing ID",
+        "Scenario ID",
+        "Transaction Month",
+        "Type",
+        "Amount",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Income Tax Adjustments",
+      "table": "tblIncomeTaxAdjustments",
+      "ref": "B8:L68",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 68,
+      "capacity": 60,
+      "idHeader": "Tax Adjustment ID",
+      "columns": [
+        {
+          "header": "Tax Adjustment ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Forecast Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Description",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": "Adjustment",
+          "kind": "input"
+        },
+        {
+          "header": "Adjustment",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Tax Adjustment ID",
+        "Scenario ID",
+        "Forecast Month",
+        "Description",
+        "Adjustment",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Investment Cash Flows",
+      "table": "tblInvestmentCashFlows",
+      "ref": "B8:L48",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 48,
+      "capacity": 40,
+      "idHeader": "Cash Flow ID",
+      "columns": [
+        {
+          "header": "Cash Flow ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Forecast Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Description",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": "Cash Flow",
+          "kind": "input"
+        },
+        {
+          "header": "Incremental Cash Flow",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Cash Flow ID",
+        "Scenario ID",
+        "Forecast Month",
+        "Description",
+        "Incremental Cash Flow",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Opening Invoices",
+      "table": "tblOpeningInvoices",
+      "ref": "B8:M68",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 68,
+      "capacity": 60,
+      "idHeader": "Opening Invoice ID",
+      "columns": [
+        {
+          "header": "Opening Invoice ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Settlement Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Account",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "enum",
+          "group": "Invoice",
+          "kind": "input"
+        },
+        {
+          "header": "Counterparty",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Amount",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Opening Invoice ID",
+        "Scenario ID",
+        "Settlement Month",
+        "Account",
+        "Counterparty",
+        "Amount",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Receivable Write-offs",
+      "table": "tblReceivableWriteoffs",
+      "ref": "B8:M48",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 48,
+      "capacity": 40,
+      "idHeader": "Write-off ID",
+      "columns": [
+        {
+          "header": "Write-off ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Forecast Month",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Description",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "text",
+          "group": "Write-off",
+          "kind": "input"
+        },
+        {
+          "header": "Amount",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Original Collection Month",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Write-off ID",
+        "Scenario ID",
+        "Forecast Month",
+        "Description",
+        "Amount",
+        "Original Collection Month",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Opening Inventory",
+      "table": "tblOpeningInventory",
+      "ref": "B8:L58",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 58,
+      "capacity": 50,
+      "idHeader": "Material ID",
+      "columns": [
+        {
+          "header": "Material ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Material Name",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Opening Qty",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "usable base units",
+          "group": "Opening Stock",
+          "kind": "input"
+        },
+        {
+          "header": "Opening Value",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "CAD",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "As-Of Month",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "month",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Material ID",
+        "Opening Qty",
+        "Opening Value",
+        "As-Of Month",
+        "Scenario ID",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Material Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    },
+    {
+      "sheet": "Opening Balances",
+      "table": "tblOpeningBalances",
+      "ref": "B8:H25",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 25,
+      "capacity": 17,
+      "idHeader": "Account ID",
+      "columns": [
+        {
+          "header": "Account ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Account Category",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Source",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Opening Amount",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "CAD",
+          "group": "Input",
+          "kind": "input"
+        },
+        {
+          "header": "Settlement Month Index",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "index",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        }
+      ],
+      "inputColumns": [
+        "Account ID",
+        "Account Category",
+        "Source",
+        "Opening Amount",
+        "Settlement Month Index",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": []
+    },
+    {
+      "sheet": "Opening Balance Overrides",
+      "table": "tblOpeningBalanceOverrides",
+      "ref": "B8:M38",
+      "headerRow": 8,
+      "firstDataRow": 9,
+      "lastDataRow": 38,
+      "capacity": 30,
+      "idHeader": "Override ID",
+      "columns": [
+        {
+          "header": "Override ID",
+          "col": "B",
+          "colIndex": 2,
+          "unit": "ID",
+          "group": "Identification",
+          "kind": "input"
+        },
+        {
+          "header": "Account ID",
+          "col": "C",
+          "colIndex": 3,
+          "unit": "ID",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Account Name",
+          "col": "D",
+          "colIndex": 4,
+          "unit": "text",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Scenario ID",
+          "col": "E",
+          "colIndex": 5,
+          "unit": "enum",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Opening Amount",
+          "col": "F",
+          "colIndex": 6,
+          "unit": "CAD",
+          "group": "Balance",
+          "kind": "input"
+        },
+        {
+          "header": "Settlement Month Index",
+          "col": "G",
+          "colIndex": 7,
+          "unit": "index",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Status",
+          "col": "H",
+          "colIndex": 8,
+          "unit": "enum",
+          "group": "Control",
+          "kind": "input"
+        },
+        {
+          "header": "Notes",
+          "col": "I",
+          "colIndex": 9,
+          "unit": "text",
+          "group": null,
+          "kind": "input"
+        },
+        {
+          "header": "Validation",
+          "col": "J",
+          "colIndex": 10,
+          "unit": "status",
+          "group": "Validation",
+          "kind": "calculated"
+        },
+        {
+          "header": "In Selected Scenario",
+          "col": "K",
+          "colIndex": 11,
+          "unit": "0/1",
+          "group": "Technical",
+          "kind": "calculated"
+        },
+        {
+          "header": "Failure Flag",
+          "col": "L",
+          "colIndex": 12,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        },
+        {
+          "header": "Other Scenario Flag",
+          "col": "M",
+          "colIndex": 13,
+          "unit": "0/1",
+          "group": null,
+          "kind": "calculated"
+        }
+      ],
+      "inputColumns": [
+        "Override ID",
+        "Account ID",
+        "Scenario ID",
+        "Opening Amount",
+        "Settlement Month Index",
+        "Status",
+        "Notes"
+      ],
+      "calculatedColumns": [
+        "Account Name",
+        "Validation",
+        "In Selected Scenario",
+        "Failure Flag",
+        "Other Scenario Flag"
+      ]
+    }
+  ]
+}

@@ -1,29 +1,31 @@
 {
-  "name": "mochi-app",
+  "name": "atelier-mochi-platform",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "dev": "next dev --port 3000",
+    "build": "next build && node scripts/migrate.mjs",
+    "start": "next start --port 3000",
+    "lint": "tsc --noEmit",
+    "test": "tsx tests/roundtrip.ts && tsx tests/standard-cost.ts",
+    "migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
-    "lucide-react": "^1.31.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.2"
+    "@electric-sql/pglite": "^0.3.14",
+    "jszip": "^3.10.1",
+    "next": "^15.5.9",
+    "pg": "^8.16.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^24.13.3",
-    "@types/react": "^19.2.17",
+    "@types/node": "^24.10.4",
+    "@types/pg": "^8.16.0",
+    "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.4",
-    "oxlint": "^1.75.0",
-    "tailwindcss": "^4.3.3",
-    "typescript": "~6.0.2",
-    "vite": "^8.2.0"
+    "puppeteer-core": "^26.3.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
   }
 }
