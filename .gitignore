@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+.next
+.pglite
+*.tsbuildinfo
 
 # Editor directories and files
 .vscode/*
