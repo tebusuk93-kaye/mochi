@@ -25,12 +25,19 @@ const LOOKUPS: Record<string, Lookup> = {
   "Production Session ID": { sheet: "Production Session Master", idHeader: "Production Session ID", nameHeader: "Session Name" },
   "Labour Role ID": { sheet: "Labour Master", idHeader: "Labour Role ID", nameHeader: "Role Name" },
   "Cost Pool ID": { sheet: "Cost Pool Master", idHeader: "Cost Pool ID", nameHeader: "Cost Pool Name" },
+  "Packaging Material ID": { sheet: "Ingredients Master", idHeader: "Material ID", nameHeader: "Material Name" },
+  "Standard Activity ID": { sheet: "Standard Labour Activities", idHeader: "Standard Activity ID", nameHeader: "Activity Name" },
+  "Replaces Cost ID": { sheet: "Operating Cost Master", idHeader: "Operating Cost ID", nameHeader: "Cost Name" },
 };
 
 const MULTI_LOOKUPS: Record<string, Lookup[]> = {
   "Input ID": [
     { sheet: "Ingredients Master", idHeader: "Material ID", nameHeader: "Material Name" },
     { sheet: "Recipe Master", idHeader: "Recipe ID", nameHeader: "Recipe Name" },
+  ],
+  "Target ID": [
+    { sheet: "Physical Product Master", idHeader: "Physical Product ID", nameHeader: "Product Name" },
+    { sheet: "Selling SKU Master", idHeader: "Selling SKU ID", nameHeader: "SKU Name" },
   ],
 };
 
@@ -61,6 +68,14 @@ export function RecordTable({
   const table = DATA_TABLE_BY_SHEET.get(sheet);
   const [query, setQuery] = useState("");
   const [adding, setAdding] = useState(false);
+  const [focusId, setFocusId] = useState("");
+  useEffect(() => {
+    const record = new URLSearchParams(window.location.search).get("record");
+    if (record) {
+      setFocusId(record);
+      setQuery(record);
+    }
+  }, []);
   const records = workspace?.model.tables[sheet]?.records ?? [];
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -127,7 +142,7 @@ export function RecordTable({
           </thead>
           <tbody>
             {filtered.map((record) => (
-              <tr key={`${sheet}-${record.excelRow}`}>
+              <tr key={`${sheet}-${record.excelRow}`} data-record-id={String(record.fields[table.idHeader] ?? "")} className={focusId && Object.values(record.fields).some((value) => String(value ?? "") === focusId) ? "focus-row" : undefined}>
                 {visible.map((header) => {
                   const options = optionsFor(header);
                   const value = record.fields[header] ?? null;

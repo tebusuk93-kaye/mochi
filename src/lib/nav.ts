@@ -24,8 +24,8 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     items: [
       { href: "/products", label: "Products and SKUs", available: true },
       { href: "/recipes", label: "Recipes and Ingredients", available: true },
-      { href: "/labour", label: "Labour and Operating Costs", available: false },
-      { href: "/suppliers", label: "Suppliers and Sales Channels", available: false },
+      { href: "/labour", label: "Labour and Operating Costs", available: true },
+      { href: "/suppliers", label: "Suppliers and Sales Channels", available: true },
     ],
   },
   {

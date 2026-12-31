@@ -1,7 +1,7 @@
 export const CALCULATION_STATUS = {
-  liveEngine: "unavailable",
+  liveEngine: "standard-product-economics",
   reason:
-    "The V3 v1.1 financial engine is documented but not independently implemented and reconciled against Excel. Live recalculated results are not shown.",
+    "Live standard product costing and product-level profitability are calculated by the application engine. Forecast cost, statements, cash flow and full financial parity remain unavailable.",
 } as const;
 
 export const REFERENCE_ASSERTIONS = [

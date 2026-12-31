@@ -36,15 +36,16 @@ export default function Page() {
       </section>
       <section className="card">
         <strong>17 financial regression assertions</strong>
-        <p className="muted">These remain Excel reference tests. The application does not declare financial parity.</p>
+        <p className="muted">REG-14, REG-15 and REG-16 are live standard-cost checks. The other assertions remain Excel reference tests. Full financial parity is not declared.</p>
         <table>
-          <thead><tr><th>ID</th><th>Assertion</th><th>Expected</th><th>Imported actual</th><th>Imported status</th><th>App</th></tr></thead>
+          <thead><tr><th>ID</th><th>Assertion</th><th>Expected</th><th>Live actual</th><th>Imported actual</th><th>Imported status</th><th>App</th></tr></thead>
           <tbody>
             {engine?.referenceAssertions.map((row) => (
               <tr key={row.id}>
                 <td>{row.id}</td>
                 <td>{row.assertion}</td>
                 <td>{row.expected}</td>
+                <td className="calc-cell">{row.liveActual ?? "—"}</td>
                 <td className="calc-cell">{engine.snapshotUsable ? String(row.importedActual ?? "—") : "stale"}</td>
                 <td className="calc-cell">{engine.snapshotUsable ? String(row.importedStatus ?? "—") : "stale"}</td>
                 <td>{row.appStatus}</td>

@@ -380,3 +380,16 @@ export async function inspectExport(bytes: Buffer | Uint8Array): Promise<{
     definedNames: (workbookXml.match(/<definedName\b/g) ?? []).length,
   };
 }
+
+export async function formulaDigest(bytes: Uint8Array | Buffer): Promise<string> {
+  const index = await loadIndex(bytes);
+  const parts: string[] = [];
+  for (const sheet of index.sheets) {
+    const xml = await index.zip.file(sheet.path)?.async("string");
+    if (!xml) continue;
+    const formulas = [...xml.matchAll(/<c\b[^>]*\br="([A-Z]+[0-9]+)"[^>]*>[\s\S]*?<f\b[^>]*>([\s\S]*?)<\/f>/g)]
+      .map((match) => `${sheet.name}!${match[1]}=${decodeXml(match[2])}`);
+    parts.push(...formulas);
+  }
+  return parts.join("\n");
+}

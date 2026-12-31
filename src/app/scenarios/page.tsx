@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <NeedWorkbook>
       <h1>Scenario Simulator</h1>
-      <p className="lede">Change the active scenario or scenario-tagged inputs. Excel calculates one scenario at a time. Comparative live results are not produced by the application in Phase 1.</p>
+      <p className="lede">Change the active scenario or scenario-tagged inputs. Product Economics recalculates standard costs for the selected scenario. Company statement totals still require a fresh Excel snapshot.</p>
       {engine ? <div className={`banner ${engine.snapshotUsable ? "info" : "warn"}`}>{engine.snapshotLabel}</div> : null}
       <section className="card">
         <div className="field" style={{ maxWidth: 280 }}>
@@ -28,7 +28,7 @@ export default function Page() {
             {scenarios.map((scenario) => <option key={scenario} value={scenario}>{scenario}</option>)}
           </select>
         </div>
-        <p className="muted">Imported snapshot scenario: {String(workspace?.snapshot?.selectedScenario ?? "—")}. After a change, export the full workbook and recalculate in Excel.</p>
+        <p className="muted">Imported snapshot scenario: {String(workspace?.snapshot?.selectedScenario ?? "—")}. Standard product costs recalculate immediately. Statement totals stay hidden until the workbook is exported and recalculated.</p>
         {engine?.snapshotUsable ? (
           <div className="grid">
             <div className="metric"><span>Revenue</span><strong>{String(workspace?.snapshot?.scenarioSummary["Revenue (full horizon)"] ?? "—")}</strong></div>

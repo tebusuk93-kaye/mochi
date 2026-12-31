@@ -14,6 +14,10 @@ const PREFIX: Record<string, string> = {
   "Shift Plan ID": "SH-",
   "Purchase Plan ID": "PU-",
   "Price Record ID": "PRC-",
+  "Wage Record ID": "WAGE-",
+  "Operating Cost ID": "COST-",
+  "Packaging Composition ID": "PK-",
+  "Map ID": "RAM-",
 };
 
 export function suggestId(model: ModelState, sheet: string, idHeader: string): string {

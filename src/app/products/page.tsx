@@ -10,6 +10,7 @@ export default function Page() {
       <RecordTable sheet="Selling SKU Master" title="Selling SKUs" />
       <RecordTable sheet="SKU Composition" title="SKU composition" />
       <RecordTable sheet="Channel Price Master" title="Channel prices" columns={["Channel Price ID", "Selling SKU ID", "Channel ID", "Default Price", "Price Basis", "Scenario ID", "Effective From", "Effective To", "Status"]} />
+      <RecordTable sheet="Packaging Composition" title="Packaging compositions" />
     </NeedWorkbook>
   );
 }

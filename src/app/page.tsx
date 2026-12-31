@@ -13,7 +13,7 @@ export default function DashboardPage() {
   return (
     <NeedWorkbook>
       <h1>Executive Dashboard</h1>
-      <p className="lede">Headline figures come from the imported workbook snapshot until the application engine is independently validated.</p>
+      <p className="lede">Company statement figures still come from the imported workbook snapshot. Live standard product economics are on Product Economics.</p>
       {engine ? <div className={`banner ${engine.snapshotUsable ? "info" : "warn"}`}>{engine.snapshotLabel}</div> : null}
       <div className="banner info">{engine?.live.reason}</div>
       <div className="grid">

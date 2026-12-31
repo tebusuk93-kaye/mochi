@@ -1,71 +1,269 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { NeedWorkbook } from "@/components/NeedWorkbook";
 import { useWorkspace } from "@/components/WorkspaceProvider";
+import { channelEconomics, computeStandardCosting, simulatePrice } from "@/lib/engine/standardCost";
+import { DATA_TABLE_BY_SHEET } from "@/lib/excel/mapping";
+import { nextExcelRow, suggestId } from "@/lib/ids";
+
+function money(value: number | null | undefined) {
+  if (value === null || value === undefined) return "Unavailable";
+  return value.toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+}
+
+function margin(value: number | null | "N/A" | undefined) {
+  if (value === "N/A") return "N/A";
+  if (value === null || value === undefined) return "Unavailable";
+  return `${(value * 100).toFixed(2)}%`;
+}
 
 export default function Page() {
-  const { workspace, engine } = useWorkspace();
-  const products = workspace?.snapshot?.tables["Product Profitability"]?.rows ?? [];
-  const skus = workspace?.snapshot?.tables["SKU Profitability"]?.rows ?? [];
+  const { workspace, addRecord, updateRecord } = useWorkspace();
+  const model = workspace?.model;
+  const scenarios = [...new Set((model?.tables["Category Master"]?.records ?? [])
+    .filter((row) => row.fields.Category === "Scenario")
+    .map((row) => String(row.fields["Allowed Value"] ?? "")))].filter(Boolean);
+  const channels = model?.tables["Sales Channel Master"]?.records ?? [];
+  const defaultScenario = String(model?.tables.Assumptions?.records.find((row) => row.fields["Assumption ID"] === "ASM-SCENARIO")?.fields.Value ?? "Base");
+  const defaultAsOf = String(model?.tables.Assumptions?.records.find((row) => row.fields["Assumption ID"] === "ASM-ASOF")?.fields.Value ?? "");
+  const [kind, setKind] = useState<"product" | "sku">("sku");
+  const [selectedId, setSelectedId] = useState("SKU-STRAWBERRY-SINGLE");
+  const [channelId, setChannelId] = useState("CH-RETAIL");
+  const [asOf, setAsOf] = useState("");
+  const [scenario, setScenario] = useState("");
+  const [trialPrice, setTrialPrice] = useState("");
+  const [targetMargin, setTargetMargin] = useState("");
+  const [saveNote, setSaveNote] = useState("");
+
+  const costing = useMemo(() => {
+    if (!model) return null;
+    return computeStandardCosting(model, {
+      asOf: asOf || defaultAsOf || null,
+      scenario: scenario || defaultScenario,
+    });
+  }, [model, asOf, defaultAsOf, scenario, defaultScenario]);
+
+  const products = costing?.products ?? [];
+  const skus = costing?.skus ?? [];
+  const product = products.find((row) => row.productId === selectedId) ?? products[0];
+  const sku = skus.find((row) => row.skuId === selectedId) ?? skus[0];
+  const activeSkuId = kind === "sku" ? sku?.skuId : skus.find((row) => row.components.some((item) => item.productId === product?.productId))?.skuId;
+  const channel = model && costing && activeSkuId ? channelEconomics(model, costing, activeSkuId, channelId) : null;
+  const trial = trialPrice.trim() === "" ? null : Number(trialPrice);
+  const target = targetMargin.trim() === "" ? null : Number(targetMargin) / 100;
+  const simulation = simulatePrice(sku?.standardSkuCost ?? null, trial !== null && Number.isFinite(trial) ? trial : null, target !== null && Number.isFinite(target) ? target : null);
+
   return (
     <NeedWorkbook>
       <h1>Product Economics</h1>
-      <p className="lede">Standard and forecast product economics from the imported workbook snapshot. Live recalculation is not available in Phase 1.</p>
-      {engine ? <div className={`banner ${engine.snapshotUsable ? "info" : "warn"}`}>{engine.snapshotLabel}</div> : null}
-      {!engine?.snapshotUsable ? (
-        <div className="card">Product economics are unavailable until a fresh import snapshot is loaded. Export and recalculate in Excel after edits.</div>
-      ) : (
-        <>
-          <section className="card">
-            <strong>Physical products</strong>
-            <table>
-              <thead>
-                <tr>
-                  <th>Product</th>
-                  <th>Standard materials</th>
-                  <th>Standard labour</th>
-                  <th>Standard cost / sellable unit</th>
-                  <th>Forecast cost / sellable unit</th>
+      <p className="lede">Live standard product costing. These figures are standard costs, not actual costs and not forecast costs. Forecast unit cost remains unavailable until that module is validated.</p>
+      <section className="card">
+        <div className="form-grid">
+          <div className="field">
+            <label>View</label>
+            <select value={kind} onChange={(event) => {
+              const next = event.target.value as "product" | "sku";
+              setKind(next);
+              setSelectedId(next === "sku" ? (skus[0]?.skuId ?? "") : (products[0]?.productId ?? ""));
+            }}>
+              <option value="sku">Selling SKU</option>
+              <option value="product">Physical product</option>
+            </select>
+          </div>
+          <div className="field">
+            <label>{kind === "sku" ? "Selling SKU" : "Physical product"}</label>
+            <select value={kind === "sku" ? (sku?.skuId ?? "") : (product?.productId ?? "")} onChange={(event) => setSelectedId(event.target.value)}>
+              {(kind === "sku" ? skus : products).map((row) => (
+                <option key={"skuId" in row ? row.skuId : row.productId} value={"skuId" in row ? row.skuId : row.productId}>
+                  {"skuName" in row ? row.skuName : row.productName}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label>Sales channel</label>
+            <select value={channelId} onChange={(event) => setChannelId(event.target.value)}>
+              {channels.map((row) => (
+                <option key={String(row.fields["Channel ID"])} value={String(row.fields["Channel ID"])}>{String(row.fields["Channel Name"] ?? row.fields["Channel ID"])}</option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label>Costing date</label>
+            <input type="date" value={asOf || defaultAsOf} onChange={(event) => setAsOf(event.target.value)} />
+          </div>
+          <div className="field">
+            <label>Scenario</label>
+            <select value={scenario || defaultScenario} onChange={(event) => setScenario(event.target.value)}>
+              {scenarios.map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+          </div>
+        </div>
+        <p className="muted">Costing date and scenario on this page recalculate the view. They do not change committed assumptions until you edit Assumptions.</p>
+      </section>
+
+      {kind === "product" && product ? (
+        <section className="card">
+          <strong>{product.productName}</strong>
+          <p className="muted">Physical product {product.productId}. Recipe version {product.versionId ?? "unavailable"}.</p>
+          {product.status !== "OK" ? <IssueList issues={product.issues} /> : (
+            <div className="grid">
+              <Metric label="Standard materials / gross unit" value={money(product.standardDm)} />
+              <Metric label="Standard labour / gross unit" value={money(product.standardDl)} />
+              <Metric label="Standard overhead / gross unit" value={money((product.standardVoh ?? 0) + (product.standardFoh ?? 0))} />
+              <Metric label="Production packaging / sellable unit" value={money(product.packagingPerSellable)} />
+              <Metric label="Standard cost / sellable unit" value={money(product.standardCostPerSellable)} />
+              <Metric label="Sale packaging / unit sold" value={money(product.salePackagingPerUnit)} />
+            </div>
+          )}
+          {channel ? (
+            <div className="grid" style={{ marginTop: 12 }}>
+              <Metric label="Related SKU channel price" value={channel.status === "OK" ? money(channel.netPrice) : "Unavailable"} />
+              <Metric label="Standard gross profit / unit" value={channel.status === "OK" ? money(channel.grossProfit) : "Unavailable"} />
+              <Metric label="Standard gross margin" value={channel.status === "OK" ? margin(channel.grossMargin) : "Unavailable"} />
+            </div>
+          ) : null}
+          {channel && channel.status !== "OK" ? <IssueList issues={channel.issues} /> : null}
+          <TraceTable traces={product.traces} />
+        </section>
+      ) : null}
+
+      {kind === "sku" && sku ? (
+        <section className="card">
+          <strong>{sku.skuName}</strong>
+          <p className="muted">{sku.skuType ?? "SKU"} {sku.skuId}. Standard SKU cost is the sum of physical sellable costs and sale packaging.</p>
+          {sku.status !== "OK" ? <IssueList issues={sku.issues} /> : (
+            <div className="grid">
+              <Metric label="Standard SKU cost" value={money(sku.standardSkuCost)} />
+              <Metric label="Component cost" value={money(sku.componentCost)} />
+              <Metric label="Sale packaging" value={money(sku.salePackagingCost)} />
+              <Metric label="Channel net price" value={channel?.status === "OK" ? money(channel.netPrice) : "Unavailable"} />
+              <Metric label="Standard gross profit / unit" value={channel?.status === "OK" ? money(channel.grossProfit) : "Unavailable"} />
+              <Metric label="Standard gross margin" value={channel?.status === "OK" ? margin(channel.grossMargin) : "Unavailable"} />
+            </div>
+          )}
+          {channel && channel.status !== "OK" ? <IssueList issues={channel.issues} /> : null}
+          <table>
+            <thead><tr><th>Physical product</th><th>Qty</th><th>Standard sellable cost</th><th>Extended cost</th></tr></thead>
+            <tbody>
+              {sku.components.map((row) => (
+                <tr key={row.productId}>
+                  <td><a href={`/products?record=${encodeURIComponent(row.productId)}`}>{row.productName}</a></td>
+                  <td className="calc-cell">{row.qty ?? "Unavailable"}</td>
+                  <td className="calc-cell">{money(row.unitCost)}</td>
+                  <td className="calc-cell">{money(row.extendedCost)}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {products.filter((row) => row["Physical Product ID"]).map((row) => (
-                  <tr key={String(row["Physical Product ID"])}>
-                    <td>{String(row["Product Name"] ?? row["Physical Product ID"])}</td>
-                    <td className="calc-cell">{String(row["Standard Materials"] ?? "—")}</td>
-                    <td className="calc-cell">{String(row["Standard Labour"] ?? "—")}</td>
-                    <td className="calc-cell">{String(row["Standard Cost per Sellable Unit"] ?? "—")}</td>
-                    <td className="calc-cell">{String(row["Forecast Cost per Sellable Unit"] ?? "—")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-          <section className="card">
-            <strong>Selling SKUs</strong>
-            <table>
-              <thead>
-                <tr>
-                  <th>SKU</th>
-                  <th>Standard SKU cost</th>
-                  <th>Reference channel price</th>
-                  <th>Standard gross margin</th>
-                </tr>
-              </thead>
-              <tbody>
-                {skus.filter((row) => row["Selling SKU ID"]).map((row) => (
-                  <tr key={String(row["Selling SKU ID"])}>
-                    <td>{String(row["SKU Name"] ?? row["Selling SKU ID"])}</td>
-                    <td className="calc-cell">{String(row["Standard SKU Cost"] ?? "—")}</td>
-                    <td className="calc-cell">{String(row["Reference Channel Price"] ?? "—")}</td>
-                    <td className="calc-cell">{String(row["Standard Gross Margin"] ?? "—")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-        </>
-      )}
+              ))}
+            </tbody>
+          </table>
+          {sku.components.map((component) => {
+            const productCost = products.find((row) => row.productId === component.productId);
+            if (!productCost) return null;
+            return (
+              <div key={component.productId} style={{ marginTop: 16 }}>
+                <strong>{productCost.productName} standard cost breakdown</strong>
+                {productCost.status !== "OK" ? <IssueList issues={productCost.issues} /> : (
+                  <div className="grid" style={{ marginTop: 8 }}>
+                    <Metric label="Standard materials / gross unit" value={money(productCost.standardDm)} />
+                    <Metric label="Standard labour / gross unit" value={money(productCost.standardDl)} />
+                    <Metric label="Standard VOH / gross unit" value={money(productCost.standardVoh)} />
+                    <Metric label="Standard FOH / gross unit" value={money(productCost.standardFoh)} />
+                    <Metric label="Production packaging / sellable unit" value={money(productCost.packagingPerSellable)} />
+                    <Metric label="Sale packaging / unit sold" value={money(productCost.salePackagingPerUnit)} />
+                  </div>
+                )}
+                <TraceTable traces={productCost.traces} />
+              </div>
+            );
+          })}
+          <TraceTable traces={sku.traces} />
+        </section>
+      ) : null}
+
+      <section className="card">
+        <strong>Pricing simulator</strong>
+        <p className="muted">Trial prices stay on this page. Committed channel prices change only when you save.</p>
+        <div className="form-grid">
+          <div className="field">
+            <label>Trial selling price</label>
+            <input type="text" value={trialPrice} onChange={(event) => setTrialPrice(event.target.value)} placeholder="Temporary price" />
+          </div>
+          <div className="field">
+            <label>Target gross margin %</label>
+            <input type="text" value={targetMargin} onChange={(event) => setTargetMargin(event.target.value)} placeholder="Temporary margin" />
+          </div>
+        </div>
+        <div className="grid" style={{ marginTop: 12 }}>
+          <Metric label="Trial gross profit" value={money(simulation.trialProfit)} />
+          <Metric label="Trial gross margin" value={margin(simulation.trialMargin)} />
+          <Metric label="Price for target margin" value={money(simulation.priceForTargetMargin)} />
+        </div>
+        <div className="toolbar" style={{ marginTop: 12 }}>
+          <button className="btn" disabled={!workspace || !sku || simulation.trialProfit === null || trial === null} onClick={async () => {
+            if (!workspace || !sku || trial === null || !Number.isFinite(trial)) return;
+            const existing = workspace.model.tables["Channel Price Master"].records.find((row) =>
+              row.fields["Selling SKU ID"] === sku.skuId &&
+              row.fields["Channel ID"] === channelId &&
+              row.fields["Scenario ID"] === (scenario || defaultScenario) &&
+              row.fields.Status === "Active",
+            );
+            if (existing) {
+              await updateRecord("Channel Price Master", existing.excelRow, "Default Price", trial);
+            } else {
+              const table = DATA_TABLE_BY_SHEET.get("Channel Price Master");
+              const row = nextExcelRow(workspace.model, "Channel Price Master", table?.firstDataRow ?? 9, table?.lastDataRow ?? 68);
+              await addRecord("Channel Price Master", {
+                "Channel Price ID": suggestId(workspace.model, "Channel Price Master", "Channel Price ID"),
+                "Selling SKU ID": sku.skuId,
+                "Channel ID": channelId,
+                "Default Price": trial,
+                "Price Basis": "Tax Exclusive",
+                "Tax Treatment ID": "TAX-EXEMPT",
+                "Scenario ID": scenario || defaultScenario,
+                "Effective From": asOf || defaultAsOf,
+                "Effective To": null,
+                Status: "Active",
+                Notes: "Saved from pricing simulator",
+              }, row);
+            }
+            setSaveNote("Saved the trial price as a channel price.");
+          }}>Save trial price as channel price</button>
+        </div>
+        {saveNote ? <p className="muted">{saveNote}</p> : null}
+      </section>
     </NeedWorkbook>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return <div className="metric"><span>{label}</span><strong>{value}</strong></div>;
+}
+
+function IssueList({ issues }: { issues: { message: string; href?: string }[] }) {
+  return (
+    <div className="banner error">
+      <strong>Missing or invalid inputs</strong>
+      <ul>{issues.map((issue) => <li key={issue.message}>{issue.href ? <a href={issue.href}>{issue.message}</a> : issue.message}</li>)}</ul>
+    </div>
+  );
+}
+
+function TraceTable({ traces }: { traces: { label: string; amount: number | null; detail: string; href: string; recordId: string }[] }) {
+  if (!traces.length) return null;
+  return (
+    <table>
+      <thead><tr><th>Component</th><th>Amount</th><th>Source</th><th>Trace</th></tr></thead>
+      <tbody>
+        {traces.map((trace, index) => (
+          <tr key={`${trace.recordId}-${index}`}>
+            <td>{trace.label}</td>
+            <td className="calc-cell">{money(trace.amount)}</td>
+            <td>{trace.detail}</td>
+            <td><a href={trace.href}>Open {trace.recordId}</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

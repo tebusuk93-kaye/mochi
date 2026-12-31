@@ -1,15 +1,16 @@
-# Atelier Mochi Management Platform — Phase 1
+# Atelier Mochi Management Platform — Phase 2A
 
-Planning workspace for the V3 v1.1 financial model. The Excel workbook remains the calculation authority.
+Planning workspace for the V3 v1.1 financial model. The Excel workbook remains the export and reconciliation authority.
 
-## What Phase 1 does
+## What the application does
 
 - Import DEMO and Production V3 v1.1 workbooks
-- Edit products, SKUs, ingredients, recipes, sales, production, shifts, purchases and assumptions
+- Edit products, SKUs, ingredients, recipes, supplier prices, labour, operating costs, packaging, sales, production, shifts, purchases and assumptions
+- Recalculate live standard product costs and product-level profitability
 - Persist the workspace across reloads
 - Export a complete compatible V3 v1.1 `.xlsx` by updating editable DATA cells only
 
-Calculated results are shown only as an imported snapshot. After any edit they are marked stale. The application does not present a live financial recalculation.
+Standard costs are not actual costs and not forecast costs. Forecast cost, statements and cash flow remain unavailable until those modules are independently validated. Company statement figures still come from the imported workbook snapshot and are hidden after edits.
 
 ## Local run
 
@@ -24,4 +25,5 @@ Open http://localhost:3000
 
 ```bash
 npm test
+npx tsx tests/reconcile-phase2a.ts /path/to/recalculated.xlsx
 ```

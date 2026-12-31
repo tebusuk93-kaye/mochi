@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { importWorkbook, exportWorkbook, inspectExport, CapacityError } from "../src/lib/excel/workbook";
+import { importWorkbook, exportWorkbook, inspectExport, formulaDigest, CapacityError } from "../src/lib/excel/workbook";
 import { DATA_TABLES } from "../src/lib/excel/mapping";
 
 function fail(message: string): never {
@@ -59,6 +59,9 @@ async function main() {
   if (inspectAfter.tableCount !== inspectBefore.tableCount) fail("tables lost");
   if (!inspectAfter.fullCalcOnLoad) fail("fullCalcOnLoad missing");
   if (inspectAfter.definedNames !== inspectBefore.definedNames) fail("defined names changed");
+  const formulasBefore = await formulaDigest(demoBytes);
+  const formulasAfter = await formulaDigest(exportedSame);
+  if (formulasBefore !== formulasAfter) fail("exported formula content changed");
 
   const edited = structuredClone(demo.model);
   const price = edited.tables["Channel Price Master"].records.find((row) => row.fields["Channel Price ID"] === "CP-STRAWBERRY-RETAIL");

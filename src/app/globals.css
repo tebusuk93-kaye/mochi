@@ -57,6 +57,8 @@ input[type="text"], input[type="number"], input[type="date"], select, textarea {
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
 .muted { color: var(--muted); }
+.focus-row { outline: 2px solid var(--accent); background: var(--accent-soft); }
+.issue { color: var(--danger); }
 .pill { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; font-size: 12px; }
 .search { max-width: 280px; }
 .empty { padding: 40px 8px; color: var(--muted); }
