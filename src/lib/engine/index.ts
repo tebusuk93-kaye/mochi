@@ -7,7 +7,7 @@ import { computeStandardCosting, type StandardCostingResult } from "./standardCo
 export { computeStandardCosting, channelEconomics, simulatePrice } from "./standardCost";
 export { computeOperationalEconomics, applyTrial, breakEvenSalesQty } from "./operational";
 export type { StandardCostingResult, ChannelEconomics, CostIssue } from "./standardCost";
-export type { OperationalResult, TrialPatch } from "./operational";
+export type { OperationalResult, TrialPatch, BreakEvenResult } from "./operational";
 
 export type InputCheck = {
   id: string;

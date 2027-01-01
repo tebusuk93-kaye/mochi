@@ -185,31 +185,93 @@ export default function Page() {
 
       <section className="card">
         <strong>Standard versus forecast, Month 1</strong>
-        <p className="muted">Forecast unit cost uses planned purchases, inventory issue rates, shifts and overhead. Differences from standard cost are labelled; they are not actual costs.</p>
+        <p className="muted">Forecast unit cost uses planned purchases, inventory issue rates, shifts and overhead. Differences from standard cost are labelled; they are not actual costs. Forecast sales contribution is a SKU sales-line result. A physical product does not inherit the first single-product SKU line.</p>
         <table>
           <thead>
-            <tr><th>Product</th><th>Standard sellable cost</th><th>Forecast unit cost</th><th>Difference</th><th>Selling price</th><th>Forecast GP / unit</th><th>Forecast sales contribution</th></tr>
+            <tr><th>Product</th><th>Standard sellable cost</th><th>Forecast unit cost</th><th>Difference</th><th>Forecast materials</th><th>Forecast labour</th><th>Forecast overhead</th><th>Forecast production packaging</th></tr>
           </thead>
           <tbody>
             {(operational?.forecastCosts ?? []).map((row) => {
               const standard = costing?.products.find((item) => item.productId === row.productId);
-              const sku = costing?.skus.find((item) => item.components.length === 1 && item.components[0]?.productId === row.productId);
-              const sale = operational?.sales.find((item) => item.skuId === sku?.skuId);
-              const forecastGp = sale?.netUnitPrice !== null && sale?.netUnitPrice !== undefined && row.costPerSellable !== null ? sale.netUnitPrice - (row.costPerSellable ?? 0) - (sku?.salePackagingCost ?? 0) : null;
               return (
                 <tr key={row.operationalKeyId}>
                   <td>{row.productName}</td>
                   <td className="calc-cell">{money(standard?.standardCostPerSellable)}</td>
                   <td className="calc-cell">{money(row.costPerSellable)}</td>
                   <td className="calc-cell">{standard?.standardCostPerSellable !== null && standard?.standardCostPerSellable !== undefined && row.costPerSellable !== null ? money(row.costPerSellable - standard.standardCostPerSellable) : "Unavailable"}</td>
-                  <td className="calc-cell">{money(sale?.netUnitPrice)}</td>
-                  <td className="calc-cell">{money(forecastGp)}</td>
-                  <td className="calc-cell">{money(sale?.contribution)}</td>
+                  <td className="calc-cell">{money(row.materialCost)}</td>
+                  <td className="calc-cell">{money((row.directLabour ?? 0) + (row.indirectLabour ?? 0))}</td>
+                  <td className="calc-cell">{money((row.variableOverhead ?? 0) + (row.fixedOverhead ?? 0))}</td>
+                  <td className="calc-cell">{money(row.productionPackaging)}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
+        {(operational?.forecastCosts ?? []).map((row) => {
+          const standard = costing?.products.find((item) => item.productId === row.productId);
+          const plan = operational?.production.find((item) => item.operationalKeyId === row.operationalKeyId);
+          const relatedSkuIds = [...new Set((model?.tables["SKU Composition"]?.records ?? [])
+            .filter((item) => item.fields["Physical Product ID"] === row.productId && item.fields.Status === "Active")
+            .map((item) => String(item.fields["Selling SKU ID"] ?? "")))].filter(Boolean);
+          const relatedSales = (operational?.sales ?? []).filter((sale) => relatedSkuIds.includes(sale.skuId));
+          return (
+            <div key={`${row.operationalKeyId}-trace`} style={{ marginTop: 16 }}>
+              <strong>{row.productName} forecast cost components</strong>
+              <table>
+                <thead><tr><th>Component</th><th>Standard / sellable</th><th>Forecast grain total</th><th>Forecast / sellable</th><th>Source</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Materials</td>
+                    <td className="calc-cell">{money(standard?.standardDm)}</td>
+                    <td className="calc-cell">{money(row.materialCost)}</td>
+                    <td className="calc-cell">{money(row.sellableQty > 0 && row.materialCost !== null ? row.materialCost / row.sellableQty : null)}</td>
+                    <td><a href={`/recipes?record=${encodeURIComponent(plan?.recipeVersionId ?? row.productId)}`}>Recipe {plan?.recipeVersionId ?? row.productId}</a></td>
+                  </tr>
+                  <tr>
+                    <td>Labour</td>
+                    <td className="calc-cell">{money(standard?.standardDl)}</td>
+                    <td className="calc-cell">{money((row.directLabour ?? 0) + (row.indirectLabour ?? 0))}</td>
+                    <td className="calc-cell">{money(row.sellableQty > 0 ? ((row.directLabour ?? 0) + (row.indirectLabour ?? 0)) / row.sellableQty : null)}</td>
+                    <td><a href="/workforce">Shift Plan</a></td>
+                  </tr>
+                  <tr>
+                    <td>Overhead</td>
+                    <td className="calc-cell">{money((standard?.standardVoh ?? 0) + (standard?.standardFoh ?? 0))}</td>
+                    <td className="calc-cell">{money((row.variableOverhead ?? 0) + (row.fixedOverhead ?? 0))}</td>
+                    <td className="calc-cell">{money(row.sellableQty > 0 ? ((row.variableOverhead ?? 0) + (row.fixedOverhead ?? 0)) / row.sellableQty : null)}</td>
+                    <td><a href={`/labour?record=${encodeURIComponent(plan?.costPoolId ?? "")}`}>Cost pool {plan?.costPoolId ?? "unavailable"}</a></td>
+                  </tr>
+                  <tr>
+                    <td>Production packaging</td>
+                    <td className="calc-cell">{money(standard?.packagingPerSellable)}</td>
+                    <td className="calc-cell">{money(row.productionPackaging)}</td>
+                    <td className="calc-cell">{money(row.sellableQty > 0 && row.productionPackaging !== null ? row.productionPackaging / row.sellableQty : null)}</td>
+                    <td><a href={`/products?record=${encodeURIComponent(row.productId)}`}>Product {row.productId}</a></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="muted">Standard amounts are Phase 2A unit costs. Forecast grain totals and forecast per sellable unit explain the difference. They are not actual costs. Abnormal loss and unabsorbed cost stay outside the sellable unit cost.</p>
+              <strong>{row.productName} related SKU sales contribution</strong>
+              {relatedSales.length ? (
+                <table>
+                  <thead><tr><th>Sales line</th><th>SKU</th><th>Channel</th><th>Net price</th><th>Contribution</th></tr></thead>
+                  <tbody>
+                    {relatedSales.map((sale) => (
+                      <tr key={sale.salesPlanId}>
+                        <td><a href={`/sales?record=${encodeURIComponent(sale.salesPlanId)}`}>{sale.salesPlanId}</a></td>
+                        <td>{sale.skuId} {sale.skuName}</td>
+                        <td>{sale.channelId}</td>
+                        <td className="calc-cell">{money(sale.netUnitPrice)}</td>
+                        <td className="calc-cell">{money(sale.contribution)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : <p className="muted">No Month 1 SKU sales line uses this physical product. Product revenue and contribution stay on the SKU view.</p>}
+            </div>
+          );
+        })}
       </section>
 
       <section className="card">

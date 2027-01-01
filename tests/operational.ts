@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { exportWorkbook, importWorkbook } from "../src/lib/excel/workbook";
-import { applyTrial, computeOperationalEconomics } from "../src/lib/engine/operational";
+import { applyTrial, breakEvenSalesQty, computeOperationalEconomics } from "../src/lib/engine/operational";
 import { computeStandardCosting } from "../src/lib/engine/standardCost";
 import type { ModelState } from "../src/lib/types";
 
@@ -87,11 +87,30 @@ async function main() {
   close(m1?.grossProfit, 86, "REG-03");
   close(m1?.draftRevenue, 374, "REG-01");
   close(m1?.companyContributionMargin, 256, "company CM");
+  close(m1?.variableOpex, 0, "DEMO variable OPEX");
+  close(m1?.companyVariableCost, 118, "company variable cost");
   close(m1?.salesLineContribution, 273.844444444444, "sales-line CM");
   if (m1?.validatedRevenue !== 374) fail("DEMO Month 1 validated revenue");
   close(base.channels.find((row) => row.id === "CH-RETAIL")?.allocatedShared, 206.368508615567, "retail shared");
   close(base.activities.find((row) => row.id === "ACT-JANUARY-MARKET")?.fullyAllocated, -124, "activity fully allocated");
   close(base.totals.sharedPool, 397.844444444444, "window shared pool");
+  close(base.totals.companyGrossProfit, -34, "analysis-window company GP");
+  if (base.totals.analysisWindow !== true) fail("unfiltered totals must be the analysis window");
+  const strawberryProduct = base.products.find((row) => row.id === "PRD-STRAWBERRY");
+  if (strawberryProduct?.revenue !== null || strawberryProduct?.contribution !== null) fail("product view must not invent revenue or contribution");
+  close(strawberryProduct?.soldQty, 44, "product sold qty");
+  close(strawberryProduct?.allocatedManufacturingCost, 167.4, "product allocated manufacturing");
+  close(strawberryProduct?.forecastUnitCost, 3.1, "product forecast unit cost");
+  close(base.skus.find((row) => row.id === "SKU-STRAWBERRY-SINGLE")?.sellingAndPackaging, 0, "SKU selling and packaging");
+  close(base.channels.find((row) => row.id === "CH-RETAIL")?.activityFixed, 0, "channel direct fixed");
+  close(base.activities.find((row) => row.id === "ACT-JANUARY-MARKET")?.activityFixed, 0, "activity direct fixed");
+
+  const variableOpex = structuredClone(demo.model);
+  record(variableOpex, "Operating Cost Master", "Operating Cost ID", "COST-ADMIN").fields.Behaviour = "Variable";
+  const variableResult = computeOperationalEconomics(variableOpex);
+  close(variableResult.monthly[0]?.variableOpex, 30, "variable OPEX included");
+  close(variableResult.monthly[0]?.companyContributionMargin, 226, "company CM subtracts variable OPEX");
+  if (variableResult.monthly[0]?.companyContributionMargin === 256) fail("company CM omitted variable OPEX");
 
   const salesChange = structuredClone(demo.model);
   record(salesChange, "Sales Plan", "Sales Plan ID", "SP-0001").fields["Approved Qty"] = 18;
@@ -146,10 +165,19 @@ async function main() {
   if (product(yielded, "PRD-STRAWBERRY").shortageQty <= 0) fail("70% yield should shortage strawberry");
   if (yielded.sales.find((row) => row.salesPlanId === "SP-0001")?.approvedQty !== 20) fail("shortage cut sales");
   if (yielded.monthly[0]?.validatedRevenue !== "NOT READY") fail("shortage month should not publish validated revenue");
+  if (!yielded.issues.some((item) => item.code === "SHORTAGE" && item.recordId === "PP-0001" && item.href === "/production")) {
+    fail("infeasible plan did not name the source production record and fix page");
+  }
+  if (!yielded.messages.some((item) => item.includes("approved demand exceeds sellable"))) fail("infeasible plan message missing");
 
   const trial = applyTrial(demo.model, { sellingPrice: { skuId: "SKU-STRAWBERRY-SINGLE", channelId: "CH-RETAIL", price: 6 } });
   close(computeOperationalEconomics(trial).sales.find((row) => row.salesPlanId === "SP-0001")?.draftRevenue, 120, "trial price");
   close(computeOperationalEconomics(demo.model).sales.find((row) => row.salesPlanId === "SP-0001")?.draftRevenue, 100, "committed price unchanged by trial clone");
+  const mix = applyTrial(demo.model, { salesMix: [{ salesPlanId: "SP-0002", approvedQty: 10 }, { salesPlanId: "SP-0003", approvedQty: 8 }] });
+  close(computeOperationalEconomics(mix).sales.find((row) => row.salesPlanId === "SP-0002")?.approvedQty, 10, "mix trial matcha qty");
+  close(computeOperationalEconomics(demo.model).sales.find((row) => row.salesPlanId === "SP-0002")?.approvedQty, 12, "committed mix unchanged");
+  const breakEven = breakEvenSalesQty(256, 52, 170);
+  if (breakEven.quantity !== null || breakEven.status !== "Unavailable") fail("linear break-even quantity was published");
 
   const edited = structuredClone(demo.model);
   record(edited, "Production Plan", "Production Plan ID", "PP-0001").fields["Planned Gross Qty"] = 62;
@@ -162,6 +190,14 @@ async function main() {
   if (reimported.model.tables["Purchase Plan"].records.find((row) => row.fields["Purchase Plan ID"] === "PU-0004")?.fields["Purchase Qty"] !== 62) fail("purchase edit not exported");
   if (reimported.model.tables["Wage History"].records.find((row) => row.fields["Wage Record ID"] === "WAGE-BAKER-1")?.fields["Hourly Wage"] !== 22) fail("wage edit not exported");
   if (reimported.model.tables["Channel Price Master"].records.find((row) => row.fields["Channel Price ID"] === "CP-STRAWBERRY-RETAIL")?.fields["Default Price"] !== 5.25) fail("price edit not exported");
+  const committedExport = await exportWorkbook(demoBytes, demo.model);
+  const committedReimport = await importWorkbook(committedExport, "phase2b-trial-unexported.xlsx");
+  if (committedReimport.model.tables["Sales Plan"].records.find((row) => row.fields["Sales Plan ID"] === "SP-0002")?.fields["Approved Qty"] !== 12) {
+    fail("temporary product-mix trial was exported");
+  }
+  if (committedReimport.model.tables["Channel Price Master"].records.find((row) => row.fields["Channel Price ID"] === "CP-STRAWBERRY-RETAIL")?.fields["Default Price"] !== 5) {
+    fail("temporary trial price was exported");
+  }
 
   console.log("OPERATIONAL PASS");
 }

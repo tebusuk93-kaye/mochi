@@ -10,6 +10,7 @@ export type OperationalOptions = {
 export type TrialPatch = {
   sellingPrice?: { skuId: string; channelId: string; price: number } | null;
   salesQty?: { salesPlanId: string; approvedQty: number } | null;
+  salesMix?: { salesPlanId: string; approvedQty: number }[] | null;
   productionQty?: { productionPlanId: string; grossQty: number } | null;
   yield?: { productId: string; yield: number } | null;
   labourHours?: { shiftPlanId: string; hours: number; employees?: number } | null;
@@ -42,6 +43,7 @@ export type ProductPlanRow = {
   supplyPoolId: string;
   productId: string;
   productName: string;
+  productionPlanIds: string[];
   granularity: string | null;
   dailyFeasibility: "EVALUATED" | "NOT EVALUATED";
   plannedGrossQty: number;
@@ -130,10 +132,17 @@ export type ProfitabilityRow = {
   id: string;
   name: string;
   salesQty: number | null;
+  grossQty: number | null;
+  sellableQty: number | null;
+  soldQty: number | null;
+  disposalQty: number | null;
+  allocatedManufacturingCost: number | null;
+  forecastUnitCost: number | null;
   revenue: number | null;
   soldManufacturingCost: number | null;
   salePackaging: number | null;
   sellingAndPackaging: number | null;
+  processingFees: number | null;
   activityFixed: number | null;
   contribution: number | null;
   contributionMargin: number | null | "N/A";
@@ -159,6 +168,9 @@ export type MonthlyTotals = {
   cogs: number | null;
   grossProfit: number | null;
   variableCost: number | null;
+  variableOpex: number | null;
+  companyVariableCost: number | null;
+  processingFees: number | null;
   companyContributionMargin: number | null;
   salesLineContribution: number | null;
   payroll: number | null;
@@ -198,9 +210,11 @@ export type OperationalResult = {
     companyContributionMargin: number | null;
     contributionMargin: number | null | "N/A";
     companyGrossProfit: number | null;
+    analysisWindow: boolean;
     requiredGross: number | null;
     plannedGross: number | null;
     shortageMaterials: number;
+    labourHours: number | null;
     sharedPool: number | null;
     directMaterials: number | null;
     productionPackaging: number | null;
@@ -345,21 +359,23 @@ function add(map: Map<string, number>, key: string, value: number) {
   map.set(key, (map.get(key) ?? 0) + value);
 }
 
+function applySalesQty(model: ModelState, salesPlanId: string, approvedQty: number) {
+  const row = model.tables["Sales Plan"]?.records.find((item) => item.fields["Sales Plan ID"] === salesPlanId);
+  if (!row) return;
+  row.fields["Approved Qty"] = approvedQty;
+  if (typeof row.fields["Requested Qty"] === "number" && approvedQty > row.fields["Requested Qty"]) {
+    row.fields["Requested Qty"] = approvedQty;
+  }
+}
+
 export function applyTrial(model: ModelState, trial: TrialPatch): ModelState {
   const next = structuredClone(model);
   if (trial.sellingPrice) {
     const row = next.tables["Channel Price Master"]?.records.find((item) => item.fields["Selling SKU ID"] === trial.sellingPrice?.skuId && item.fields["Channel ID"] === trial.sellingPrice?.channelId && item.fields.Status === "Active");
     if (row) row.fields["Default Price"] = trial.sellingPrice.price;
   }
-  if (trial.salesQty) {
-    const row = next.tables["Sales Plan"]?.records.find((item) => item.fields["Sales Plan ID"] === trial.salesQty?.salesPlanId);
-    if (row) {
-      row.fields["Approved Qty"] = trial.salesQty.approvedQty;
-      if (typeof row.fields["Requested Qty"] === "number" && trial.salesQty.approvedQty > row.fields["Requested Qty"]) {
-        row.fields["Requested Qty"] = trial.salesQty.approvedQty;
-      }
-    }
-  }
+  if (trial.salesQty) applySalesQty(next, trial.salesQty.salesPlanId, trial.salesQty.approvedQty);
+  for (const mix of trial.salesMix ?? []) applySalesQty(next, mix.salesPlanId, mix.approvedQty);
   if (trial.productionQty) {
     const row = next.tables["Production Plan"]?.records.find((item) => item.fields["Production Plan ID"] === trial.productionQty?.productionPlanId);
     if (row) row.fields["Planned Gross Qty"] = trial.productionQty.grossQty;
@@ -644,6 +660,7 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
       supplyPoolId: poolId,
       productId,
       productName: nameOf(model, "Physical Product Master", "Physical Product ID", "Product Name", productId),
+      productionPlanIds: lines.map((line) => line.id),
       granularity,
       dailyFeasibility,
       plannedGrossQty: gross,
@@ -664,6 +681,21 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
       validation,
       messages: rowMessages,
     });
+    const sourceId = lines[0]?.id ?? `${poolId}|${productId}`;
+    if (shortage > 0) {
+      issues.push(issue("SHORTAGE", `${nameOf(model, "Physical Product Master", "Physical Product ID", "Product Name", productId)} approved demand exceeds sellable quantity by ${shortage}. Sales are not reduced. Increase planned gross, restore yield, or reduce approved sales.`, "Production Plan", sourceId, "/production"));
+      messages.push(`${sourceId}: approved demand exceeds sellable quantity by ${shortage}. Fix the production line or the related sales quantity.`);
+    }
+    if (lines.length === 0 && demand.approved > 0) {
+      issues.push(issue("NO PRODUCTION", `${productId} has approved demand in ${poolId} and no production line.`, "Sales Plan", productId, "/sales"));
+      messages.push(`${productId} in ${poolId} has demand and no production line. Add a production line or remove the sales demand.`);
+    }
+    if (versions.size > 1) {
+      issues.push(issue("MIXED RECIPE VERSIONS", `${sourceId} uses more than one recipe version on the same operational key.`, "Production Plan", sourceId, "/production"));
+    }
+    if (required !== null && gross + 1e-9 < required) {
+      messages.push(`${sourceId}: required gross production is ${required}; planned gross is ${gross}. Raise planned gross or reduce approved demand.`);
+    }
   }
 
   const finishedDemand = new Map<string, number>();
@@ -1309,10 +1341,11 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
     });
   }
 
-  function opexForMonth(month: number): { total: number; activityFixed: Map<string, number>; channelFixed: Map<string, number> } {
+  function opexForMonth(month: number): { total: number; variable: number; activityFixed: Map<string, number>; channelFixed: Map<string, number> } {
     const activityFixed = new Map<string, number>();
     const channelFixed = new Map<string, number>();
     let total = 0;
+    let variable = 0;
     const asOf = forecastStart ? monthDate(forecastStart, month) : "";
     const scenarioCosts = records(model, "Operating Cost Master").filter((row) => text(row.fields.Status) === "Active" && text(row.fields["Scenario ID"]) === selectedScenario && selectedScenario !== "Base");
     for (const cost of records(model, "Operating Cost Master")) {
@@ -1331,7 +1364,9 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
       const amount = num(cost.fields.Amount) ?? 0;
       const rate = taxRate(model, text(cost.fields["Tax Treatment ID"]), asOf, registered);
       const share = recoverableShare(model, text(cost.fields["Tax Treatment ID"]), asOf, registered);
-      total += amount * (1 + rate * (1 - share));
+      const expense = amount * (1 + rate * (1 - share));
+      total += expense;
+      if (text(cost.fields.Behaviour) === "Variable") variable += expense;
     }
     for (const row of opexRows) {
       if (monthOf(row.fields["Forecast Month"], forecastStart) !== month) continue;
@@ -1339,14 +1374,16 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
       const fixedOverride = num(row.fields["Fixed Amount Override"]);
       const rateOverride = num(row.fields["Rate Override"]);
       if (planType === "Confirm Recurring" && fixedOverride === null && rateOverride === null) continue;
-      const amount = fixedOverride ?? ((num(row.fields["Driver Qty"]) ?? 1) * (rateOverride ?? num(findById(model, "Operating Cost Master", "Operating Cost ID", text(row.fields["Operating Cost ID"]))?.fields.Amount) ?? 0));
+      const master = findById(model, "Operating Cost Master", "Operating Cost ID", text(row.fields["Operating Cost ID"]));
+      const amount = fixedOverride ?? ((num(row.fields["Driver Qty"]) ?? 1) * (rateOverride ?? num(master?.fields.Amount) ?? 0));
       total += amount;
+      if (text(master?.fields.Behaviour) === "Variable") variable += amount;
       const activityId = text(row.fields["Activity ID"]);
       const channelId = text(row.fields["Channel ID"]);
       if (activityId) add(activityFixed, activityId, amount);
       if (channelId) add(channelFixed, channelId, amount);
     }
-    return { total, activityFixed, channelFixed };
+    return { total, variable, activityFixed, channelFixed };
   }
 
   const monthly: MonthlyTotals[] = [];
@@ -1372,7 +1409,11 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
       || [...purchaseByKey.entries()].some(([key, row]) => key.endsWith(`|${month}`) && row.missingQty)
       || [...inventory.entries()].some(([key, row]) => key.endsWith(`|${month}`) && row.shortage > 0);
     const salesLineContribution = sales.filter((row) => row.monthIndex === month).reduce((sum, row) => sum + (row.contribution ?? 0), 0);
+    const processingFees = sales.filter((row) => row.monthIndex === month).reduce((sum, row) => sum + (row.processingFees ?? 0), 0);
+    const monthOpex = opexForMonth(month);
     const variableCost = forecastCosts.filter((row) => row.monthIndex === month).reduce((sum, row) => sum + (row.variableCostPerSellable ?? 0) * row.sellableQty, 0) + salePack + materialDisposal + abnormal;
+    const variableOpex = monthOpex.variable + processingFees;
+    const companyVariableCost = variableCost + variableOpex;
     monthly.push({
       monthIndex: month,
       ready: !monthIssues,
@@ -1390,10 +1431,13 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
       cogs,
       grossProfit: revenue - cogs,
       variableCost,
-      companyContributionMargin: revenue - variableCost,
+      variableOpex,
+      companyVariableCost,
+      processingFees,
+      companyContributionMargin: revenue - companyVariableCost,
       salesLineContribution,
       payroll: shifts.filter((row) => row.month === month).reduce((sum, row) => sum + row.manufacturing, 0),
-      opex: opexForMonth(month).total,
+      opex: monthOpex.total,
       directMaterials: [...inventory.entries()].filter(([key]) => key.endsWith(`|${month}`)).reduce((sum, [, row]) => sum + row.recipeQty * row.issueRate, 0),
       productionPackaging: forecastCosts.filter((row) => row.monthIndex === month).reduce((sum, row) => sum + (row.productionPackaging ?? 0), 0),
     });
@@ -1420,14 +1464,24 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
         const productId = text(product.fields["Physical Product ID"]) ?? "";
         const rows = forecastCosts.filter((row) => row.productId === productId && inWindowMonth(row.monthIndex));
         const sold = rows.reduce((sum, row) => sum + (row.soldManufacturingCost ?? 0), 0);
+        const plan = production.filter((row) => row.productId === productId && inWindowMonth(row.monthIndex));
+        const sellableQty = plan.reduce((sum, row) => sum + row.sellableQty, 0);
+        const allocatedManufacturingCost = rows.reduce((sum, row) => sum + (row.allocatedManufacturingCost ?? 0), 0);
         return {
           id: productId,
           name: text(product.fields["Product Name"]) ?? productId,
-          salesQty: production.filter((row) => row.productId === productId && inWindowMonth(row.monthIndex)).reduce((sum, row) => sum + row.soldQty, 0),
+          salesQty: plan.reduce((sum, row) => sum + row.soldQty, 0),
+          grossQty: plan.reduce((sum, row) => sum + row.plannedGrossQty, 0),
+          sellableQty,
+          soldQty: plan.reduce((sum, row) => sum + row.soldQty, 0),
+          disposalQty: plan.reduce((sum, row) => sum + row.disposalQty, 0),
+          allocatedManufacturingCost,
+          forecastUnitCost: sellableQty > 0 ? allocatedManufacturingCost / sellableQty : null,
           revenue: null,
           soldManufacturingCost: sold,
           salePackaging: null,
           sellingAndPackaging: null,
+          processingFees: null,
           activityFixed: 0,
           contribution: null,
           contributionMargin: null,
@@ -1448,6 +1502,7 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
       const revenue = rows.reduce((sum, row) => sum + (row.draftRevenue ?? 0), 0);
       const sold = rows.reduce((sum, row) => sum + (row.soldManufacturingCost ?? 0), 0);
       const pack = rows.reduce((sum, row) => sum + (row.salePackaging ?? 0), 0);
+      const processingFees = rows.reduce((sum, row) => sum + (row.processingFees ?? 0), 0);
       const contribution = rows.reduce((sum, row) => sum + (row.contribution ?? 0), 0);
       let activityFixed = 0;
       for (const month of windowMonths) {
@@ -1461,10 +1516,17 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
         id: item.id,
         name: item.name,
         salesQty,
+        grossQty: null,
+        sellableQty: null,
+        soldQty: null,
+        disposalQty: null,
+        allocatedManufacturingCost: null,
+        forecastUnitCost: null,
         revenue,
         soldManufacturingCost: sold,
         salePackaging: pack,
-        sellingAndPackaging: pack + rows.reduce((sum, row) => sum + (row.processingFees ?? 0), 0),
+        sellingAndPackaging: pack + processingFees,
+        processingFees,
         activityFixed,
         contribution,
         contributionMargin: revenue === 0 ? "N/A" : contribution / revenue,
@@ -1510,6 +1572,10 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
         purchaseCost: row.receiptValue,
         closingQty: row.closingQty,
       });
+      if (row.shortage > 0) {
+        issues.push(issue("MATERIAL SHORTAGE", `${text(material.fields["Material Name"]) ?? materialId} is short by ${row.shortage} in month ${month}. Procurement status: ${procurementStatus}. Shortage does not invent purchases or cut sales.`, "Purchase Plan", materialId, "/procurement"));
+        messages.push(`${materialId} month ${month}: shortage ${row.shortage}. Open Procurement Planning to add a purchase plan or raise the purchase quantity.`);
+      }
     }
   }
 
@@ -1578,9 +1644,11 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
       companyContributionMargin,
       contributionMargin: revenue === 0 ? "N/A" : companyContributionMargin / revenue,
       companyGrossProfit,
+      analysisWindow: focusMonth === null,
       requiredGross: visibleProduction.reduce((sum, row) => sum + (row.requiredGrossQty ?? 0), 0),
       plannedGross: visibleProduction.reduce((sum, row) => sum + row.plannedGrossQty, 0),
       shortageMaterials: materials.filter((row) => row.shortageQty > 0).length,
+      labourHours: shifts.filter((row) => focusMonth === null || row.month === focusMonth).reduce((sum, row) => sum + (row.hours ?? 0), 0),
       sharedPool,
       directMaterials: visibleMonths.reduce((sum, row) => sum + (row.directMaterials ?? 0), 0),
       productionPackaging: visibleMonths.reduce((sum, row) => sum + (row.productionPackaging ?? 0), 0),
@@ -1595,9 +1663,23 @@ export function computeOperationalEconomics(model: ModelState, options: Operatio
   };
 }
 
-export function breakEvenSalesQty(contribution: number | null, salesQty: number | null, fixedCosts: number | null): number | null {
-  if (contribution === null || salesQty === null || fixedCosts === null || salesQty <= 0) return null;
-  const unit = contribution / salesQty;
-  if (unit <= 0) return null;
-  return fixedCosts / unit;
+export type BreakEvenResult = {
+  quantity: null;
+  status: "Unavailable";
+  reason: string;
+  constraints: string[];
+};
+
+export function breakEvenSalesQty(_contribution: number | null, _salesQty: number | null, _fixedCosts: number | null): BreakEvenResult {
+  return {
+    quantity: null,
+    status: "Unavailable",
+    reason: "Break-even sales quantity is Unavailable. The workbook has no validated break-even formula, and production costs do not scale linearly with sales quantity.",
+    constraints: [
+      "Fixed costs stay incurred when volume changes.",
+      "Variable costs change with production, disposal and selling activity, not with a single sales-quantity ratio.",
+      "Minimum session requirements remain those of the current production plan.",
+      "Batch capacities are not invented.",
+    ],
+  };
 }
