@@ -14,3 +14,9 @@ export function margin(value: number | null | "N/A" | undefined) {
   if (value === null || value === undefined) return "Unavailable";
   return `${(value * 100).toFixed(2)}%`;
 }
+
+export function measure(value: number | string | null | undefined) {
+  if (typeof value === "number") return money(value);
+  if (value === null || value === undefined) return "Unavailable";
+  return String(value);
+}

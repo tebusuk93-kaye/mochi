@@ -18,6 +18,19 @@ const PREFIX: Record<string, string> = {
   "Operating Cost ID": "COST-",
   "Packaging Composition ID": "PK-",
   "Map ID": "RAM-",
+  "Loan ID": "LN-",
+  "Schedule ID": "LS-",
+  "Owner Financing ID": "OF-",
+  "Tax Adjustment ID": "TA-",
+  "Cash Flow ID": "ICF-",
+  "Opening Invoice ID": "OI-",
+  "Write-off ID": "WO-",
+  "Override ID": "OBO-",
+  "Payment Terms ID": "PT-",
+  "Rate Change ID": "TRC-",
+  "Customer ID": "CUST-",
+  "OPEX Plan ID": "OX-",
+  "Asset ID": "AST-",
 };
 
 export function suggestId(model: ModelState, sheet: string, idHeader: string): string {

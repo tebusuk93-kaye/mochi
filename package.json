@@ -8,7 +8,7 @@
     "build": "next build && node scripts/migrate.mjs",
     "start": "next start --port 3000",
     "lint": "tsc --noEmit",
-    "test": "tsx tests/roundtrip.ts && tsx tests/standard-cost.ts && tsx tests/operational.ts",
+    "test": "tsx tests/roundtrip.ts && tsx tests/standard-cost.ts && tsx tests/operational.ts && tsx tests/financial.ts",
     "migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {

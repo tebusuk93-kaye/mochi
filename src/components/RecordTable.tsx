@@ -28,6 +28,11 @@ const LOOKUPS: Record<string, Lookup> = {
   "Packaging Material ID": { sheet: "Ingredients Master", idHeader: "Material ID", nameHeader: "Material Name" },
   "Standard Activity ID": { sheet: "Standard Labour Activities", idHeader: "Standard Activity ID", nameHeader: "Activity Name" },
   "Replaces Cost ID": { sheet: "Operating Cost Master", idHeader: "Operating Cost ID", nameHeader: "Cost Name" },
+  "Payment Terms ID": { sheet: "Payment Terms Master", idHeader: "Payment Terms ID", nameHeader: "Terms Name" },
+  "Payment Terms Override ID": { sheet: "Payment Terms Master", idHeader: "Payment Terms ID", nameHeader: "Terms Name" },
+  "Tax Treatment Override ID": { sheet: "Tax Treatment Master", idHeader: "Tax Treatment ID", nameHeader: "Tax Treatment Name" },
+  "Loan ID": { sheet: "Loan Terms", idHeader: "Loan ID", nameHeader: "Lender" },
+  "Account ID": { sheet: "Opening Balances", idHeader: "Account ID", nameHeader: "Account Category" },
 };
 
 const MULTI_LOOKUPS: Record<string, Lookup[]> = {

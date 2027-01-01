@@ -2,12 +2,15 @@ import { DATA_TABLES } from "../excel/mapping";
 import type { CellValue, ImportedSnapshot, ModelState } from "../types";
 import { CALCULATION_STATUS, REFERENCE_ASSERTIONS } from "./rules";
 import { computeOperationalEconomics, type OperationalResult } from "./operational";
+import { computeIntegratedFinance, type FinancialResult } from "./financial";
 import { computeStandardCosting, type StandardCostingResult } from "./standardCost";
 
 export { computeStandardCosting, channelEconomics, simulatePrice } from "./standardCost";
 export { computeOperationalEconomics, applyTrial, breakEvenSalesQty } from "./operational";
+export { computeIntegratedFinance, compareFinancialScenarios, breakEvenRevenue, quantityBreakEvenUnavailable, withScenario } from "./financial";
 export type { StandardCostingResult, ChannelEconomics, CostIssue } from "./standardCost";
 export type { OperationalResult, TrialPatch, BreakEvenResult } from "./operational";
+export type { FinancialResult, MonthlyFinance, AnnualFinance, ScenarioComparisonRow } from "./financial";
 
 export type InputCheck = {
   id: string;
@@ -31,6 +34,7 @@ export type EngineView = {
   }[];
   standardCosting: StandardCostingResult;
   operational: OperationalResult;
+  financial: FinancialResult;
 };
 
 function populatedId(value: CellValue): string | null {
@@ -95,25 +99,40 @@ function liveAssertion(model: ModelState, id: string, costing: StandardCostingRe
   return null;
 }
 
+function liveFinancialAssertion(financial: FinancialResult, id: string): number | null {
+  const month1 = financial.monthly.find((row) => row.monthIndex === 1);
+  const month2 = financial.monthly.find((row) => row.monthIndex === 2);
+  const month3 = financial.monthly.find((row) => row.monthIndex === 3);
+  if (id === "REG-04") return month1?.netIncome ?? null;
+  if (id === "REG-05") return month1?.closingCash ?? null;
+  if (id === "REG-06") return month2?.closingCash ?? null;
+  if (id === "REG-07") return month3?.closingCash ?? null;
+  if (id === "REG-08") return month2?.netIncome ?? null;
+  if (id === "REG-09") return month1?.customerAr ?? null;
+  return null;
+}
+
 export function buildEngineView(model: ModelState, snapshot: ImportedSnapshot | null, snapshotStale: boolean): EngineView {
   const snapshotUsable = Boolean(snapshot) && !snapshotStale;
   const standardCosting = computeStandardCosting(model);
   const operational = computeOperationalEconomics(model);
-  const liveIds = new Set(["REG-01", "REG-02", "REG-03", "REG-10", "REG-11", "REG-12", "REG-13", "REG-14", "REG-15", "REG-16", "REG-17"]);
+  const financial = computeIntegratedFinance(model);
+  const liveIds = new Set(["REG-01", "REG-02", "REG-03", "REG-04", "REG-05", "REG-06", "REG-07", "REG-08", "REG-09", "REG-10", "REG-11", "REG-12", "REG-13", "REG-14", "REG-15", "REG-16", "REG-17"]);
   return {
     live: CALCULATION_STATUS,
     snapshotUsable,
     snapshotLabel: snapshotUsable
-      ? "Imported snapshot from the workbook cache at last import. Company statements still use this snapshot. Product Economics and operational pages use live calculations."
+      ? "Imported snapshot from the workbook cache at last import. Snapshot figures are reference only. The dashboard and statements use live calculations."
       : snapshot
-        ? "Inputs changed after import. Statement snapshots are stale and hidden. Live standard and forecast operational economics are recalculated from the current inputs."
-        : "No imported snapshot is available. Live standard and forecast operational economics still calculate from the current inputs.",
+        ? "Inputs changed after import. Imported statement snapshots are stale and shown only as labelled references. Live standard cost, operational economics and financial statements are recalculated from the current inputs."
+        : "No imported snapshot is available. Live standard cost, operational economics and financial statements still calculate from the current inputs.",
     inputChecks: runInputChecks(model),
     standardCosting,
     operational,
+    financial,
     referenceAssertions: REFERENCE_ASSERTIONS.map((item) => {
       const imported = snapshot?.regression.find((row) => row.id === item.id);
-      const liveActual = liveAssertion(model, item.id, standardCosting, operational);
+      const liveActual = liveFinancialAssertion(financial, item.id) ?? liveAssertion(model, item.id, standardCosting, operational);
       const inScope = liveIds.has(item.id);
       let appStatus: EngineView["referenceAssertions"][number]["appStatus"] = "REFERENCE ONLY";
       if (inScope) {
