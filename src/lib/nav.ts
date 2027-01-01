@@ -16,7 +16,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/production", label: "Production Plan", available: true },
       { href: "/workforce", label: "Workforce Plan", available: true },
       { href: "/procurement", label: "Procurement Plan", available: true },
-      { href: "/opex", label: "OPEX Plan", available: false },
+      { href: "/opex", label: "OPEX Plan", available: true },
     ],
   },
   {
@@ -32,7 +32,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     group: "Financial Analysis",
     items: [
       { href: "/economics", label: "Product Economics", available: true },
-      { href: "/channels", label: "Channel and Activity Profitability", available: false },
+      { href: "/channels", label: "Channel and Activity Profitability", available: true },
       { href: "/scenarios", label: "Scenario Simulator", available: true },
       { href: "/funding", label: "Funding Analysis", available: false },
       { href: "/statements", label: "Financial Statements", available: false },
