@@ -79,7 +79,7 @@ export default function DashboardPage() {
       <section className="card">
         <strong>Monthly revenue and expenses</strong>
         {series.map((row) => <Bar key={`rev-${row.monthIndex}`} label={`M${row.monthIndex} rev`} value={row.revenue ?? 0} max={maxRevenue} />)}
-        {series.slice(0, 12).map((row) => <Bar key={`exp-${row.monthIndex}`} label={`M${row.monthIndex} cost`} value={(row.cogs ?? 0) + row.totalOpex} max={maxExpense} />)}
+        {series.map((row) => <Bar key={`exp-${row.monthIndex}`} label={`M${row.monthIndex} cost`} value={(row.cogs ?? 0) + row.totalOpex} max={maxExpense} />)}
       </section>
       <section className="card">
         <strong>Profitability</strong>
@@ -93,12 +93,13 @@ export default function DashboardPage() {
         {series.every((row) => (row.fundingGap ?? 0) === 0) ? <p className="muted">No funding gap in the horizon.</p> : null}
       </section>
       <section className="card">
-        <strong>Product, channel and activity insights</strong>
-        <p className="muted">These insights use the live operational engine. Company contribution margin is not net income.</p>
+        <strong>Product, SKU, channel and activity insights</strong>
+        <p className="muted">These insights use the live operational engine for the selected scenario. Product rows show manufacturing cost and sold quantity. Product revenue is not published by the operational engine. Company contribution margin is not net income.</p>
         <table>
-          <thead><tr><th>View</th><th>Name</th><th>Revenue</th><th>Contribution</th><th>Fully allocated</th></tr></thead>
+          <thead><tr><th>View</th><th>Name</th><th>Revenue or sold cost</th><th>Contribution or unit cost</th><th>Fully allocated or sold qty</th></tr></thead>
           <tbody>
-            {(result?.operational.skus ?? []).slice(0, 6).map((row) => <tr key={`sku-${row.id}`}><td>SKU</td><td>{row.name}</td><td className="calc-cell">{money(row.revenue)}</td><td className="calc-cell">{money(row.contribution)}</td><td className="calc-cell">{money(row.fullyAllocated)}</td></tr>)}
+            {(result?.operational.products ?? []).map((row) => <tr key={`prd-${row.id}`}><td>Product</td><td>{row.name}</td><td className="calc-cell">{money(row.soldManufacturingCost)}</td><td className="calc-cell">{money(row.forecastUnitCost)}</td><td className="calc-cell">{row.soldQty}</td></tr>)}
+            {(result?.operational.skus ?? []).map((row) => <tr key={`sku-${row.id}`}><td>SKU</td><td>{row.name}</td><td className="calc-cell">{money(row.revenue)}</td><td className="calc-cell">{money(row.contribution)}</td><td className="calc-cell">{money(row.fullyAllocated)}</td></tr>)}
             {(result?.operational.channels ?? []).map((row) => <tr key={`ch-${row.id}`}><td>Channel</td><td>{row.name}</td><td className="calc-cell">{money(row.revenue)}</td><td className="calc-cell">{money(row.contribution)}</td><td className="calc-cell">{money(row.fullyAllocated)}</td></tr>)}
             {(result?.operational.activities ?? []).map((row) => <tr key={`act-${row.id}`}><td>Activity</td><td>{row.name}</td><td className="calc-cell">{money(row.revenue)}</td><td className="calc-cell">{money(row.contribution)}</td><td className="calc-cell">{money(row.fullyAllocated)}</td></tr>)}
           </tbody>

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { NeedWorkbook } from "@/components/NeedWorkbook";
 import { RecordTable } from "@/components/RecordTable";
 import { useWorkspace } from "@/components/WorkspaceProvider";
-import { applyTrial, breakEvenSalesQty, computeOperationalEconomics, type TrialPatch } from "@/lib/engine/operational";
+import { applyTrial, computeOperationalEconomics, type TrialPatch } from "@/lib/engine/operational";
 import { compareFinancialScenarios, computeIntegratedFinance, quantityBreakEvenUnavailable } from "@/lib/engine/financial";
 import { margin, measure, money, qty } from "@/lib/format";
 
@@ -51,7 +51,7 @@ export default function Page() {
   const trialModel = workspace ? applyTrial(workspace.model, trial) : null;
   const trialResult = useMemo(() => trialModel ? computeOperationalEconomics(trialModel, { monthIndex: 1 }) : null, [trialModel]);
   const month = trialResult?.monthly.find((row) => row.monthIndex === 1);
-  const breakEven = breakEvenSalesQty(month?.companyContributionMargin ?? null, trialResult?.sales.reduce((sum, row) => sum + (row.approvedQty ?? 0), 0) ?? null, month?.opex ?? null);
+  const breakEven = quantityBreakEvenUnavailable();
   const baselineRevenue = baseline?.monthly[0]?.draftRevenue ?? null;
   const committedStrawberry = workspace?.model.tables["Sales Plan"]?.records.find((row) => row.fields["Sales Plan ID"] === "SP-0001")?.fields["Approved Qty"];
 
@@ -108,7 +108,7 @@ export default function Page() {
           </tbody>
         </table>
         <div className="banner info">
-          Break-even sales quantity: {breakEven.status}. {breakEven.reason}
+          {breakEven.reason}
           <ul>{breakEven.constraints.map((item) => <li key={item}>{item}</li>)}</ul>
           Break-even revenue for the trial Month 1: {measure(trialModel ? computeIntegratedFinance(trialModel).monthly[0]?.breakEvenRevenue : null)}. Quantity remains Unavailable.
         </div>

@@ -42,6 +42,8 @@ await waitText("Executive Dashboard");
 await waitText("292.1875");
 await waitText("Unavailable");
 await waitText("Imported Excel snapshot references");
+await waitText("Strawberry daifuku");
+await waitText("M36 cost");
 await shot("phase3-dashboard");
 
 await page.goto("http://127.0.0.1:3002/opex", { waitUntil: "networkidle0" });
@@ -76,6 +78,18 @@ await page.goto("http://127.0.0.1:3002/statements", { waitUntil: "networkidle0" 
 await waitText("Financial Statements");
 await waitText("876.00");
 await waitText("Cash from operations");
+await waitText("Balance difference");
+await page.evaluate(() => {
+  const button = [...document.querySelectorAll("button")].find((item) => item.textContent === "Annual");
+  button?.click();
+});
+await waitText("Period-end balance");
+await waitText("FY2026");
+await page.evaluate(() => {
+  const button = [...document.querySelectorAll("button")].find((item) => item.textContent === "Monthly");
+  button?.click();
+});
+await waitText("Customer AR");
 await shot("phase3-statements");
 
 await page.goto("http://127.0.0.1:3002/funding", { waitUntil: "networkidle0" });
@@ -89,6 +103,7 @@ await waitText("Upside");
 await waitText("Downside");
 await waitText("292.1875");
 await waitText("Unavailable");
+await waitText("The workbook defines Break-even Revenue only");
 await shot("phase3-scenario-comparison");
 
 await page.goto("http://127.0.0.1:3002/finance", { waitUntil: "networkidle0" });

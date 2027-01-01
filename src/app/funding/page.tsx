@@ -4,12 +4,17 @@ import { useMemo, useState } from "react";
 import { NeedWorkbook } from "@/components/NeedWorkbook";
 import { useWorkspace } from "@/components/WorkspaceProvider";
 import { computeIntegratedFinance } from "@/lib/engine/financial";
-import { measure, money } from "@/lib/format";
+import { margin, measure, money } from "@/lib/format";
 
 export default function Page() {
   const { workspace } = useWorkspace();
+  const scenarios = [...new Set((workspace?.model.tables["Category Master"]?.records ?? [])
+    .filter((row) => row.fields.Category === "Scenario")
+    .map((row) => String(row.fields["Allowed Value"] ?? "")))].filter(Boolean);
+  const defaultScenario = String(workspace?.model.tables.Assumptions?.records.find((row) => row.fields["Assumption ID"] === "ASM-SCENARIO")?.fields.Value ?? "Base");
+  const [scenario, setScenario] = useState("");
   const [month, setMonth] = useState("1");
-  const result = useMemo(() => workspace ? computeIntegratedFinance(workspace.model) : null, [workspace]);
+  const result = useMemo(() => workspace ? computeIntegratedFinance(workspace.model, { scenario: scenario || defaultScenario }) : null, [workspace, scenario, defaultScenario]);
   const row = result?.monthly.find((item) => item.monthIndex === Number(month));
   const ratios = result?.ratios.find((item) => item.monthIndex === Number(month));
 
@@ -18,9 +23,17 @@ export default function Page() {
       <h1>Funding Analysis</h1>
       <p className="lede">Closing cash, minimum cash, runway, funding gap, peak funding, debt exposure and investment analysis. The funding gap is analysis only and adds no funding. Accounting profit and cash generation stay distinct.</p>
       <section className="card">
-        <div className="field" style={{ maxWidth: 220 }}>
-          <label>Forecast month</label>
-          <input type="number" min={1} value={month} onChange={(event) => setMonth(event.target.value)} />
+        <div className="form-grid">
+          <div className="field">
+            <label>Scenario</label>
+            <select value={scenario || defaultScenario} onChange={(event) => setScenario(event.target.value)}>
+              {scenarios.map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+          </div>
+          <div className="field">
+            <label>Forecast month</label>
+            <input type="number" min={1} value={month} onChange={(event) => setMonth(event.target.value)} />
+          </div>
         </div>
         <div className="grid">
           <div className="metric"><span>Closing cash</span><strong>{money(row?.closingCash)}</strong></div>
@@ -40,7 +53,7 @@ export default function Page() {
         <table>
           <thead><tr><th>Ratio</th><th>Value</th></tr></thead>
           <tbody>
-            <tr><td>Gross margin</td><td className="calc-cell">{measure(ratios?.grossMargin)}</td></tr>
+            <tr><td>Gross margin</td><td className="calc-cell">{typeof ratios?.grossMargin === "number" ? margin(ratios.grossMargin) : measure(ratios?.grossMargin)}</td></tr>
             <tr><td>Current ratio</td><td className="calc-cell">{measure(ratios?.currentRatio)}</td></tr>
             <tr><td>Quick ratio</td><td className="calc-cell">{measure(ratios?.quickRatio)}</td></tr>
             <tr><td>Cash ratio</td><td className="calc-cell">{measure(ratios?.cashRatio)}</td></tr>

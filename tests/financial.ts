@@ -134,6 +134,20 @@ async function main() {
   if (compared.length !== 3) fail("comparison must include Base, Upside and Downside");
   if (compared.some((row) => !row.valid)) fail("committed DEMO scenarios should evaluate");
   close(compared.find((row) => row.scenario === "Base")?.netIncome, -193, "Base comparison NI");
+  const upsideModel = structuredClone(demo.model);
+  const upsideAssumption = upsideModel.tables.Assumptions.records.find((row) => row.fields["Assumption ID"] === "ASM-SCENARIO");
+  if (!upsideAssumption) fail("missing scenario assumption");
+  upsideAssumption.fields.Value = "Upside";
+  const upsideTrial = applyTrial(upsideModel, { salesQty: { salesPlanId: "SP-0001", approvedQty: 18 } });
+  const upsideLive = computeIntegratedFinance(upsideTrial);
+  const upsideCompared = compareFinancialScenarios(upsideModel, [{ name: "Temporary trial", model: upsideTrial }]);
+  const trialRow = upsideCompared.find((row) => row.kind === "trial");
+  close(trialRow?.netIncome, upsideLive.horizonTotals.netIncome ?? Number.NaN, "trial comparison uses the trial model scenario");
+  close(trialRow?.revenue, upsideLive.horizonTotals.revenue ?? Number.NaN, "trial comparison revenue");
+  if (Math.abs((trialRow?.netIncome ?? 0) - (compareFinancialScenarios(demo.model, [{ name: "Temporary trial", model: applyTrial(demo.model, { salesQty: { salesPlanId: "SP-0001", approvedQty: 18 } }) }]).find((row) => row.kind === "trial")?.netIncome ?? 0)) < 0.01) {
+    fail("Upside trial was replaced with Base trial results");
+  }
+  close(computeIntegratedFinance(upsideModel).horizonTotals.netIncome, -163, "Upside committed model unchanged by trial comparison");
 
   const invalid = structuredClone(demo.model);
   record(invalid, "Loan Terms", "Loan ID", "LN-0002").fields["Principal Amount"] = null;

@@ -1350,14 +1350,14 @@ export function withScenario(model: ModelState, scenario: string): ModelState {
 export function compareFinancialScenarios(model: ModelState, trials: { name: string; model: ModelState }[] = []): ScenarioComparisonRow[] {
   const names = ["Base", "Upside", "Downside"];
   const rows: ScenarioComparisonRow[] = [];
-  const evaluate = (scenario: string, source: ModelState, kind: "committed" | "trial") => {
+  const evaluate = (label: string, source: ModelState, kind: "committed" | "trial", scenario?: string) => {
     try {
-      const result = computeIntegratedFinance(source, { scenario });
+      const result = computeIntegratedFinance(source, scenario ? { scenario } : {});
       const manufacturing = result.operational.monthly.reduce((sum, row) => sum + (row.manufacturingCost ?? 0), 0);
       const contribution = result.operational.monthly.reduce((sum, row) => sum + (row.companyContributionMargin ?? 0), 0);
       const purchases = result.operational.materials.reduce((sum, row) => sum + (row.receiptQty ?? 0), 0);
       rows.push({
-        scenario,
+        scenario: label,
         kind,
         valid: result.issues.length === 0,
         issues: result.issues.map((item) => item.message),
@@ -1374,7 +1374,7 @@ export function compareFinancialScenarios(model: ModelState, trials: { name: str
       });
     } catch (error) {
       rows.push({
-        scenario,
+        scenario: label,
         kind,
         valid: false,
         issues: [error instanceof Error ? error.message : "Scenario could not be evaluated."],
@@ -1391,7 +1391,7 @@ export function compareFinancialScenarios(model: ModelState, trials: { name: str
       });
     }
   };
-  for (const scenario of names) evaluate(scenario, withScenario(model, scenario), "committed");
+  for (const scenario of names) evaluate(scenario, withScenario(model, scenario), "committed", scenario);
   for (const trial of trials) evaluate(trial.name, trial.model, "trial");
   return rows;
 }
