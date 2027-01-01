@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { NeedWorkbook } from "@/components/NeedWorkbook";
 import { useWorkspace } from "@/components/WorkspaceProvider";
 import { channelEconomics, computeStandardCosting, simulatePrice } from "@/lib/engine/standardCost";
+import { computeOperationalEconomics } from "@/lib/engine/operational";
 import { DATA_TABLE_BY_SHEET } from "@/lib/excel/mapping";
 import { nextExcelRow, suggestId } from "@/lib/ids";
 
@@ -43,6 +44,7 @@ export default function Page() {
       scenario: scenario || defaultScenario,
     });
   }, [model, asOf, defaultAsOf, scenario, defaultScenario]);
+  const operational = useMemo(() => model ? computeOperationalEconomics(model, { scenario: scenario || defaultScenario, monthIndex: 1 }) : null, [model, scenario, defaultScenario]);
 
   const products = costing?.products ?? [];
   const skus = costing?.skus ?? [];
@@ -57,7 +59,7 @@ export default function Page() {
   return (
     <NeedWorkbook>
       <h1>Product Economics</h1>
-      <p className="lede">Live standard product costing. These figures are standard costs, not actual costs and not forecast costs. Forecast unit cost remains unavailable until that module is validated.</p>
+      <p className="lede">Live standard product costing is the Phase 2A comparator. Forecast unit cost, selling price, gross profit per unit and forecast sales contribution are shown separately. Standard cost is not labelled as actual or forecast. Contribution margin is not net income.</p>
       <section className="card">
         <div className="form-grid">
           <div className="field">
@@ -180,6 +182,35 @@ export default function Page() {
           <TraceTable traces={sku.traces} />
         </section>
       ) : null}
+
+      <section className="card">
+        <strong>Standard versus forecast, Month 1</strong>
+        <p className="muted">Forecast unit cost uses planned purchases, inventory issue rates, shifts and overhead. Differences from standard cost are labelled; they are not actual costs.</p>
+        <table>
+          <thead>
+            <tr><th>Product</th><th>Standard sellable cost</th><th>Forecast unit cost</th><th>Difference</th><th>Selling price</th><th>Forecast GP / unit</th><th>Forecast sales contribution</th></tr>
+          </thead>
+          <tbody>
+            {(operational?.forecastCosts ?? []).map((row) => {
+              const standard = costing?.products.find((item) => item.productId === row.productId);
+              const sku = costing?.skus.find((item) => item.components.length === 1 && item.components[0]?.productId === row.productId);
+              const sale = operational?.sales.find((item) => item.skuId === sku?.skuId);
+              const forecastGp = sale?.netUnitPrice !== null && sale?.netUnitPrice !== undefined && row.costPerSellable !== null ? sale.netUnitPrice - (row.costPerSellable ?? 0) - (sku?.salePackagingCost ?? 0) : null;
+              return (
+                <tr key={row.operationalKeyId}>
+                  <td>{row.productName}</td>
+                  <td className="calc-cell">{money(standard?.standardCostPerSellable)}</td>
+                  <td className="calc-cell">{money(row.costPerSellable)}</td>
+                  <td className="calc-cell">{standard?.standardCostPerSellable !== null && standard?.standardCostPerSellable !== undefined && row.costPerSellable !== null ? money(row.costPerSellable - standard.standardCostPerSellable) : "Unavailable"}</td>
+                  <td className="calc-cell">{money(sale?.netUnitPrice)}</td>
+                  <td className="calc-cell">{money(forecastGp)}</td>
+                  <td className="calc-cell">{money(sale?.contribution)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </section>
 
       <section className="card">
         <strong>Pricing simulator</strong>

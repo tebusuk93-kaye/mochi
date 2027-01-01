@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <NeedWorkbook>
       <h1>Model Checks</h1>
-      <p className="lede">Application input checks run locally. Excel Model Checks and the 17 DEMO regression assertions are shown only as imported snapshot references.</p>
+      <p className="lede">Application input checks run locally. Excel Model Checks and the 17 DEMO regression assertions remain imported snapshot references. Live operational assertions are calculated independently. Microsoft Excel recalculation is not evaluated here. Full financial parity is not declared.</p>
       <section className="card">
         <strong>Application input checks</strong>
         {engine?.inputChecks.length ? (
@@ -36,7 +36,10 @@ export default function Page() {
       </section>
       <section className="card">
         <strong>17 financial regression assertions</strong>
-        <p className="muted">REG-14, REG-15 and REG-16 are live standard-cost checks. The other assertions remain Excel reference tests. Full financial parity is not declared.</p>
+        <p className="muted">REG-01, REG-02, REG-03, REG-10, REG-11, REG-12, REG-13 and REG-17 are live operational checks. REG-14, REG-15 and REG-16 are live standard-cost checks. REG-04 through REG-09 remain Excel reference tests because statements and cash flow are not live. Full financial parity is not declared.</p>
+        {engine?.operational ? (
+          <p className="muted">Daily feasibility: {engine.operational.checks.dailyFeasibility}. Monthly pools: {engine.operational.checks.monthlyPoolCount}. Company Month 1 contribution margin {engine.operational.monthly.find((row) => row.monthIndex === 1)?.companyContributionMargin ?? "Unavailable"} is not net income.</p>
+        ) : null}
         <table>
           <thead><tr><th>ID</th><th>Assertion</th><th>Expected</th><th>Live actual</th><th>Imported actual</th><th>Imported status</th><th>App</th></tr></thead>
           <tbody>
