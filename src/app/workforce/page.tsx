@@ -15,7 +15,7 @@ export default function Page() {
     <NeedWorkbook>
       <h1>Workforce Plan</h1>
       <p className="lede">Paid shifts. A blank product on a session shift is shared across that session. Manufacturing payroll is allocated by gross output. Selling and administrative payroll is not manufacturing labour.</p>
-      <RecordTable sheet="Shift Plan" title="Shifts" columns={["Shift Plan ID", "Scenario ID", "Forecast Month", "Production Session ID", "Supply Pool ID", "Physical Product ID", "Labour Role ID", "Employees", "Paid Hours per Employee", "Repetitions", "Status"]} />
+      <RecordTable sheet="Shift Plan" title="Shifts" columns={["Shift Plan ID", "Scenario ID", "Forecast Month", "Shift Date", "Production Session ID", "Supply Pool ID", "Activity ID", "Physical Product ID", "Labour Role ID", "Employees", "Paid Hours per Employee", "Repetitions", "Wage Override", "Burden Override", "Classification Override", "Payment Lag Override", "Status"]} />
       <section className="card">
         <div className="field" style={{ maxWidth: 220 }}>
           <label>Forecast month</label>

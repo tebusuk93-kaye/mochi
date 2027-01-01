@@ -1,7 +1,7 @@
 export const CALCULATION_STATUS = {
-  liveEngine: "operational-economics",
+  liveEngine: "integrated-financial-planning",
   reason:
-    "Live standard product costing remains the Phase 2A comparator. Live forecast operational economics are calculated by the application engine. Statements, cash flow and full financial parity remain unavailable. Company contribution margin is not net income.",
+    "Live standard product costing remains the Phase 2A comparator. Live forecast operational economics and integrated financial statements are calculated by the application engine. Accounting profit is not cash generation. Full financial parity is not declared. Microsoft Excel recalculation is not evaluated here.",
 } as const;
 
 export const REFERENCE_ASSERTIONS = [

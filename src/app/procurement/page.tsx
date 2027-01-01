@@ -15,7 +15,7 @@ export default function Page() {
     <NeedWorkbook>
       <h1>Procurement Planning</h1>
       <p className="lede">Material and packaging requirements, planned purchases, and periodic weighted-average inventory. A missing purchase plan is not a confirmed zero purchase. A blank quantity is missing. Inventory Policy does not carry finished goods or components.</p>
-      <RecordTable sheet="Purchase Plan" title="Purchases" columns={["Purchase Plan ID", "Scenario ID", "Forecast Month", "Material ID", "Supplier ID", "Purchase Qty", "Unit Price Override", "Status"]} />
+      <RecordTable sheet="Purchase Plan" title="Purchases" columns={["Purchase Plan ID", "Scenario ID", "Forecast Month", "Receipt Date", "Material ID", "Supplier ID", "Purchase Qty", "Unit Price Override", "Payment Terms Override ID", "Tax Treatment Override ID", "Status"]} />
       <RecordTable sheet="Opening Inventory" title="Opening inventory" columns={["Material ID", "Opening Qty", "Opening Value", "As-Of Month", "Scenario ID"]} />
       <RecordTable sheet="Material Disposal Plan" title="Material disposal" columns={["Disposal ID", "Scenario ID", "Forecast Month", "Material ID", "Disposal Qty", "Status"]} />
       <section className="card">

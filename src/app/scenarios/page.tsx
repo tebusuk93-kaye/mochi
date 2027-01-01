@@ -4,8 +4,9 @@ import { useMemo, useState } from "react";
 import { NeedWorkbook } from "@/components/NeedWorkbook";
 import { RecordTable } from "@/components/RecordTable";
 import { useWorkspace } from "@/components/WorkspaceProvider";
-import { applyTrial, breakEvenSalesQty, computeOperationalEconomics, type TrialPatch } from "@/lib/engine/operational";
-import { margin, money, qty } from "@/lib/format";
+import { applyTrial, computeOperationalEconomics, type TrialPatch } from "@/lib/engine/operational";
+import { compareFinancialScenarios, computeIntegratedFinance, quantityBreakEvenUnavailable } from "@/lib/engine/financial";
+import { margin, measure, money, qty } from "@/lib/format";
 
 export default function Page() {
   const { workspace, engine, updateRecord, saveModel } = useWorkspace();
@@ -50,14 +51,14 @@ export default function Page() {
   const trialModel = workspace ? applyTrial(workspace.model, trial) : null;
   const trialResult = useMemo(() => trialModel ? computeOperationalEconomics(trialModel, { monthIndex: 1 }) : null, [trialModel]);
   const month = trialResult?.monthly.find((row) => row.monthIndex === 1);
-  const breakEven = breakEvenSalesQty(month?.companyContributionMargin ?? null, trialResult?.sales.reduce((sum, row) => sum + (row.approvedQty ?? 0), 0) ?? null, month?.opex ?? null);
+  const breakEven = quantityBreakEvenUnavailable();
   const baselineRevenue = baseline?.monthly[0]?.draftRevenue ?? null;
   const committedStrawberry = workspace?.model.tables["Sales Plan"]?.records.find((row) => row.fields["Sales Plan ID"] === "SP-0001")?.fields["Approved Qty"];
 
   return (
     <NeedWorkbook>
       <h1>Scenario Simulator</h1>
-      <p className="lede">Temporary operational trials recalculate Month 1 without changing committed inputs. Production costs do not all scale linearly. Batch capacities are not invented. Temporary inputs are not exported until you save. Cash flow and statements are not simulated.</p>
+      <p className="lede">Temporary trials recalculate without changing committed inputs. Each scenario is evaluated independently through the same engine. Production costs do not all scale linearly. Batch capacities are not invented. Temporary inputs are not exported until you save. Accounting profit is not cash generation.</p>
       {engine ? <div className={`banner ${engine.snapshotUsable ? "info" : "warn"}`}>{engine.snapshotLabel}</div> : null}
       <section className="card">
         <div className="field" style={{ maxWidth: 280 }}>
@@ -107,8 +108,9 @@ export default function Page() {
           </tbody>
         </table>
         <div className="banner info">
-          Break-even sales quantity: {breakEven.status}. {breakEven.reason}
+          {breakEven.reason}
           <ul>{breakEven.constraints.map((item) => <li key={item}>{item}</li>)}</ul>
+          Break-even revenue for the trial Month 1: {measure(trialModel ? computeIntegratedFinance(trialModel).monthly[0]?.breakEvenRevenue : null)}. Quantity remains Unavailable.
         </div>
         <p className="muted">Committed SP-0001 approved quantity remains {String(committedStrawberry ?? "Unavailable")} while this trial is unsaved. Baseline Month 1 draft revenue is {money(baselineRevenue)}. Export uses committed inputs only.</p>
         {trialResult && !trialResult.checks.operationsReady ? <div className="banner warn">Trial month is NOT READY. Shortage does not cut approved sales.</div> : null}
@@ -121,6 +123,33 @@ export default function Page() {
           }}>Save trial as committed inputs</button>
         </div>
         {saveNote ? <p className="muted">{saveNote}</p> : null}
+      </section>
+      <section className="card">
+        <strong>Multi-scenario comparison</strong>
+        <p className="muted">Base, Upside and Downside are committed scenarios. A temporary trial is unsaved and is not exported. An invalid scenario does not block a valid one. Scenario inheritance and overrides are preserved.</p>
+        <table>
+          <thead><tr><th>Scenario</th><th>Kind</th><th>Revenue</th><th>Manufacturing cost</th><th>Gross profit</th><th>Contribution</th><th>EBITDA</th><th>Net income</th><th>Closing cash</th><th>Peak funding gap</th><th>Required gross</th><th>Planned purchases</th><th>Status</th></tr></thead>
+          <tbody>
+            {(workspace ? compareFinancialScenarios(workspace.model, trialModel && (price || salesQty || mixMatcha || mixBox || productionQty || yieldValue || hours || wage || rent || materialCost || purchaseQty || activityFixed) ? [{ name: "Temporary trial", model: trialModel }] : []) : []).map((row) => (
+              <tr key={`${row.kind}-${row.scenario}`}>
+                <td>{row.scenario}</td>
+                <td>{row.kind === "trial" ? "Unsaved trial" : "Committed"}</td>
+                <td className="calc-cell">{money(row.revenue)}</td>
+                <td className="calc-cell">{money(row.manufacturingCost)}</td>
+                <td className="calc-cell">{money(row.grossProfit)}</td>
+                <td className="calc-cell">{money(row.contribution)}</td>
+                <td className="calc-cell">{money(row.ebitda)}</td>
+                <td className="calc-cell">{money(row.netIncome)}</td>
+                <td className="calc-cell">{money(row.closingCash)}</td>
+                <td className="calc-cell">{money(row.peakFundingGap)}</td>
+                <td className="calc-cell">{qty(row.requiredGross)}</td>
+                <td className="calc-cell">{qty(row.plannedPurchaseQty)}</td>
+                <td>{row.valid ? "Evaluated" : row.issues[0] ?? "Invalid"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="muted">{quantityBreakEvenUnavailable().reason}</p>
       </section>
       <RecordTable sheet="Assumption Overrides" title="Scenario assumption overrides" />
     </NeedWorkbook>

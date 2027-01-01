@@ -12,6 +12,10 @@ export default function Page() {
       <RecordTable sheet="Supplier Price Master" title="Supplier prices" />
       <RecordTable sheet="Sales Channel Master" title="Sales channels" />
       <RecordTable sheet="Channel Price Master" title="Channel prices" />
+      <RecordTable sheet="Customer Master" title="Customers" />
+      <RecordTable sheet="Payment Terms Master" title="Payment terms" />
+      <RecordTable sheet="Tax Treatment Master" title="Tax treatments" />
+      <RecordTable sheet="Tax Rate Changes" title="Tax rate changes" />
     </NeedWorkbook>
   );
 }

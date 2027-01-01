@@ -17,7 +17,7 @@ export default function Page() {
     <NeedWorkbook>
       <h1>Production Planning</h1>
       <p className="lede">Gross, sellable, sold and disposal quantities by supply pool. Monthly pool totals do not prove daily feasibility. Standard costs are not used as forecast costs. An infeasible plan keeps draft sales visible and withholds validated revenue.</p>
-      <RecordTable sheet="Production Plan" title="Production lines" columns={["Production Plan ID", "Scenario ID", "Forecast Month", "Supply Pool ID", "Production Session ID", "Physical Product ID", "Planned Gross Qty", "Production Yield Override", "Abnormal Loss Qty", "Status"]} />
+      <RecordTable sheet="Production Plan" title="Production lines" columns={["Production Plan ID", "Scenario ID", "Forecast Month", "Production Date", "Supply Pool ID", "Activity ID", "Production Session ID", "Physical Product ID", "Planned Gross Qty", "Production Yield Override", "Abnormal Loss Qty", "Status"]} />
       <section className="card">
         <div className="field" style={{ maxWidth: 220 }}>
           <label>Forecast month</label>
